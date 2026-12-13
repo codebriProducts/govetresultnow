@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ASSETS,
   OFFICIAL_NOTICES,
   PRACTICE_QUESTIONS,
   SubjectName,
@@ -11,7 +12,7 @@ import { FeedView } from './components/FeedView';
 import { PracticeView } from './components/PracticeView';
 import { MockTestsView } from './components/MockTestsView';
 
-const THEME_STORAGE_KEY = 'sarkarirank_theme_v1';
+const THEME_STORAGE_KEY = 'govresultnow_theme_v1';
 
 function loadTheme(): 'light' | 'dark' {
   try {
@@ -104,6 +105,8 @@ export default function App() {
             setPracticeQuestionId(null);
           }
         }}
+        onRandomDrill={openRandomInPractice}
+        onOpenExamTrack={(examId) => openExamInPractice(examId)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         theme={theme}
@@ -157,7 +160,15 @@ export default function App() {
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
             <div>
-              <div className="text-base font-bold text-white">SarkariRank</div>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={ASSETS.brandLogo}
+                  alt="GovResultNow logo"
+                  referrerPolicy="no-referrer"
+                  className="w-7 h-7 rounded-md object-cover border border-slate-700"
+                />
+                <div className="text-base font-bold text-white">GovResultNow</div>
+              </div>
               <p className="mt-2.5 text-xs text-slate-400 leading-relaxed max-w-xs">
                 Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
               </p>
@@ -253,7 +264,7 @@ export default function App() {
           </div>
 
           <div className="pt-6 text-xs text-slate-500">
-            © 2026 SarkariRank · Open Indian Government Exam PYQ Practice.
+            © 2026 GovResultNow · Open Indian Government Exam PYQ Practice.
           </div>
         </div>
       </footer>

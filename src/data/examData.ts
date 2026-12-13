@@ -56,6 +56,7 @@ export interface PracticeQuestion {
 }
 
 export const ASSETS = {
+  brandLogo: '/src/assets/images/govresultnow_logo_1797157991378.jpg',
   promoCrashCourse: '/src/assets/images/promo_crash_course_1797154355381.jpg',
   trophyGold: '/src/assets/images/trophy_contest_gold_1797154355249.jpg',
   officialEmblem: '/src/assets/images/avatar_official_emblem_1797154356573.jpg',

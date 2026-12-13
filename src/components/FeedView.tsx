@@ -96,8 +96,8 @@ interface ExamTile {
 
 const FAQ_ITEMS = [
   {
-    q: 'What is SarkariRank?',
-    a: 'SarkariRank is an open Indian government examination practice portal for UPSC CSE, SSC CGL, IBPS & SBI PO, RRB NTPC & ALP, NDA & CDS, and State PCS aspirants. You can search previous year questions (PYQs), filter by subject, and take timed mini-mocks directly.',
+    q: 'What is GovResultNow?',
+    a: 'GovResultNow is an open Indian government examination practice portal for UPSC CSE, SSC CGL, IBPS & SBI PO, RRB NTPC & ALP, NDA & CDS, and State PCS aspirants. You can search previous year questions (PYQs), filter by subject, and take timed mini-mocks directly.',
   },
   {
     q: 'Do I need to sign in or create a student account?',
@@ -975,7 +975,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
         <div className="max-w-[780px] mx-auto px-4 sm:px-6">
           <div className="text-center mb-9">
             <p className="text-[11px] font-bold tracking-wider text-rose-600 dark:text-amber-400">
-              ABOUT SARKARIRANK
+              ABOUT GOVRESULTNOW
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
               Questions aspirants ask
