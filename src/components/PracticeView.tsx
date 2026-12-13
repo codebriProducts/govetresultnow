@@ -17,6 +17,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  ASSETS,
   EXAM_CATALOG,
   ExamInfo,
   PracticeQuestion,
@@ -35,45 +36,6 @@ interface PracticeViewProps {
 
 type DiffFilter = 'All' | 'Easy' | 'Medium' | 'Hard';
 type SortMode = 'id' | 'accuracy' | 'difficulty';
-
-const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const DEC_2026_CELLS: (number | null)[] = [
-  null,
-  null,
-  1,
-  2,
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12,
-  13,
-  14,
-  15,
-  16,
-  17,
-  18,
-  19,
-  20,
-  21,
-  22,
-  23,
-  24,
-  25,
-  26,
-  27,
-  28,
-  29,
-  30,
-  31,
-  null,
-  null,
-];
 
 const SUBJECT_ICON_MAP: Partial<Record<SubjectName, React.ReactNode>> = {
   'Indian Polity': <Scale className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />,
@@ -111,9 +73,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-
-  const [examWidgetSearch, setExamWidgetSearch] = useState('');
-  const [examWidgetPage, setExamWidgetPage] = useState(0);
 
   useEffect(() => {
     if (!initialExamId) {
@@ -258,22 +217,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         ? 'text-[#D97706] dark:text-amber-400'
         : 'text-[#DC2626] dark:text-rose-400';
 
-  const widgetExams = useMemo(() => {
-    const q = examWidgetSearch.trim().toLowerCase();
-    return EXAM_CATALOG.filter(
-      (ex) =>
-        !q ||
-        ex.name.toLowerCase().includes(q) ||
-        ex.authority.toLowerCase().includes(q)
-    );
-  }, [examWidgetSearch]);
-
-  const pageCount = Math.max(1, Math.ceil(widgetExams.length / 4));
-  const pagedExams = widgetExams.slice(
-    (examWidgetPage % pageCount) * 4,
-    (examWidgetPage % pageCount) * 4 + 4
-  );
-
   const visibleSubjectsInline = showAllSubjectsRow
     ? availableSubjects
     : availableSubjects.slice(0, 6);
@@ -286,95 +229,162 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   return (
     <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6">
-      <div className="flex flex-col lg:flex-row gap-6 items-start">
-        {/* LEFT SIDEBAR: Exam & Subject Navigator (No login, no tracking) */}
-        <aside className="w-full lg:w-[235px] shrink-0 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-3.5">
+      {/* Clean 2-Column Layout: Left Exam Cards Sidebar + Right Interactive Practice Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[330px_1fr] gap-6 items-start">
+        {/* LEFT SIDEBAR: Interactive Exam Cards + Display Ad */}
+        <aside className="space-y-4">
+          {/* Interactive All Exams Master Card */}
           <button
             type="button"
             onClick={() => handleSelectExam(null)}
-            className={`w-full text-left px-3 py-2 rounded-md text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+            className={`w-full rounded-lg border p-4 text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
               selectedExam === null
-                ? 'bg-blue-700 dark:bg-amber-400 text-white dark:text-slate-950'
-                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-amber-400 dark:bg-amber-400 border-amber-500 text-slate-950 shadow-sm'
+                : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:border-amber-400'
             }`}
           >
-            <span>All Exam PYQs</span>
-            <span className="font-mono-tabular text-[11px] opacity-85">
+            <div className="min-w-0">
+              <div className="text-sm font-bold">All Exam PYQs</div>
+              <div
+                className={`text-[11px] mt-0.5 ${
+                  selectedExam === null
+                    ? 'text-slate-900/80'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                Combined question bank across all tracks
+              </div>
+            </div>
+            <span
+              className={`px-2.5 py-1 rounded-md font-mono-tabular text-xs font-bold shrink-0 ${
+                selectedExam === null
+                  ? 'bg-slate-950 text-white'
+                  : 'bg-slate-100 dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300'
+              }`}
+            >
               {questions.length}
             </span>
           </button>
 
-          <div className="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800">
-            <div className="px-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">
-              Government Exams
+          {/* Interactive Government Exam Cards */}
+          <div className="space-y-2.5">
+            <div className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">
+              Select Government Exam
             </div>
-            <div className="space-y-1">
-              {EXAM_CATALOG.map((exam) => {
-                const isSelected = selectedExam?.id === exam.id;
-                const examTotal = questions.filter((q) =>
-                  exam.subjects.includes(q.subject)
-                ).length;
 
-                return (
-                  <div key={exam.id}>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectExam(exam)}
-                      className={`w-full text-left px-3 py-2 rounded-md text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-semibold'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      <span className="truncate">{exam.name}</span>
-                      <span className="font-mono-tabular text-[11px] opacity-75">
-                        {examTotal}
-                      </span>
-                    </button>
+            {EXAM_CATALOG.map((exam) => {
+              const isSelected = selectedExam?.id === exam.id;
+              const examTotal = questions.filter((q) =>
+                exam.subjects.includes(q.subject)
+              ).length;
 
-                    {isSelected && (
-                      <div className="mt-1 ml-2 pl-2 border-l border-slate-200 dark:border-slate-700 space-y-0.5 py-1">
-                        <button
-                          type="button"
-                          onClick={() => handleSelectSubject('All')}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-[11px] font-medium cursor-pointer ${
-                            selectedSubject === 'All'
-                              ? 'bg-blue-50 dark:bg-amber-950/40 text-blue-700 dark:text-amber-300 font-semibold'
-                              : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              return (
+                <button
+                  key={exam.id}
+                  type="button"
+                  onClick={() => handleSelectExam(exam)}
+                  className={`w-full rounded-lg border p-3.5 text-left transition-all cursor-pointer group ${
+                    isSelected
+                      ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950 shadow-sm'
+                      : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-amber-400 hover:-translate-y-0.5'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <img
+                        src={ASSETS.officialEmblem}
+                        alt={exam.name}
+                        referrerPolicy="no-referrer"
+                        className="w-8 h-8 rounded-md object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-[13.5px] font-bold truncate">
+                          {exam.name}
+                        </div>
+                        <div
+                          className={`text-[11px] truncate ${
+                            isSelected
+                              ? 'text-slate-300 dark:text-slate-600'
+                              : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
-                          All {exam.name} Subjects
-                        </button>
-                        {exam.subjects.map((sub) => (
-                          <button
-                            key={sub}
-                            type="button"
-                            onClick={() => handleSelectSubject(sub)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-md text-[11px] flex items-center justify-between gap-1 cursor-pointer ${
-                              selectedSubject === sub
-                                ? 'bg-blue-50 dark:bg-amber-950/40 text-blue-700 dark:text-amber-300 font-semibold'
-                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
-                            }`}
-                          >
-                            <span className="truncate">{sub}</span>
-                            <span className="font-mono-tabular text-[10px] opacity-75">
-                              {subjectCounts[sub] || 0}
-                            </span>
-                          </button>
-                        ))}
+                          {exam.authority}
+                        </div>
                       </div>
-                    )}
+                    </div>
+
+                    <span
+                      className={`px-2 py-0.5 rounded-md font-mono-tabular text-[11px] font-bold shrink-0 ${
+                        isSelected
+                          ? 'bg-amber-400 text-slate-950'
+                          : 'bg-slate-100 dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {examTotal} Qs
+                    </span>
                   </div>
-                );
-              })}
-            </div>
+
+                  <div
+                    className={`mt-2.5 pt-2 border-t flex items-center justify-between text-[11px] ${
+                      isSelected
+                        ? 'border-white/15 dark:border-slate-200 text-slate-200 dark:text-slate-700'
+                        : 'border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    <span>{exam.subjects.length} subjects included</span>
+                    <span
+                      className={`font-semibold inline-flex items-center gap-1 ${
+                        isSelected
+                          ? 'text-amber-300 dark:text-indigo-700'
+                          : 'text-indigo-600 dark:text-amber-400 group-hover:underline'
+                      }`}
+                    >
+                      {isSelected ? 'Active' : 'Open'}
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
+
+          {/* Left Sidebar Display Ad (Rich creative, zero blank space) */}
+          <AdSlot variant="rectangle" slotId="7777777777" />
         </aside>
 
-        {/* CENTER MAIN WORKSPACE */}
-        <main className="flex-1 min-w-0 w-full space-y-5">
+        {/* RIGHT MAIN WORKSPACE: Everything Updates When an Exam Card Is Clicked */}
+        <main className="min-w-0 w-full space-y-5">
           {/* Top Horizontal Sponsor Banners Carousel */}
           <SponsorCarousel />
+
+          {/* Active Exam Header Strip */}
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold text-indigo-600 dark:text-amber-400">
+                {selectedExam ? selectedExam.authority : 'Complete Question Bank'}
+              </div>
+              <h1 className="text-lg sm:text-xl font-bold text-slate-950 dark:text-white mt-0.5 truncate">
+                {selectedExam
+                  ? `${selectedExam.name} — Subject PYQs`
+                  : 'All Government Exam PYQs'}
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                {selectedExam
+                  ? selectedExam.description
+                  : 'Click any exam card on the left or filter by subject below to start solving previous year questions.'}
+              </p>
+            </div>
+
+            {selectedExam && (
+              <button
+                type="button"
+                onClick={() => handleSelectExam(null)}
+                className="px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
+              >
+                Show All Exams
+              </button>
+            )}
+          </div>
 
           {/* Subject Counts Inline Strip */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
@@ -385,7 +395,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onClick={() => handleSelectSubject(subj)}
                 className={`inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer ${
                   selectedSubject === subj
-                    ? 'text-blue-700 dark:text-amber-400 font-bold underline underline-offset-4'
+                    ? 'text-indigo-600 dark:text-amber-400 font-bold underline underline-offset-4'
                     : ''
                 }`}
               >
@@ -440,7 +450,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {/* Search, Sort, Difficulty & Random Picker Toolbar */}
           <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
-              <div className="relative flex-1 min-w-[160px] max-w-[260px]">
+              <div className="relative flex-1 min-w-[160px] max-w-[280px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -448,7 +458,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   onChange={(e) => setLocalSearch(e.target.value)}
                   placeholder="Search questions or year..."
                   aria-label="Filter PYQ questions"
-                  className="w-full pl-8 pr-3 py-1.5 rounded-md text-xs bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-[#0B0F17] focus:border-blue-600 dark:focus:border-amber-400 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none transition-colors"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-md text-xs bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-[#0B0F17] focus:border-indigo-600 dark:focus:border-amber-400 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none transition-colors"
                 />
               </div>
 
@@ -468,7 +478,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 title="Filter by difficulty"
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium cursor-pointer ${
                   diffFilter !== 'All'
-                    ? 'bg-blue-700 dark:bg-amber-400 border-blue-700 dark:border-amber-400 text-white dark:text-slate-950 font-semibold'
+                    ? 'bg-indigo-600 dark:bg-amber-400 border-indigo-600 dark:border-amber-400 text-white dark:text-slate-950 font-semibold'
                     : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
@@ -496,7 +506,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
           </div>
 
-          {/* CENTER BODY: Instant 4-MCQ Practice Solver OR Question Bank List */}
+          {/* RIGHT WORKSPACE BODY: Instant 4-MCQ Practice Solver OR Question Bank List */}
           {activeProblem ? (
             <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
@@ -592,7 +602,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F17] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200';
                   if (!isSubmitted && isSelected) {
                     style =
-                      'border-blue-700 dark:border-amber-400 bg-blue-50 dark:bg-amber-950/30 text-blue-950 dark:text-amber-100 font-semibold';
+                      'border-indigo-600 dark:border-amber-400 bg-indigo-50 dark:bg-amber-950/30 text-indigo-950 dark:text-amber-100 font-semibold';
                   } else if (isSubmitted && isRight) {
                     style =
                       'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200 font-semibold';
@@ -624,7 +634,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     type="button"
                     disabled={selectedOption === null}
                     onClick={handleSubmitQuestion}
-                    className="px-5 py-2.5 rounded-md text-xs font-semibold bg-blue-700 hover:bg-blue-800 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-md text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     Check Answer
                   </button>
@@ -714,8 +724,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       }}
                       className={`px-4 py-3.5 flex items-center gap-3.5 transition-colors cursor-pointer group ${
                         idx % 2 === 0
-                          ? 'bg-slate-50/60 dark:bg-[#121824] hover:bg-blue-50/50 dark:hover:bg-[#182132]'
-                          : 'bg-white dark:bg-[#0E131D] hover:bg-blue-50/50 dark:hover:bg-[#182132]'
+                          ? 'bg-slate-50/60 dark:bg-[#121824] hover:bg-indigo-50/50 dark:hover:bg-[#182132]'
+                          : 'bg-white dark:bg-[#0E131D] hover:bg-indigo-50/50 dark:hover:bg-[#182132]'
                       }`}
                     >
                       <span className="w-8 font-mono-tabular text-xs font-semibold text-slate-400 dark:text-slate-500 shrink-0">
@@ -723,7 +733,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       </span>
 
                       <div className="flex-1 min-w-0">
-                        <div className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-amber-300 truncate">
+                        <div className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-amber-300 truncate">
                           {q.title}
                         </div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-2 truncate">
@@ -761,7 +771,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                         ))}
                       </div>
 
-                      <span className="hidden md:inline-flex items-center text-xs font-semibold text-blue-700 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                      <span className="hidden md:inline-flex items-center text-xs font-semibold text-indigo-600 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                         Solve →
                       </span>
                     </div>
@@ -770,138 +780,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               )}
             </div>
           )}
-        </main>
 
-        {/* RIGHT SIDEBAR: Rich Display Ad + Daily Practice Calendar + Exam Banks */}
-        <aside className="w-full lg:w-[290px] shrink-0 space-y-5">
-          {/* Rich 300x250 Display Ad (No blank placeholder box) */}
-          <AdSlot variant="rectangle" slotId="7777777777" />
-
-          {/* Daily Question Picker Calendar (No tracking, just instant question launch) */}
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-[#121824]">
-            <div className="flex items-center justify-between">
-              <div className="text-xs font-bold text-slate-950 dark:text-white">
-                Dec 2026 · Daily PYQs
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveProblemId(questions[0]?.id ?? null)}
-                className="text-[11px] font-semibold text-blue-700 dark:text-amber-400 hover:underline cursor-pointer"
-              >
-                Today’s PYQ →
-              </button>
-            </div>
-
-            <div className="mt-3 grid grid-cols-7 gap-y-1.5 text-center text-[11px]">
-              {WEEKDAYS.map((wd, i) => (
-                <div key={i} className="text-slate-400 dark:text-slate-500 font-medium">
-                  {wd}
-                </div>
-              ))}
-              {DEC_2026_CELLS.map((day, i) => {
-                const isToday = day === 13;
-                return (
-                  <div key={i} className="flex items-center justify-center h-6">
-                    {day !== null && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const pick = questions[(day - 1) % questions.length];
-                          if (pick) setActiveProblemId(pick.id);
-                        }}
-                        className={`w-6 h-6 rounded-md text-[11px] font-mono-tabular flex items-center justify-center transition-colors cursor-pointer ${
-                          isToday
-                            ? 'bg-blue-700 dark:bg-amber-400 text-white dark:text-slate-950 font-bold'
-                            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                        }`}
-                      >
-                        {day}
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Top Govt Exam Banks Switcher */}
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-[#121824]">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-bold text-slate-950 dark:text-white">
-                Quick Exam Switcher
-              </h3>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExamWidgetPage((prev) => (prev - 1 + pageCount) % pageCount)
-                  }
-                  aria-label="Previous exams"
-                  className="p-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
-                >
-                  <ChevronLeft className="w-3 h-3" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExamWidgetPage((prev) => (prev + 1) % pageCount)}
-                  aria-label="Next exams"
-                  className="p-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer"
-                >
-                  <ChevronRight className="w-3 h-3" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative mt-2.5">
-              <Search className="w-3 h-3 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={examWidgetSearch}
-                onChange={(e) => {
-                  setExamWidgetSearch(e.target.value);
-                  setExamWidgetPage(0);
-                }}
-                placeholder="Filter exam..."
-                className="w-full pl-7 pr-2.5 py-1.5 rounded-md text-[11px] bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-amber-400"
-              />
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {pagedExams.map((ex) => {
-                const count = questions.filter((q) =>
-                  ex.subjects.includes(q.subject)
-                ).length;
-                const active = selectedExam?.id === ex.id;
-                return (
-                  <button
-                    key={ex.id}
-                    type="button"
-                    onClick={() => handleSelectExam(ex)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950'
-                        : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span>{ex.name}</span>
-                    <span
-                      className={`font-mono-tabular text-[10px] ${
-                        active
-                          ? 'text-amber-300 dark:text-amber-700'
-                          : 'text-amber-600 dark:text-amber-400 font-semibold'
-                      }`}
-                    >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Second Sponsored Ad Creative (Zero empty sidebar space) */}
+          {/* Bottom In-Feed Ad Banner (Monetized without 3rd sidebar clutter) */}
           <AdSlot variant="infeed" slotId="4444444444" />
-        </aside>
+        </main>
       </div>
     </div>
   );
