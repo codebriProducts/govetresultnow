@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpenCheck, ExternalLink, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, BookOpenCheck, ExternalLink, X } from 'lucide-react';
 import { ASSETS } from '../data/examData';
 
 export type AdVariant = 'leaderboard' | 'rectangle' | 'infeed';
@@ -25,9 +25,7 @@ interface AdCreative {
   cta: string;
   details: string;
   offerCode: string;
-  accentBg: string;
-  borderClass: string;
-  ctaClass: string;
+  tone: 'dark' | 'soft' | 'elevated';
   image?: string;
 }
 
@@ -37,30 +35,26 @@ const LEADERBOARD_ADS: Record<string, AdCreative> = {
     advertiser: 'Lakshya Test Series',
     tag: 'Sponsored',
     headline: 'All-India UPSC & SSC 2026 Mega Test Pass — 450+ Solved Mocks',
-    subline: 'Full-length GS, CSAT & Tier-II papers with detailed Hindi & English solutions · Starting ₹299/yr',
+    subline:
+      'Full-length GS, CSAT & Tier-II papers with detailed Hindi & English solutions · Starting ₹299/yr',
     cta: 'View Pass',
     details:
       'Access 450+ full-length mock tests across UPSC Prelims, SSC CGL Tier-I & II, IBPS PO, and RRB NTPC with instant topic-level explanations.',
     offerCode: 'RANK50',
-    accentBg:
-      'bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#1E3A8A] text-white',
-    borderClass: 'border-slate-700',
-    ctaClass: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
+    tone: 'dark',
   },
   '6666666666': {
     id: 'lb-kiran',
     advertiser: 'Pragati Exam Books',
     tag: 'Sponsored',
     headline: '15-Year Chapterwise PYQ Compendium — UPSC, SSC & Railways Combo',
-    subline: 'Updated 2026 Edition with 12,500+ official answer-key verified MCQs · Free Pan-India Delivery',
+    subline:
+      'Updated 2026 Edition with 12,500+ official answer-key verified MCQs · Free Pan-India Delivery',
     cta: 'Check Combo',
     details:
       'Printed 4-book exam bundle covering Indian Polity, History, Quantitative Aptitude, Reasoning, and NCERT General Science with crisp shortcut notes.',
     offerCode: 'PYQBOOK20',
-    accentBg:
-      'bg-gradient-to-r from-[#132A13] via-[#1B4332] to-[#2D6A4F] text-white',
-    borderClass: 'border-emerald-800',
-    ctaClass: 'bg-white hover:bg-emerald-50 text-emerald-950',
+    tone: 'soft',
   },
 };
 
@@ -76,10 +70,7 @@ const RECTANGLE_ADS: Record<string, AdCreative> = {
     details:
       'Structured 90-day quantitative & reasoning drill curriculum built for SSC CGL Tier-II, IBPS PO Mains, and SBI Clerk aspirants.',
     offerCode: 'SPEED90',
-    accentBg:
-      'bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E1B4B] text-white',
-    borderClass: 'border-indigo-900',
-    ctaClass: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
+    tone: 'dark',
     image: ASSETS.promoCrashCourse,
   },
   '7777777777': {
@@ -93,11 +84,7 @@ const RECTANGLE_ADS: Record<string, AdCreative> = {
     details:
       'USB-C rechargeable glare-free desk lamp with 3 brightness presets, silent timer display, and built-in pen organizer for exam aspirants.',
     offerCode: 'STUDY40',
-    accentBg:
-      'bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A] dark:from-[#292011] dark:via-[#221A0D] dark:to-[#1C140A] text-amber-950 dark:text-amber-50',
-    borderClass: 'border-amber-300 dark:border-amber-700/70',
-    ctaClass:
-      'bg-amber-700 hover:bg-amber-800 text-white dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-slate-950',
+    tone: 'soft',
   },
 };
 
@@ -113,11 +100,7 @@ const INFEED_ADS: Record<string, AdCreative> = {
     details:
       'Monthly current affairs compilation curated specifically for UPSC CSE Prelims, State PCS, and Banking Awareness Mains.',
     offerCode: 'CA2026',
-    accentBg:
-      'bg-gradient-to-r from-[#F0F9FF] via-[#E0F2FE] to-[#DBEAFE] dark:from-[#0F172A] dark:via-[#162238] dark:to-[#1E293B] text-slate-900 dark:text-slate-100',
-    borderClass: 'border-sky-200 dark:border-sky-800/70',
-    ctaClass:
-      'bg-blue-700 hover:bg-blue-800 text-white dark:bg-sky-400 dark:hover:bg-sky-300 dark:text-slate-950',
+    tone: 'elevated',
   },
   '4444444444': {
     id: 'infeed-rail',
@@ -130,11 +113,7 @@ const INFEED_ADS: Record<string, AdCreative> = {
     details:
       'Compact pocket revision book summarizing every high-yield NCERT Science, Physics formula, and Constitutional Article asked in Railways and SSC.',
     offerCode: 'NCERT25',
-    accentBg:
-      'bg-gradient-to-r from-[#ECFDF5] via-[#D1FAE5] to-[#CCFBF1] dark:from-[#0D211B] dark:via-[#112A22] dark:to-[#13332A] text-emerald-950 dark:text-emerald-50',
-    borderClass: 'border-emerald-200 dark:border-emerald-800/70',
-    ctaClass:
-      'bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950',
+    tone: 'soft',
   },
 };
 
@@ -177,14 +156,27 @@ export const AdSlot: React.FC<AdSlotProps> = ({
         ? 'rectangle'
         : 'auto';
 
+  const containerStyle =
+    creative.tone === 'dark'
+      ? 'bg-[var(--hero-bg)] border-[var(--hero-border)] text-[var(--hero-text)]'
+      : creative.tone === 'soft'
+        ? 'bg-[var(--accent-soft)] border-[var(--border)] text-[var(--text)]'
+        : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)]';
+
+  const mutedTextStyle =
+    creative.tone === 'dark' ? 'text-[var(--hero-muted)]' : 'text-[var(--text-muted)]';
+
+  const ctaStyle =
+    'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)]';
+
   return (
     <>
       <div
         aria-label="Advertisement"
-        className={`relative rounded-lg border overflow-hidden ${creative.borderClass} ${
+        className={`relative rounded-lg border overflow-hidden ${
           ADSENSE_CLIENT
-            ? 'bg-slate-100 dark:bg-slate-900 min-h-[90px]'
-            : creative.accentBg
+            ? 'bg-[var(--surface)] border-[var(--border)] min-h-[90px]'
+            : containerStyle
         }`}
       >
         {ADSENSE_CLIENT ? (
@@ -199,7 +191,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
         ) : variant === 'leaderboard' ? (
           <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-h-[90px]">
             <div className="min-w-0 pr-6 sm:pr-0">
-              <div className="flex items-center gap-2 text-[11px] opacity-80">
+              <div className={`flex items-center gap-2 text-[11px] ${mutedTextStyle}`}>
                 <span className="font-semibold">{creative.tag}</span>
                 <span aria-hidden="true">·</span>
                 <span>{creative.advertiser}</span>
@@ -207,13 +199,15 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <h3 className="text-sm sm:text-[15px] font-bold leading-snug mt-0.5 truncate">
                 {creative.headline}
               </h3>
-              <p className="text-xs opacity-85 mt-0.5 truncate">{creative.subline}</p>
+              <p className={`text-xs mt-0.5 truncate ${mutedTextStyle}`}>
+                {creative.subline}
+              </p>
             </div>
 
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${creative.ctaClass}`}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${ctaStyle}`}
             >
               {creative.cta}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -227,38 +221,52 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                   src={creative.image}
                   alt={creative.headline}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover opacity-25"
+                  className="absolute inset-0 w-full h-full object-cover opacity-20"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-slate-950/45" />
+                <div className="absolute inset-0 bg-[var(--hero-bg)]/85" />
               </>
             )}
 
-            <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] opacity-85">
-              <span className="font-semibold">{creative.advertiser}</span>
-              <span className="px-1.5 py-0.5 rounded bg-black/15 dark:bg-white/10 text-[10px] font-semibold">
+            <div className="relative z-10 flex items-center justify-between gap-2 text-[11px]">
+              <span className={`font-semibold ${mutedTextStyle}`}>
+                {creative.advertiser}
+              </span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                  creative.tone === 'dark'
+                    ? 'bg-[var(--hero-surface)] border-[var(--hero-border)] text-[var(--hero-text)]'
+                    : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text-muted)]'
+                }`}
+              >
                 {creative.tag}
               </span>
             </div>
 
             <div className="relative z-10 my-3">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold opacity-90 mb-1.5">
+              <div
+                className={`inline-flex items-center gap-1.5 text-[11px] font-semibold mb-1.5 ${
+                  creative.tone === 'dark'
+                    ? 'text-[var(--hero-muted)]'
+                    : 'text-[var(--accent)]'
+                }`}
+              >
                 <BookOpenCheck className="w-3.5 h-3.5" />
                 <span>Exam Prep Partner</span>
               </div>
               <h3 className="text-base font-bold leading-snug">{creative.headline}</h3>
-              <p className="text-xs opacity-85 leading-relaxed mt-2">
+              <p className={`text-xs leading-relaxed mt-2 ${mutedTextStyle}`}>
                 {creative.subline}
               </p>
             </div>
 
             <div className="relative z-10 flex items-center justify-between gap-2 pt-2">
-              <span className="text-[11px] font-mono-tabular opacity-85">
+              <span className={`text-[11px] font-mono-tabular ${mutedTextStyle}`}>
                 Code: {creative.offerCode}
               </span>
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${creative.ctaClass}`}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${ctaStyle}`}
               >
                 {creative.cta}
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -268,19 +276,19 @@ export const AdSlot: React.FC<AdSlotProps> = ({
         ) : (
           <div className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] opacity-80">
-                <Sparkles className="w-3 h-3 shrink-0" />
+              <div className={`flex items-center gap-2 text-[11px] ${mutedTextStyle}`}>
+                <BookOpenCheck className="w-3 h-3 shrink-0 text-[var(--accent)]" />
                 <span className="font-semibold">
                   {creative.tag} · {creative.advertiser}
                 </span>
               </div>
               <h3 className="text-sm font-bold leading-snug mt-0.5">{creative.headline}</h3>
-              <p className="text-xs opacity-85 mt-0.5">{creative.subline}</p>
+              <p className={`text-xs mt-0.5 ${mutedTextStyle}`}>{creative.subline}</p>
             </div>
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${creative.ctaClass}`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${ctaStyle}`}
             >
               {creative.cta}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -293,7 +301,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Close advertisement"
-            className="absolute top-2 right-2 z-20 p-1 rounded-md bg-black/25 hover:bg-black/45 text-white transition-colors cursor-pointer"
+            className="absolute top-2 right-2 z-20 p-1 rounded-md bg-[var(--hero-surface)] border border-[var(--hero-border)] text-[var(--hero-text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -301,32 +309,32 @@ export const AdSlot: React.FC<AdSlotProps> = ({
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#121824] border border-slate-200 dark:border-slate-800 rounded-lg max-w-md w-full p-6 shadow-xl">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="fixed inset-0 z-50 bg-[var(--scrim)] flex items-center justify-center p-4">
+          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-lg max-w-md w-full p-6 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
                 {creative.tag} · {creative.advertiser}
               </span>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close ad details"
-                className="p-1 rounded-md text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+                className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <h3 className="text-base font-bold text-slate-950 dark:text-white mt-4">
+            <h3 className="text-base font-bold text-[var(--text)] mt-4">
               {creative.headline}
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2">
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed mt-2">
               {creative.details}
             </p>
 
-            <div className="mt-4 p-3 rounded-md bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-              <span className="text-slate-600 dark:text-slate-400">Partner Coupon Code</span>
-              <span className="font-mono-tabular font-bold text-amber-700 dark:text-amber-400">
+            <div className="mt-4 p-3 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-xs">
+              <span className="text-[var(--text-muted)]">Partner Coupon Code</span>
+              <span className="font-mono-tabular font-bold text-[var(--accent)]">
                 {creative.offerCode}
               </span>
             </div>
@@ -335,7 +343,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
               >
                 Done
                 <ExternalLink className="w-3 h-3" />

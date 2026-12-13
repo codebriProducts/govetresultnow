@@ -16,9 +16,15 @@ const THEME_STORAGE_KEY = 'govresultnow_theme_v1';
 
 function loadTheme(): 'light' | 'dark' {
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
-      ? 'dark'
-      : 'light';
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ) {
+      return 'dark';
+    }
+    return 'light';
   } catch {
     return 'light';
   }
@@ -41,6 +47,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.classList.toggle('light', theme === 'light');
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
@@ -94,7 +101,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--text)] flex flex-col transition-colors">
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -105,7 +112,6 @@ export default function App() {
             setPracticeQuestionId(null);
           }
         }}
-        onRandomDrill={openRandomInPractice}
         onOpenExamTrack={(examId) => openExamInPractice(examId)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -156,26 +162,28 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-300 py-12">
+      <footer className="border-t border-[var(--hero-border)] bg-[var(--hero-bg)] text-[var(--hero-muted)] py-12">
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-[var(--hero-border)]">
             <div>
               <div className="flex items-center gap-2.5">
                 <img
                   src={ASSETS.brandLogo}
                   alt="GovResultNow logo"
                   referrerPolicy="no-referrer"
-                  className="w-7 h-7 rounded-md object-cover border border-slate-700"
+                  className="w-7 h-7 rounded-md object-cover border border-[var(--hero-border)]"
                 />
-                <div className="text-base font-bold text-white">GovResultNow</div>
+                <div className="text-base font-bold text-[var(--hero-text)]">
+                  GovResultNow
+                </div>
               </div>
-              <p className="mt-2.5 text-xs text-slate-400 leading-relaxed max-w-xs">
+              <p className="mt-2.5 text-xs text-[var(--hero-muted)] leading-relaxed max-w-xs">
                 Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
               </p>
             </div>
 
             <div>
-              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+              <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-3">
                 PRACTICE EXAMS
               </div>
               <div className="space-y-2 text-xs">
@@ -185,7 +193,7 @@ export default function App() {
                       key={id}
                       type="button"
                       onClick={() => openExamInPractice(id)}
-                      className="block hover:text-white cursor-pointer uppercase"
+                      className="block hover:text-[var(--hero-text)] cursor-pointer uppercase"
                     >
                       {id.replace('-', ' ')}
                     </button>
@@ -195,7 +203,7 @@ export default function App() {
             </div>
 
             <div>
-              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+              <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-3">
                 CORE SUBJECTS
               </div>
               <div className="space-y-2 text-xs">
@@ -213,7 +221,7 @@ export default function App() {
                     key={subj}
                     type="button"
                     onClick={() => openSubjectInPractice(subj)}
-                    className="block hover:text-white cursor-pointer"
+                    className="block hover:text-[var(--hero-text)] cursor-pointer"
                   >
                     {subj}
                   </button>
@@ -222,14 +230,14 @@ export default function App() {
             </div>
 
             <div>
-              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+              <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-3">
                 WORKSPACE
               </div>
               <div className="space-y-2 text-xs">
                 <button
                   type="button"
                   onClick={() => setActiveTab('feed')}
-                  className="block hover:text-white cursor-pointer"
+                  className="block hover:text-[var(--hero-text)] cursor-pointer"
                 >
                   Home
                 </button>
@@ -241,21 +249,21 @@ export default function App() {
                     setPracticeQuestionId(null);
                     setActiveTab('practice');
                   }}
-                  className="block hover:text-white cursor-pointer"
+                  className="block hover:text-[var(--hero-text)] cursor-pointer"
                 >
                   Practice PYQs
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('mocks')}
-                  className="block hover:text-white cursor-pointer"
+                  className="block hover:text-[var(--hero-text)] cursor-pointer"
                 >
                   Mock Arena
                 </button>
                 <button
                   type="button"
                   onClick={openRandomInPractice}
-                  className="block hover:text-white cursor-pointer"
+                  className="block hover:text-[var(--hero-text)] cursor-pointer"
                 >
                   Random PYQ Drill
                 </button>
@@ -263,7 +271,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-6 text-xs text-slate-500">
+          <div className="pt-6 text-xs text-[var(--hero-muted)]">
             © 2026 GovResultNow · Open Indian Government Exam PYQ Practice.
           </div>
         </div>

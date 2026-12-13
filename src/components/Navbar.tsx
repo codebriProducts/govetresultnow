@@ -6,7 +6,6 @@ import {
   Menu,
   Moon,
   Search,
-  Sparkles,
   Sun,
   Timer,
   X,
@@ -18,7 +17,6 @@ export type ActiveTab = 'feed' | 'practice' | 'mocks';
 interface NavbarProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
-  onRandomDrill: () => void;
   onOpenExamTrack: (examId: string) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -29,7 +27,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   onSelectTab,
-  onRandomDrill,
   onOpenExamTrack,
   searchQuery,
   onSearchChange,
@@ -54,8 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinkClass = (isActive: boolean) =>
     `text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
       isActive
-        ? 'text-rose-600 dark:text-amber-400 font-semibold'
-        : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+        ? 'text-[var(--accent)] font-semibold'
+        : 'text-[var(--text-muted)] hover:text-[var(--text)]'
     }`;
 
   const handleMobileTab = (tab: ActiveTab) => {
@@ -76,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+      <header className="sticky top-0 z-30 h-14 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
         <div className="max-w-[1220px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-4">
           {/* Zone 1: Hamburger (Mobile) + GovResultNow Logo & Wordmark */}
           <div className="flex items-center gap-2 min-w-0 shrink-0">
@@ -85,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation sidebar"
               aria-expanded={drawerOpen}
-              className="md:hidden min-w-[44px] min-h-[44px] -ml-1.5 rounded-md flex items-center justify-center text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="md:hidden min-w-[44px] min-h-[44px] -ml-1.5 rounded-md flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -93,15 +90,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('feed')}
-              className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-md min-h-[40px]"
+              className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-md min-h-[40px]"
             >
               <img
                 src={ASSETS.brandLogo}
                 alt="GovResultNow logo"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 rounded-md object-cover border border-slate-200 dark:border-slate-700"
+                className="w-8 h-8 rounded-md object-cover border border-[var(--border)]"
               />
-              <span className="text-[17px] font-bold tracking-tight text-slate-950 dark:text-white">
+              <span className="text-[17px] font-bold tracking-tight text-[var(--text)]">
                 GovResultNow
               </span>
             </button>
@@ -127,17 +124,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={onRandomDrill}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Random Drill</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => onOpenExamTrack('upsc-cse')}
-              className="text-[13px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               UPSC &amp; PCS
             </button>
@@ -145,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenExamTrack('ssc-cgl')}
-              className="hidden lg:inline-block text-[13px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden lg:inline-block text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               SSC &amp; Banking
             </button>
@@ -154,14 +142,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Zone 3: Search + Light/Dark Switch */}
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative hidden sm:block">
-              <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search PYQs..."
                 aria-label="Search exams and PYQs"
-                className="w-36 lg:w-48 pl-8 pr-3 py-1.5 rounded-md text-xs bg-slate-100 dark:bg-[#121824] border border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-[#0B0F17] focus:border-indigo-600 dark:focus:border-amber-400 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none transition-colors"
+                className="w-36 lg:w-48 pl-8 pr-3 py-1.5 rounded-md text-xs bg-[var(--surface)] border border-[var(--border)] focus:bg-[var(--surface-elevated)] focus:border-[var(--accent)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors"
               />
             </div>
 
@@ -169,16 +157,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#121824] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {theme === 'dark' ? (
                 <>
-                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <Sun className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-slate-700" />
+                  <Moon className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="hidden sm:inline">Dark</span>
                 </>
               )}
@@ -194,21 +182,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         }`}
         aria-hidden={!drawerOpen}
       >
-        {/* Backdrop */}
         <div
           onClick={() => setDrawerOpen(false)}
-          className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+          className="absolute inset-0 bg-[var(--scrim)]"
         />
 
-        {/* Slide-in Left Sidebar Panel */}
         <aside
           aria-label="Mobile Navigation Sidebar"
-          className={`relative h-full w-[300px] max-w-[85vw] bg-white dark:bg-[#0E131D] border-r border-slate-200 dark:border-slate-800 flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
+          className={`relative h-full w-[300px] max-w-[85vw] bg-[var(--surface-elevated)] border-r border-[var(--border)] flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
             drawerOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
           {/* Drawer Header */}
-          <div className="h-14 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+          <div className="h-14 px-4 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleMobileTab('feed')}
@@ -218,9 +204,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 src={ASSETS.brandLogo}
                 alt="GovResultNow logo"
                 referrerPolicy="no-referrer"
-                className="w-7 h-7 rounded-md object-cover border border-slate-200 dark:border-slate-700"
+                className="w-7 h-7 rounded-md object-cover border border-[var(--border)]"
               />
-              <span className="text-base font-bold text-slate-950 dark:text-white">
+              <span className="text-base font-bold text-[var(--text)]">
                 GovResultNow
               </span>
             </button>
@@ -229,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close navigation sidebar"
-              className="min-w-[44px] min-h-[44px] -mr-2 rounded-md flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] -mr-2 rounded-md flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -240,19 +226,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Search */}
             <form onSubmit={handleMobileSearchSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Search PYQs..."
                   aria-label="Search PYQs"
-                  className="w-full pl-8 pr-3 py-2.5 rounded-md text-xs bg-slate-100 dark:bg-[#121824] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-600 dark:focus:border-amber-400"
+                  className="w-full pl-8 pr-3 py-2.5 rounded-md text-xs bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
               <button
                 type="submit"
-                className="px-3 py-2.5 rounded-md text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950 cursor-pointer shrink-0"
+                className="px-3 py-2.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer shrink-0"
               >
                 Go
               </button>
@@ -260,7 +246,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Main Sections */}
             <div>
-              <div className="px-2 text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+              <div className="px-2 text-[11px] font-bold tracking-wider text-[var(--text-muted)] mb-2">
                 NAVIGATION
               </div>
               <div className="space-y-1">
@@ -269,8 +255,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleMobileTab('feed')}
                   className={`w-full min-h-[44px] px-3 rounded-md text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
                     activeTab === 'feed'
-                      ? 'bg-indigo-600 dark:bg-amber-400 text-white dark:text-slate-950'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[var(--accent)] text-[var(--accent-text)]'
+                      : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   <Home className="w-4 h-4 shrink-0" />
@@ -282,8 +268,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleMobileTab('practice')}
                   className={`w-full min-h-[44px] px-3 rounded-md text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
                     activeTab === 'practice'
-                      ? 'bg-indigo-600 dark:bg-amber-400 text-white dark:text-slate-950'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[var(--accent)] text-[var(--accent-text)]'
+                      : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   <FileText className="w-4 h-4 shrink-0" />
@@ -295,31 +281,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleMobileTab('mocks')}
                   className={`w-full min-h-[44px] px-3 rounded-md text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
                     activeTab === 'mocks'
-                      ? 'bg-indigo-600 dark:bg-amber-400 text-white dark:text-slate-950'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[var(--accent)] text-[var(--accent-text)]'
+                      : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
                   <Timer className="w-4 h-4 shrink-0" />
                   <span>Mock Tests</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onRandomDrill();
-                    setDrawerOpen(false);
-                  }}
-                  className="w-full min-h-[44px] px-3 rounded-md text-xs font-semibold flex items-center gap-3 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 shrink-0" />
-                  <span>Random PYQ Drill</span>
                 </button>
               </div>
             </div>
 
             {/* Direct Exam Shortcuts */}
             <div>
-              <div className="px-2 text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+              <div className="px-2 text-[11px] font-bold tracking-wider text-[var(--text-muted)] mb-2">
                 GOVERNMENT EXAMS
               </div>
               <div className="space-y-1">
@@ -328,13 +302,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={exam.id}
                     type="button"
                     onClick={() => handleMobileExam(exam.id)}
-                    className="w-full min-h-[44px] px-3 rounded-md text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full min-h-[44px] px-3 rounded-md text-xs font-medium text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-2.5 truncate">
-                      <BookOpen className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <BookOpen className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                       <span className="truncate">{exam.name}</span>
                     </span>
-                    <span className="text-[10px] font-mono-tabular text-slate-400 shrink-0">
+                    <span className="text-[10px] font-mono-tabular text-[var(--text-muted)] shrink-0">
                       {exam.subjects.length} subj
                     </span>
                   </button>
@@ -344,22 +318,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Drawer Footer Theme Toggle */}
-          <div className="p-4 border-t border-slate-200 dark:border-slate-800 shrink-0">
+          <div className="p-4 border-t border-[var(--border)] shrink-0">
             <button
               type="button"
               onClick={onToggleTheme}
-              className="w-full min-h-[44px] px-3.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#121824] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between cursor-pointer"
+              className="w-full min-h-[44px] px-3.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)] flex items-center justify-between cursor-pointer"
             >
               <span>Appearance</span>
               <span className="inline-flex items-center gap-1.5">
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="w-3.5 h-3.5 text-amber-400" />
+                    <Sun className="w-3.5 h-3.5 text-[var(--accent)]" />
                     Light Mode
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-slate-700" />
+                    <Moon className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                     Dark Mode
                   </>
                 )}

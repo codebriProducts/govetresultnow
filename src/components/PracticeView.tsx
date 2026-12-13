@@ -36,18 +36,14 @@ interface PracticeViewProps {
   searchQuery: string;
 }
 
-type DiffFilter = 'All' | 'Easy' | 'Medium' | 'Hard';
-type SortMode = 'id' | 'accuracy' | 'difficulty';
+type YearFilter = 'All' | number;
+type SortMode = 'id' | 'accuracy' | 'year';
 
 const SUBJECT_ICON_MAP: Partial<Record<SubjectName, React.ReactNode>> = {
-  'Indian Polity': <Scale className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />,
-  'Modern History': (
-    <Landmark className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
-  ),
-  'Indian Economy': (
-    <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-  ),
-  Geography: <BookOpen className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />,
+  'Indian Polity': <Scale className="w-3.5 h-3.5 text-[var(--accent)]" />,
+  'Modern History': <Landmark className="w-3.5 h-3.5 text-[var(--accent)]" />,
+  'Indian Economy': <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />,
+  Geography: <BookOpen className="w-3.5 h-3.5 text-[var(--accent)]" />,
 };
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
@@ -67,7 +63,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [mobileExamsOpen, setMobileExamsOpen] = useState(false);
 
   const [localSearch, setLocalSearch] = useState('');
-  const [diffFilter, setDiffFilter] = useState<DiffFilter>('All');
+  const [yearFilter, setYearFilter] = useState<YearFilter>('All');
   const [sortMode, setSortMode] = useState<SortMode>('id');
 
   const [activeProblemId, setActiveProblemId] = useState<number | null>(
@@ -143,6 +139,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return map;
   }, [availableSubjects, questions]);
 
+  const availableYears = useMemo<number[]>(() => {
+    const set = new Set(questions.map((q) => q.year));
+    return Array.from(set).sort((a, b) => b - a);
+  }, [questions]);
+
   const filteredQuestions = useMemo(() => {
     const combinedQuery = (localSearch || searchQuery).trim().toLowerCase();
 
@@ -151,35 +152,29 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         !selectedExam || selectedExam.subjects.includes(q.subject);
       const matchesSubject =
         selectedSubject === 'All' || q.subject === selectedSubject;
-      const matchesDiff = diffFilter === 'All' || q.difficulty === diffFilter;
+      const matchesYear = yearFilter === 'All' || q.year === yearFilter;
       const matchesSearch =
         !combinedQuery ||
         q.title.toLowerCase().includes(combinedQuery) ||
         q.question.toLowerCase().includes(combinedQuery) ||
         q.subject.toLowerCase().includes(combinedQuery) ||
         q.objective.toLowerCase().includes(combinedQuery) ||
-        q.examRef.toLowerCase().includes(combinedQuery);
+        q.examRef.toLowerCase().includes(combinedQuery) ||
+        String(q.year).includes(combinedQuery);
 
-      return matchesExam && matchesSubject && matchesDiff && matchesSearch;
+      return matchesExam && matchesSubject && matchesYear && matchesSearch;
     });
-
-    const diffRank: Record<PracticeQuestion['difficulty'], number> = {
-      Easy: 1,
-      Medium: 2,
-      Hard: 3,
-    };
 
     return [...list].sort((a, b) => {
       if (sortMode === 'accuracy') return b.accuracy - a.accuracy;
-      if (sortMode === 'difficulty')
-        return diffRank[a.difficulty] - diffRank[b.difficulty];
+      if (sortMode === 'year') return b.year - a.year || a.id - b.id;
       return a.id - b.id;
     });
   }, [
     questions,
     selectedExam,
     selectedSubject,
-    diffFilter,
+    yearFilter,
     localSearch,
     searchQuery,
     sortMode,
@@ -212,27 +207,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setActiveProblemId(pick.id);
   };
 
-  const cycleDifficulty = () => {
-    const order: DiffFilter[] = ['All', 'Easy', 'Medium', 'Hard'];
-    const next = order[(order.indexOf(diffFilter) + 1) % order.length];
-    setDiffFilter(next);
-  };
-
   const cycleSort = () => {
-    const order: SortMode[] = ['id', 'accuracy', 'difficulty'];
+    const order: SortMode[] = ['id', 'year', 'accuracy'];
     const next = order[(order.indexOf(sortMode) + 1) % order.length];
     setSortMode(next);
   };
-
-  const difficultyLabel = (d: PracticeQuestion['difficulty']) =>
-    d === 'Medium' ? 'Med.' : d;
-
-  const difficultyColor = (d: PracticeQuestion['difficulty']) =>
-    d === 'Easy'
-      ? 'text-[#0D9488] dark:text-teal-400'
-      : d === 'Medium'
-        ? 'text-[#D97706] dark:text-amber-400'
-        : 'text-[#DC2626] dark:text-rose-400';
 
   const visibleSubjectsInline = showAllSubjectsRow
     ? availableSubjects
@@ -252,17 +231,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         onClick={() => handleSelectExam(null)}
         className={`w-full rounded-lg border p-4 text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
           selectedExam === null
-            ? 'bg-amber-400 dark:bg-amber-400 border-amber-500 text-slate-950 shadow-sm'
-            : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:border-amber-400'
+            ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-text)] shadow-sm'
+            : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)]'
         }`}
       >
         <div className="min-w-0">
           <div className="text-sm font-bold">All Exam PYQs</div>
           <div
             className={`text-[11px] mt-0.5 ${
-              selectedExam === null
-                ? 'text-slate-900/80'
-                : 'text-slate-500 dark:text-slate-400'
+              selectedExam === null ? 'opacity-85' : 'text-[var(--text-muted)]'
             }`}
           >
             Combined question bank across all tracks
@@ -271,8 +248,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <span
           className={`px-2.5 py-1 rounded-md font-mono-tabular text-xs font-bold shrink-0 ${
             selectedExam === null
-              ? 'bg-slate-950 text-white'
-              : 'bg-slate-100 dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300'
+              ? 'bg-[var(--hero-bg)] text-[var(--hero-text)]'
+              : 'bg-[var(--surface)] text-[var(--text)]'
           }`}
         >
           {questions.length}
@@ -281,7 +258,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       {/* Interactive Government Exam Cards */}
       <div className="space-y-2.5">
-        <div className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">
+        <div className="px-1 text-xs font-bold text-[var(--text-muted)]">
           Select Government Exam
         </div>
 
@@ -298,8 +275,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => handleSelectExam(exam)}
               className={`w-full rounded-lg border p-3.5 text-left transition-all cursor-pointer group ${
                 isSelected
-                  ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950 shadow-sm'
-                  : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-amber-400 hover:-translate-y-0.5'
+                  ? 'bg-[var(--hero-bg)] border-[var(--accent)] text-[var(--hero-text)] shadow-sm'
+                  : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] hover:-translate-y-0.5'
               }`}
             >
               <div className="flex items-start justify-between gap-2.5">
@@ -308,7 +285,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     src={ASSETS.officialEmblem}
                     alt={exam.name}
                     referrerPolicy="no-referrer"
-                    className="w-8 h-8 rounded-md object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                    className="w-8 h-8 rounded-md object-cover border border-[var(--border)] shrink-0"
                   />
                   <div className="min-w-0">
                     <div className="text-[13.5px] font-bold truncate">
@@ -317,8 +294,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     <div
                       className={`text-[11px] truncate ${
                         isSelected
-                          ? 'text-slate-300 dark:text-slate-600'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'text-[var(--hero-muted)]'
+                          : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {exam.authority}
@@ -329,8 +306,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <span
                   className={`px-2 py-0.5 rounded-md font-mono-tabular text-[11px] font-bold shrink-0 ${
                     isSelected
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'bg-slate-100 dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300'
+                      ? 'bg-[var(--accent)] text-[var(--accent-text)]'
+                      : 'bg-[var(--surface)] text-[var(--text)]'
                   }`}
                 >
                   {examTotal} Qs
@@ -340,18 +317,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <div
                 className={`mt-2.5 pt-2 border-t flex items-center justify-between text-[11px] ${
                   isSelected
-                    ? 'border-white/15 dark:border-slate-200 text-slate-200 dark:text-slate-700'
-                    : 'border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400'
+                    ? 'border-[var(--hero-border)] text-[var(--hero-muted)]'
+                    : 'border-[var(--border)] text-[var(--text-muted)]'
                 }`}
               >
                 <span>{exam.subjects.length} subjects included</span>
-                <span
-                  className={`font-semibold inline-flex items-center gap-1 ${
-                    isSelected
-                      ? 'text-amber-300 dark:text-indigo-700'
-                      : 'text-indigo-600 dark:text-amber-400 group-hover:underline'
-                  }`}
-                >
+                <span className="font-semibold inline-flex items-center gap-1 text-[var(--accent)] group-hover:underline">
                   {isSelected ? 'Active' : 'Open'}
                   <ArrowRight className="w-3 h-3" />
                 </span>
@@ -376,24 +347,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       >
         <div
           onClick={() => setMobileExamsOpen(false)}
-          className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+          className="absolute inset-0 bg-[var(--scrim)]"
         />
 
         <aside
           aria-label="Mobile Exam Selector Sidebar"
-          className={`relative h-full w-[310px] max-w-[88vw] bg-[#F8FAFC] dark:bg-[#0B0F17] border-r border-slate-200 dark:border-slate-800 flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
+          className={`relative h-full w-[310px] max-w-[88vw] bg-[var(--bg)] border-r border-[var(--border)] flex flex-col shadow-2xl transition-transform duration-200 ease-out ${
             mobileExamsOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <div className="h-14 px-4 bg-white dark:bg-[#121824] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
-            <span className="text-sm font-bold text-slate-950 dark:text-white">
+          <div className="h-14 px-4 bg-[var(--surface-elevated)] border-b border-[var(--border)] flex items-center justify-between shrink-0">
+            <span className="text-sm font-bold text-[var(--text)]">
               Government Exam Tracks
             </span>
             <button
               type="button"
               onClick={() => setMobileExamsOpen(false)}
               aria-label="Close exam selector"
-              className="min-w-[44px] min-h-[44px] -mr-2 rounded-md flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] -mr-2 rounded-md flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -405,9 +376,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </aside>
       </div>
 
-      {/* Clean 2-Column Layout: Left Exam Cards Sidebar (Desktop) + Right Interactive Workspace */}
+      {/* Clean 2-Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr] xl:grid-cols-[330px_1fr] gap-6 items-start">
-        {/* DESKTOP LEFT SIDEBAR: Interactive Exam Cards + Display Ad */}
+        {/* DESKTOP LEFT SIDEBAR */}
         <aside className="hidden lg:block space-y-4">
           {renderExamCardsStack()}
           <AdSlot variant="rectangle" slotId="7777777777" />
@@ -417,11 +388,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <main className="min-w-0 w-full space-y-4 sm:space-y-5">
           {/* Mobile Exam Selector Bar + Quick Horizontal Switcher (< lg) */}
           <div className="lg:hidden space-y-2.5">
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-2.5 flex items-center justify-between gap-2">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-2.5 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setMobileExamsOpen(true)}
-                className="flex-1 min-h-[44px] px-3 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer"
+                className="flex-1 min-h-[44px] px-3 rounded-md bg-[var(--accent)] text-[var(--accent-text)] text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2 truncate">
                   <Menu className="w-4 h-4 shrink-0" />
@@ -429,7 +400,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     {selectedExam ? selectedExam.name : 'All Exam PYQs'}
                   </span>
                 </span>
-                <span className="text-[11px] opacity-80 shrink-0">
+                <span className="text-[11px] opacity-85 shrink-0">
                   Change Exam ▾
                 </span>
               </button>
@@ -441,8 +412,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onClick={() => handleSelectExam(null)}
                 className={`min-h-[38px] px-3 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedExam === null
-                    ? 'bg-amber-400 border-amber-500 text-slate-950 font-semibold'
-                    : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-text)] font-semibold'
+                    : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)]'
                 }`}
               >
                 All ({questions.length})
@@ -454,8 +425,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   onClick={() => handleSelectExam(ex)}
                   className={`min-h-[38px] px-3 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                     selectedExam?.id === ex.id
-                      ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950 font-semibold'
-                      : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                      ? 'bg-[var(--hero-bg)] border-[var(--accent)] text-[var(--hero-text)] font-semibold'
+                      : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)]'
                   }`}
                 >
                   {ex.name}
@@ -468,17 +439,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <SponsorCarousel />
 
           {/* Active Exam Header Strip */}
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold text-indigo-600 dark:text-amber-400">
+              <div className="text-[11px] font-semibold text-[var(--accent)]">
                 {selectedExam ? selectedExam.authority : 'Complete Question Bank'}
               </div>
-              <h1 className="text-base sm:text-xl font-bold text-slate-950 dark:text-white mt-0.5 truncate">
+              <h1 className="text-base sm:text-xl font-bold text-[var(--text)] mt-0.5 truncate">
                 {selectedExam
                   ? `${selectedExam.name} — Subject PYQs`
                   : 'All Government Exam PYQs'}
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
                 {selectedExam
                   ? selectedExam.description
                   : 'Select an exam card on the left or filter by subject below to start solving previous year questions.'}
@@ -489,7 +460,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <button
                 type="button"
                 onClick={() => handleSelectExam(null)}
-                className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
+                className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center"
               >
                 Show All Exams
               </button>
@@ -497,20 +468,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
 
           {/* Subject Counts Inline Strip */}
-          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
             {visibleSubjectsInline.map((subj) => (
               <button
                 key={subj}
                 type="button"
                 onClick={() => handleSelectSubject(subj)}
-                className={`inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer py-0.5 ${
+                className={`inline-flex items-center gap-1.5 hover:text-[var(--text)] transition-colors cursor-pointer py-0.5 ${
                   selectedSubject === subj
-                    ? 'text-indigo-600 dark:text-amber-400 font-bold underline underline-offset-4'
+                    ? 'text-[var(--accent)] font-bold underline underline-offset-4'
                     : ''
                 }`}
               >
                 <span>{subj}</span>
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono-tabular bg-slate-100 dark:bg-[#121824] border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono-tabular bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)]">
                   {subjectCounts[subj] || 0}
                 </span>
               </button>
@@ -519,7 +490,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAllSubjectsRow((prev) => !prev)}
-                className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white cursor-pointer"
+                className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
               >
                 {showAllSubjectsRow ? 'Less' : 'Expand »'}
               </button>
@@ -533,8 +504,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => handleSelectSubject('All')}
               className={`min-h-[40px] sm:min-h-0 px-3.5 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 selectedSubject === 'All'
-                  ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950 font-semibold'
-                  : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-text)] font-semibold'
+                  : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)]'
               }`}
             >
               All Topics
@@ -547,8 +518,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onClick={() => handleSelectSubject(subj)}
                 className={`min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   selectedSubject === subj
-                    ? 'bg-slate-950 dark:bg-white border-slate-950 dark:border-white text-white dark:text-slate-950 font-semibold'
-                    : 'bg-white dark:bg-[#121824] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-text)] font-semibold'
+                    : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)]'
                 }`}
               >
                 {selectedSubject !== subj && SUBJECT_ICON_MAP[subj]}
@@ -557,18 +528,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             ))}
           </div>
 
-          {/* Search, Sort, Difficulty & Random Picker Toolbar */}
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          {/* Search, Sort, Year & Random Picker Toolbar */}
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
               <div className="relative flex-1 min-w-[150px]">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={localSearch}
                   onChange={(e) => setLocalSearch(e.target.value)}
                   placeholder="Search questions or year..."
                   aria-label="Filter PYQ questions"
-                  className="w-full min-h-[40px] sm:min-h-0 pl-8 pr-3 py-1.5 rounded-md text-xs bg-slate-100 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-[#0B0F17] focus:border-indigo-600 dark:focus:border-amber-400 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none transition-colors"
+                  className="w-full min-h-[40px] sm:min-h-0 pl-8 pr-3 py-1.5 rounded-md text-xs bg-[var(--surface)] border border-[var(--border)] focus:bg-[var(--surface-elevated)] focus:border-[var(--accent)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -576,30 +547,41 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 type="button"
                 onClick={cycleSort}
                 title={`Sort by: ${sortMode}`}
-                className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F17] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer shrink-0"
+                className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-xs font-medium text-[var(--text)] cursor-pointer shrink-0"
               >
                 <ArrowUpDown className="w-3.5 h-3.5" />
                 <span className="capitalize">{sortMode}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={cycleDifficulty}
-                title="Filter by difficulty"
-                className={`min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium cursor-pointer shrink-0 ${
-                  diffFilter !== 'All'
-                    ? 'bg-indigo-600 dark:bg-amber-400 border-indigo-600 dark:border-amber-400 text-white dark:text-slate-950 font-semibold'
-                    : 'bg-slate-50 dark:bg-[#0B0F17] border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
-                <span>{diffFilter === 'Medium' ? 'Med.' : diffFilter}</span>
-              </button>
+              <div className="relative shrink-0">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-current opacity-80 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  value={yearFilter === 'All' ? 'All' : String(yearFilter)}
+                  onChange={(e) =>
+                    setYearFilter(
+                      e.target.value === 'All' ? 'All' : Number(e.target.value)
+                    )
+                  }
+                  aria-label="Filter by exam year"
+                  className={`min-h-[40px] sm:min-h-0 pl-8 pr-6 py-1.5 rounded-md border text-xs font-medium cursor-pointer focus:outline-none ${
+                    yearFilter !== 'All'
+                      ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-text)] font-semibold'
+                      : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)]'
+                  }`}
+                >
+                  <option value="All">All Years</option>
+                  {availableYears.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-600 dark:text-slate-400 shrink-0">
+            <div className="flex items-center justify-between sm:justify-end gap-3 text-xs text-[var(--text-muted)] shrink-0">
               <span className="font-mono-tabular font-medium">
-                <strong className="text-slate-950 dark:text-white">
+                <strong className="text-[var(--text)]">
                   {filteredQuestions.length}
                 </strong>{' '}
                 Questions
@@ -608,7 +590,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 type="button"
                 onClick={handlePickRandom}
                 title="Practice a random PYQ"
-                className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 <span>Random PYQ</span>
@@ -616,22 +598,22 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
           </div>
 
-          {/* RIGHT WORKSPACE BODY: Instant 4-MCQ Practice Solver OR Question Bank List */}
+          {/* RIGHT WORKSPACE BODY */}
           {activeProblem ? (
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-4 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-[var(--border)]">
                 <button
                   type="button"
                   onClick={() => setActiveProblemId(null)}
-                  className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white cursor-pointer"
+                  className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Back to Questions
                 </button>
 
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-xs font-mono-tabular text-slate-700 dark:text-slate-300">
-                    <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-xs font-mono-tabular text-[var(--text)]">
+                    <Clock className="w-3.5 h-3.5 text-[var(--accent)]" />
                     {formatTimer(elapsedSeconds)}
                   </span>
                   <button
@@ -641,7 +623,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       currentIdx > 0 &&
                       setActiveProblemId(filteredQuestions[currentIdx - 1].id)
                     }
-                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                     Prev
@@ -656,7 +638,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       currentIdx < filteredQuestions.length - 1 &&
                       setActiveProblemId(filteredQuestions[currentIdx + 1].id)
                     }
-                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Next
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -664,8 +646,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span className="font-mono-tabular font-semibold text-slate-950 dark:text-white">
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                <span className="font-mono-tabular font-semibold text-[var(--text)]">
                   #{activeProblem.id}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -673,30 +655,36 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>{activeProblem.examRef}</span>
                 <span aria-hidden="true">·</span>
-                <span
-                  className={`font-semibold ${difficultyColor(activeProblem.difficulty)}`}
-                >
-                  {difficultyLabel(activeProblem.difficulty)}
+                <span className="px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border)] font-mono-tabular font-semibold">
+                  Year: {activeProblem.year}
                 </span>
               </div>
 
-              <h2 className="text-base sm:text-lg font-bold text-slate-950 dark:text-white mt-2">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--text)] mt-2">
                 {activeProblem.id}. {activeProblem.title}
               </h2>
 
-              <div className="mt-3 px-3.5 py-2.5 rounded-md bg-slate-50 dark:bg-[#0B0F17] border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
-                <span className="font-semibold text-slate-950 dark:text-white">
-                  Exam Focus:{' '}
-                </span>
+              <div className="mt-3 px-3.5 py-2.5 rounded-md bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)]">
+                <span className="font-semibold text-[var(--text)]">Exam Focus: </span>
                 {activeProblem.objective}
               </div>
 
-              <p className="text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 leading-relaxed mt-4 font-medium">
+              {activeProblem.hasFigureNote && (
+                <div className="mt-2.5 px-3.5 py-2 rounded-md bg-[var(--warning-soft)] border border-[var(--warning-border)] text-[11px] text-[var(--warning)]">
+                  Visual / diagram-based official SSC question (ID:{' '}
+                  <span className="font-mono-tabular font-semibold">
+                    {activeProblem.questionId}
+                  </span>
+                  ). Use the official answer key below to verify your choice.
+                </div>
+              )}
+
+              <p className="text-sm sm:text-[15px] text-[var(--text)] leading-relaxed mt-4 font-medium">
                 {activeProblem.question}
               </p>
 
               {activeProblem.statements && activeProblem.statements.length > 0 && (
-                <ol className="mt-3 space-y-1.5 pl-5 list-decimal text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                <ol className="mt-3 space-y-1.5 pl-5 list-decimal text-sm text-[var(--text)] leading-relaxed">
                   {activeProblem.statements.map((stmt, sIdx) => (
                     <li key={sIdx}>{stmt}</li>
                   ))}
@@ -709,16 +697,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   const isRight = optIdx === activeProblem.correctIndex;
 
                   let style =
-                    'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F17] hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200';
+                    'border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface)] text-[var(--text)]';
                   if (!isSubmitted && isSelected) {
                     style =
-                      'border-indigo-600 dark:border-amber-400 bg-indigo-50 dark:bg-amber-950/30 text-indigo-950 dark:text-amber-100 font-semibold';
+                      'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--text)] font-semibold';
                   } else if (isSubmitted && isRight) {
                     style =
-                      'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200 font-semibold';
+                      'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)] font-semibold';
                   } else if (isSubmitted && isSelected && !isRight) {
                     style =
-                      'border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200';
+                      'border-[var(--error-border)] bg-[var(--error-soft)] text-[var(--error)]';
                   }
 
                   return (
@@ -729,7 +717,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       onClick={() => setSelectedOption(optIdx)}
                       className={`w-full min-h-[46px] text-left px-4 py-3 rounded-md text-xs sm:text-sm border transition-colors flex items-start gap-3 cursor-pointer disabled:cursor-default ${style}`}
                     >
-                      <span className="font-mono-tabular text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">
+                      <span className="font-mono-tabular text-xs font-bold opacity-80 mt-0.5">
                         ({String.fromCharCode(65 + optIdx)})
                       </span>
                       <span className="flex-1 leading-snug">{opt}</span>
@@ -744,7 +732,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     type="button"
                     disabled={selectedOption === null}
                     onClick={handleSubmitQuestion}
-                    className="min-h-[44px] sm:min-h-0 px-5 py-2.5 rounded-md text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-0 px-5 py-2.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     Check Answer
                   </button>
@@ -752,12 +740,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   <>
                     <div className="text-xs font-semibold">
                       {selectedOption === activeProblem.correctIndex ? (
-                        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 text-[var(--success)]">
                           <CheckCircle2 className="w-4 h-4" />
                           Correct Answer ({formatTimer(elapsedSeconds)})
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-400">
+                        <span className="inline-flex items-center gap-1.5 text-[var(--error)]">
                           <XCircle className="w-4 h-4" />
                           Incorrect — Correct option is (
                           {String.fromCharCode(65 + activeProblem.correctIndex)})
@@ -768,7 +756,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       <button
                         type="button"
                         onClick={handleResetQuestion}
-                        className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                        className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
                       >
                         Try Again
                       </button>
@@ -778,7 +766,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           onClick={() =>
                             setActiveProblemId(filteredQuestions[currentIdx + 1].id)
                           }
-                          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950 cursor-pointer"
+                          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
                         >
                           Next Question
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -790,8 +778,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
 
               {isSubmitted && (
-                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <span className="font-semibold text-slate-950 dark:text-white">
+                <div className="mt-5 pt-4 border-t border-[var(--border)] text-xs text-[var(--text-muted)] leading-relaxed">
+                  <span className="font-semibold text-[var(--text)]">
                     Explanation:{' '}
                   </span>
                   {activeProblem.explanation}
@@ -801,8 +789,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           ) : (
             <div>
               {filteredQuestions.length === 0 ? (
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121824] p-8 text-center">
-                  <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-center">
+                  <p className="text-sm font-medium text-[var(--text)]">
                     No PYQs match your active filters
                   </p>
                   <button
@@ -810,16 +798,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     onClick={() => {
                       setSelectedExam(null);
                       setSelectedSubject('All');
-                      setDiffFilter('All');
+                      setYearFilter('All');
                       setLocalSearch('');
                     }}
-                    className="mt-3 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md text-xs font-semibold bg-slate-950 dark:bg-white text-white dark:text-slate-950 cursor-pointer"
+                    className="mt-3 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
                   >
                     Reset Filters
                   </button>
                 </div>
               ) : (
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-[#121824]">
+                <div className="rounded-lg border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)] bg-[var(--surface-elevated)]">
                   {filteredQuestions.map((q, idx) => (
                     <div
                       key={q.id}
@@ -834,35 +822,34 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       }}
                       className={`px-3.5 sm:px-4 py-3.5 min-h-[56px] flex items-center gap-2.5 sm:gap-3.5 transition-colors cursor-pointer group ${
                         idx % 2 === 0
-                          ? 'bg-slate-50/60 dark:bg-[#121824] hover:bg-indigo-50/50 dark:hover:bg-[#182132]'
-                          : 'bg-white dark:bg-[#0E131D] hover:bg-indigo-50/50 dark:hover:bg-[#182132]'
+                          ? 'bg-[var(--surface-elevated)] hover:bg-[var(--accent-soft)]'
+                          : 'bg-[var(--surface)] hover:bg-[var(--accent-soft)]'
                       }`}
                     >
-                      <span className="w-7 sm:w-8 font-mono-tabular text-xs font-semibold text-slate-400 dark:text-slate-500 shrink-0">
+                      <span className="w-7 sm:w-8 font-mono-tabular text-xs font-semibold text-[var(--text-muted)] shrink-0">
                         #{q.id}
                       </span>
 
                       <div className="flex-1 min-w-0">
-                        <div className="text-[13px] sm:text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-amber-300 truncate">
+                        <div className="text-[13px] sm:text-[13.5px] font-semibold text-[var(--text)] group-hover:text-[var(--accent)] truncate">
                           {q.title}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 truncate">
+                        <div className="text-[11px] text-[var(--text-muted)] mt-0.5 flex items-center gap-1.5 truncate">
                           <span className="truncate">{q.subject}</span>
                           <span aria-hidden="true">·</span>
                           <span className="truncate">{q.examRef}</span>
                         </div>
                       </div>
 
-                      <span className="hidden sm:inline-block w-14 text-right text-xs font-mono-tabular text-slate-500 dark:text-slate-400 shrink-0">
+                      <span className="hidden sm:inline-block w-14 text-right text-xs font-mono-tabular text-[var(--text-muted)] shrink-0">
                         {q.accuracy.toFixed(1)}%
                       </span>
 
                       <span
-                        className={`w-10 sm:w-12 text-right text-xs font-semibold shrink-0 ${difficultyColor(
-                          q.difficulty
-                        )}`}
+                        title={`Exam Year: ${q.year}`}
+                        className="px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border)] font-mono-tabular text-[11px] font-semibold shrink-0"
                       >
-                        {difficultyLabel(q.difficulty)}
+                        {q.year}
                       </span>
 
                       <div
@@ -874,14 +861,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                             key={bar}
                             className={`w-[2px] h-3 rounded-sm ${
                               bar <= q.frequency
-                                ? 'bg-slate-500 dark:bg-slate-400'
-                                : 'bg-slate-200 dark:bg-slate-800'
+                                ? 'bg-[var(--text-muted)]'
+                                : 'bg-[var(--border)]'
                             }`}
                           />
                         ))}
                       </div>
 
-                      <span className="hidden md:inline-flex items-center text-xs font-semibold text-indigo-600 dark:text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                      <span className="hidden md:inline-flex items-center text-xs font-semibold text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                         Solve →
                       </span>
                     </div>

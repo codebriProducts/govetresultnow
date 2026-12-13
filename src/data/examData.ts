@@ -1,3 +1,5 @@
+import { SSC_CGL_2020_SHIFT2_QUESTIONS } from './sscCgl2020Shift2';
+
 export type SubjectName =
   | 'Indian Polity'
   | 'Modern History'
@@ -45,7 +47,9 @@ export interface PracticeQuestion {
   subject: SubjectName;
   examRef: string;
   objective: string;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
+  year: number;
+  questionId?: string;
+  hasFigureNote?: boolean;
   accuracy: number;
   frequency: number;
   question: string;
@@ -254,7 +258,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Polity',
     examRef: 'UPSC CSE 2023',
     objective: 'Parliamentary legislative procedure & bicameral deadlocks',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 64.2,
     frequency: 6,
     question:
@@ -280,7 +284,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Polity',
     examRef: 'UPSC / CDS 2022',
     objective: 'Emergency provisions (Article 352) & Constitutional Amendments',
-    difficulty: 'Hard',
+    year: 2022,
     accuracy: 49.8,
     frequency: 5,
     question:
@@ -301,7 +305,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Polity',
     examRef: 'State PCS 2024',
     objective: 'Fundamental Rights enforcement & Judicial Writs',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 71.4,
     frequency: 5,
     question:
@@ -317,7 +321,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Polity',
     examRef: 'UPSC CSE 2021',
     objective: 'Distinction between Articles 15, 16, 19, 29, 30 vs universal rights',
-    difficulty: 'Medium',
+    year: 2021,
     accuracy: 58.6,
     frequency: 6,
     question:
@@ -338,7 +342,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Polity',
     examRef: 'UPSC / SSC CGL 2023',
     objective: 'Financial oversight committees & composition rules',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 54.0,
     frequency: 4,
     question:
@@ -365,7 +369,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Modern History',
     examRef: 'UPSC CSE 2021',
     objective: 'Swadeshi Movement & Indian National Congress factional split',
-    difficulty: 'Medium',
+    year: 2021,
     accuracy: 61.3,
     frequency: 5,
     question:
@@ -386,7 +390,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Modern History',
     examRef: 'UPSC / CDS 2023',
     objective: 'Lord Ripon reforms & growth of organized nationalism',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 56.1,
     frequency: 4,
     question:
@@ -407,7 +411,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Modern History',
     examRef: 'UPSC CSE 2022',
     objective: 'Montagu-Chelmsford Reforms & constitutional evolution',
-    difficulty: 'Hard',
+    year: 2022,
     accuracy: 45.7,
     frequency: 6,
     question:
@@ -433,7 +437,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Modern History',
     examRef: 'State PCS 2023',
     objective: 'Early mass mobilization: Champaran, Ahmedabad Mill, Kheda',
-    difficulty: 'Easy',
+    year: 2023,
     accuracy: 77.2,
     frequency: 5,
     question:
@@ -456,7 +460,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Economy',
     examRef: 'UPSC / UPPSC 2023',
     objective: 'Union Budget accounting & debt servicing indicators',
-    difficulty: 'Easy',
+    year: 2023,
     accuracy: 73.5,
     frequency: 5,
     question:
@@ -477,7 +481,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Economy',
     examRef: 'UPSC CSE 2022',
     objective: 'External sector accounting & FDI/remittance classification',
-    difficulty: 'Hard',
+    year: 2022,
     accuracy: 49.1,
     frequency: 5,
     question:
@@ -498,7 +502,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Indian Economy',
     examRef: 'UPSC CSE 2023',
     objective: 'Inflation measurement baskets & national income accounting',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 55.9,
     frequency: 4,
     question:
@@ -525,7 +529,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Geography',
     examRef: 'UPSC / State PCS 2023',
     objective: 'Indian drainage systems & east-flowing rivers',
-    difficulty: 'Hard',
+    year: 2023,
     accuracy: 48.2,
     frequency: 5,
     question:
@@ -541,7 +545,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Geography',
     examRef: 'UPSC / CDS 2022',
     objective: 'Physiography of Himalayas & lacustrine soil deposits',
-    difficulty: 'Easy',
+    year: 2022,
     accuracy: 76.4,
     frequency: 4,
     question:
@@ -562,7 +566,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Geography',
     examRef: 'CDS / State PCS 2023',
     objective: '82°30′ E longitude & geographical extent of India',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 60.5,
     frequency: 4,
     question:
@@ -585,7 +589,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Environment & Science',
     examRef: 'UPSC CSE 2023',
     objective: 'Wetland conservation treaties & threatened Indian sites',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 58.3,
     frequency: 6,
     question:
@@ -606,7 +610,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Environment & Science',
     examRef: 'UPSC CSE 2021',
     objective: 'Ecologically Sensitive Areas (ESA) governance',
-    difficulty: 'Easy',
+    year: 2021,
     accuracy: 74.1,
     frequency: 4,
     question:
@@ -627,7 +631,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Environment & Science',
     examRef: 'UPSC CSE 2020',
     objective: 'Aquatic ecosystem health & organic pollutant indicators',
-    difficulty: 'Easy',
+    year: 2020,
     accuracy: 79.0,
     frequency: 4,
     question:
@@ -650,7 +654,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Quantitative Aptitude',
     examRef: 'SSC CGL Tier-II 2024',
     objective: 'Successive replacement arithmetic shortcut',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 57.4,
     frequency: 6,
     question:
@@ -666,7 +670,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Quantitative Aptitude',
     examRef: 'RRB NTPC / SSC CGL 2024',
     objective: 'LCM efficiency method for alternating work cycles',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 62.0,
     frequency: 5,
     question:
@@ -682,7 +686,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Quantitative Aptitude',
     examRef: 'IBPS PO Prelims 2024',
     objective: 'Compounding frequency & effective annual interest',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 69.8,
     frequency: 5,
     question:
@@ -698,7 +702,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Quantitative Aptitude',
     examRef: 'SSC CGL Tier-I 2024',
     objective: 'Rapid algebraic evaluation (k³ − 3k)',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 74.6,
     frequency: 6,
     question: 'If x + (1 / x) = 5, what is the value of x³ + (1 / x³)?',
@@ -713,9 +717,9 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     id: 23,
     title: 'RBI Monetary Policy Tools & Repo Rate Impact',
     subject: 'Banking Awareness',
-    examRef: 'IBPS PO / RBI Grade B',
+    examRef: 'IBPS PO / RBI Grade B 2023',
     objective: 'Liquidity Adjustment Facility & inflation control',
-    difficulty: 'Easy',
+    year: 2023,
     accuracy: 78.1,
     frequency: 6,
     question:
@@ -736,7 +740,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Banking Awareness',
     examRef: 'SBI PO Mains 2024',
     objective: 'RBI PSL norms & Adjusted Net Bank Credit (ANBC)',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 63.4,
     frequency: 5,
     question:
@@ -752,7 +756,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Banking Awareness',
     examRef: 'IBPS PO Mains 2023',
     objective: 'Supervisory bank health thresholds (CRAR, NNPA, Leverage)',
-    difficulty: 'Hard',
+    year: 2023,
     accuracy: 47.5,
     frequency: 4,
     question:
@@ -775,7 +779,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Awareness',
     examRef: 'SSC CGL Tier-I 2024',
     objective: 'Indian Art & Culture — Sangeet Natak Akademi dances',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 81.2,
     frequency: 5,
     question:
@@ -791,7 +795,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Awareness',
     examRef: 'SSC CGL / RRB NTPC 2024',
     objective: 'Constitutional bodies & Centre-State tax devolution',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 66.0,
     frequency: 5,
     question:
@@ -807,7 +811,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Awareness',
     examRef: 'SSC CHSL / CGL 2023',
     objective: 'Regional heritage crafts & GI-tagged art forms',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 63.7,
     frequency: 4,
     question:
@@ -825,7 +829,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Reasoning Ability',
     examRef: 'SSC CGL / IBPS PO 2024',
     objective: 'Arithmetic progression of differences in number sequences',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 77.3,
     frequency: 6,
     question:
@@ -841,7 +845,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Reasoning Ability',
     examRef: 'IBPS PO Prelims 2024',
     objective: 'Venn logic & complementary conclusion pairs',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 60.1,
     frequency: 5,
     question:
@@ -862,7 +866,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'Reasoning Ability',
     examRef: 'RRB NTPC / SSC CGL 2023',
     objective: 'Clock angle formula |30H − 5.5M|',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 64.5,
     frequency: 4,
     question:
@@ -880,7 +884,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'English Comprehension',
     examRef: 'SSC CGL Tier-II 2024',
     objective: 'Correlative conjunctions & proximity verb rule',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 74.0,
     frequency: 6,
     question:
@@ -901,7 +905,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'English Comprehension',
     examRef: 'IBPS PO / SSC CGL 2023',
     objective: 'Precision vocabulary & lexical substitution',
-    difficulty: 'Easy',
+    year: 2023,
     accuracy: 68.4,
     frequency: 5,
     question:
@@ -917,7 +921,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'English Comprehension',
     examRef: 'SSC CGL Tier-II 2024',
     objective: 'Voice transformation preserving tense and agency',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 61.8,
     frequency: 5,
     question:
@@ -940,7 +944,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Science',
     examRef: 'RRB NTPC / ALP 2024',
     objective: 'NCERT Class 10 Light — spherical mirror image formation',
-    difficulty: 'Easy',
+    year: 2024,
     accuracy: 72.1,
     frequency: 6,
     question:
@@ -956,7 +960,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Science',
     examRef: 'RRB Group D / NTPC 2023',
     objective: 'NCERT Class 10 Acids, Bases & Salts industrial compounds',
-    difficulty: 'Medium',
+    year: 2023,
     accuracy: 65.3,
     frequency: 5,
     question:
@@ -977,7 +981,7 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     subject: 'General Science',
     examRef: 'RRB ALP CBT-2 2024',
     objective: 'NCERT Class 10 Electricity numerical applications',
-    difficulty: 'Medium',
+    year: 2024,
     accuracy: 58.9,
     frequency: 5,
     question:
@@ -987,4 +991,5 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     explanation:
       '1/Req = 1/6 + 1/3 = 3/6 = 1/2, so Req = 2 Ω. By Ohm’s Law, I = V / Req = 12 V / 2 Ω = 6 A.',
   },
+  ...SSC_CGL_2020_SHIFT2_QUESTIONS,
 ];
