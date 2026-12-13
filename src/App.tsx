@@ -2,57 +2,50 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   OFFICIAL_NOTICES,
   PRACTICE_QUESTIONS,
+  SubjectName,
   UPCOMING_MOCKS,
+  UpcomingMock,
 } from './data/examData';
 import { ActiveTab, Navbar } from './components/Navbar';
 import { FeedView } from './components/FeedView';
 import { PracticeView } from './components/PracticeView';
 import { MockTestsView } from './components/MockTestsView';
 
-const STORAGE_KEY = 'sarkarirank_dashboard_v5';
+const THEME_STORAGE_KEY = 'sarkarirank_theme_v1';
 
-interface PersistedState {
-  registeredMockIds: string[];
-  solvedIds: number[];
-  starredIds: number[];
-}
-
-const DEFAULT_STATE: PersistedState = {
-  registeredMockIds: [],
-  solvedIds: [],
-  starredIds: [1],
-};
-
-function loadState(): PersistedState {
+function loadTheme(): 'light' | 'dark' {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
-    const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    return {
-      ...DEFAULT_STATE,
-      ...parsed,
-      starredIds: Array.isArray(parsed.starredIds)
-        ? parsed.starredIds
-        : DEFAULT_STATE.starredIds,
-    };
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
+      ? 'dark'
+      : 'light';
   } catch {
-    return DEFAULT_STATE;
+    return 'light';
   }
 }
 
+const MOCK_EXAM_TO_ID: Record<UpcomingMock['exam'], string> = {
+  UPSC: 'upsc-cse',
+  SSC: 'ssc-cgl',
+  Banking: 'ibps-po',
+  Railways: 'rrb-ntpc',
+};
+
 export default function App() {
-  const [state, setState] = useState<PersistedState>(loadState);
+  const [theme, setTheme] = useState<'light' | 'dark'>(loadTheme);
   const [activeTab, setActiveTab] = useState<ActiveTab>('feed');
   const [searchQuery, setSearchQuery] = useState('');
   const [practiceExamId, setPracticeExamId] = useState<string | null>(null);
+  const [practiceSubject, setPracticeSubject] = useState<SubjectName | null>(null);
+  const [practiceQuestionId, setPracticeQuestionId] = useState<number | null>(null);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // Ignore storage quota errors
     }
-  }, [state]);
+  }, [theme]);
 
   const filteredNotices = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -65,75 +58,74 @@ export default function App() {
     );
   }, [searchQuery]);
 
-  const handleToggleRegisterMock = (mockId: string) => {
-    setState((prev) => {
-      const exists = prev.registeredMockIds.includes(mockId);
-      return {
-        ...prev,
-        registeredMockIds: exists
-          ? prev.registeredMockIds.filter((id) => id !== mockId)
-          : [...prev.registeredMockIds, mockId],
-      };
-    });
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleMarkSolved = (questionId: number, isCorrect: boolean) => {
-    setState((prev) => {
-      if (!isCorrect || prev.solvedIds.includes(questionId)) {
-        return prev;
-      }
-      return {
-        ...prev,
-        solvedIds: [...prev.solvedIds, questionId],
-      };
-    });
-  };
-
-  const handleToggleStar = (questionId: number) => {
-    setState((prev) => {
-      const exists = prev.starredIds.includes(questionId);
-      return {
-        ...prev,
-        starredIds: exists
-          ? prev.starredIds.filter((id) => id !== questionId)
-          : [...prev.starredIds, questionId],
-      };
-    });
-  };
-
-  const handleCompleteSprint = () => {
-    // Sprint completion callback
-  };
-
-  const openExamInPractice = (examId: string) => {
+  const openExamInPractice = (examId: string, subject?: SubjectName) => {
     setPracticeExamId(examId);
+    setPracticeSubject(subject ?? null);
+    setPracticeQuestionId(null);
+    setActiveTab('practice');
+  };
+
+  const openSubjectInPractice = (subject: SubjectName) => {
+    setPracticeExamId(null);
+    setPracticeSubject(subject);
+    setPracticeQuestionId(null);
+    setActiveTab('practice');
+  };
+
+  const openQuestionInPractice = (questionId: number) => {
+    setPracticeExamId(null);
+    setPracticeSubject(null);
+    setPracticeQuestionId(questionId);
+    setActiveTab('practice');
+  };
+
+  const openRandomInPractice = () => {
+    const pick =
+      PRACTICE_QUESTIONS[Math.floor(Math.random() * PRACTICE_QUESTIONS.length)];
+    setPracticeExamId(null);
+    setPracticeSubject(null);
+    setPracticeQuestionId(pick?.id ?? null);
     setActiveTab('practice');
   };
 
   return (
-    <div className="min-h-screen bg-white text-neutral-800 flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 flex flex-col transition-colors">
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
           setActiveTab(tab);
           if (tab === 'practice') {
             setPracticeExamId(null);
+            setPracticeSubject(null);
+            setPracticeQuestionId(null);
           }
         }}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <div className="flex-1">
         {activeTab === 'feed' && (
           <FeedView
             upcomingMocks={UPCOMING_MOCKS}
-            registeredMockIds={state.registeredMockIds}
-            onToggleRegisterMock={handleToggleRegisterMock}
             notices={filteredNotices}
+            questions={PRACTICE_QUESTIONS}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
             onOpenExamPractice={openExamInPractice}
+            onOpenSubjectPractice={openSubjectInPractice}
+            onOpenQuestionPractice={openQuestionInPractice}
+            onOpenRandomPractice={openRandomInPractice}
             onStartCrashCourse={() => {
               setPracticeExamId(null);
+              setPracticeSubject(null);
+              setPracticeQuestionId(null);
               setActiveTab('practice');
             }}
             onOpenMocks={() => setActiveTab('mocks')}
@@ -143,11 +135,9 @@ export default function App() {
         {activeTab === 'practice' && (
           <PracticeView
             questions={PRACTICE_QUESTIONS}
-            solvedIds={state.solvedIds}
-            starredIds={state.starredIds}
             initialExamId={practiceExamId}
-            onToggleStar={handleToggleStar}
-            onMarkSolved={handleMarkSolved}
+            initialSubject={practiceSubject}
+            initialQuestionId={practiceQuestionId}
             searchQuery={searchQuery}
           />
         )}
@@ -155,42 +145,115 @@ export default function App() {
         {activeTab === 'mocks' && (
           <MockTestsView
             upcomingMocks={UPCOMING_MOCKS}
-            registeredMockIds={state.registeredMockIds}
-            onToggleRegisterMock={handleToggleRegisterMock}
             practiceQuestions={PRACTICE_QUESTIONS}
-            onCompleteSprint={handleCompleteSprint}
+            onPracticeExam={(examTag) =>
+              openExamInPractice(MOCK_EXAM_TO_ID[examTag])
+            }
           />
         )}
       </div>
 
-      <footer className="border-t border-neutral-200 mt-12 py-6">
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
-          <span>SarkariRank · Indian Government Exam Preparation Hub</span>
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => setActiveTab('feed')}
-              className="hover:text-neutral-900 cursor-pointer"
-            >
-              Home
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setPracticeExamId(null);
-                setActiveTab('practice');
-              }}
-              className="hover:text-neutral-900 cursor-pointer"
-            >
-              Exam PYQ Bank
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('mocks')}
-              className="hover:text-neutral-900 cursor-pointer"
-            >
-              Mock Schedule
-            </button>
+      <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-300 py-12">
+        <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+            <div>
+              <div className="text-base font-bold text-white">SarkariRank</div>
+              <p className="mt-2.5 text-xs text-slate-400 leading-relaxed max-w-xs">
+                Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
+              </p>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+                PRACTICE EXAMS
+              </div>
+              <div className="space-y-2 text-xs">
+                {['upsc-cse', 'ssc-cgl', 'ibps-po', 'rrb-ntpc', 'nda-cds', 'state-psc'].map(
+                  (id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => openExamInPractice(id)}
+                      className="block hover:text-white cursor-pointer uppercase"
+                    >
+                      {id.replace('-', ' ')}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+                CORE SUBJECTS
+              </div>
+              <div className="space-y-2 text-xs">
+                {(
+                  [
+                    'Indian Polity',
+                    'Modern History',
+                    'Indian Economy',
+                    'Quantitative Aptitude',
+                    'General Science',
+                    'Banking Awareness',
+                  ] as SubjectName[]
+                ).map((subj) => (
+                  <button
+                    key={subj}
+                    type="button"
+                    onClick={() => openSubjectInPractice(subj)}
+                    className="block hover:text-white cursor-pointer"
+                  >
+                    {subj}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-bold tracking-wider text-slate-400 mb-3">
+                WORKSPACE
+              </div>
+              <div className="space-y-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('feed')}
+                  className="block hover:text-white cursor-pointer"
+                >
+                  Home
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPracticeExamId(null);
+                    setPracticeSubject(null);
+                    setPracticeQuestionId(null);
+                    setActiveTab('practice');
+                  }}
+                  className="block hover:text-white cursor-pointer"
+                >
+                  Practice PYQs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('mocks')}
+                  className="block hover:text-white cursor-pointer"
+                >
+                  Mock Arena
+                </button>
+                <button
+                  type="button"
+                  onClick={openRandomInPractice}
+                  className="block hover:text-white cursor-pointer"
+                >
+                  Random PYQ Drill
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6 text-xs text-slate-500">
+            © 2026 SarkariRank · Open Indian Government Exam PYQ Practice.
           </div>
         </div>
       </footer>

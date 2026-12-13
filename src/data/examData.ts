@@ -59,6 +59,8 @@ export const ASSETS = {
   promoCrashCourse: '/src/assets/images/promo_crash_course_1797154355381.jpg',
   trophyGold: '/src/assets/images/trophy_contest_gold_1797154355249.jpg',
   officialEmblem: '/src/assets/images/avatar_official_emblem_1797154356573.jpg',
+  heroExamLibrary: '/src/assets/images/hero_exam_library_1797157382393.jpg',
+  featureExamBooks: '/src/assets/images/feature_exam_books_1797157382579.jpg',
 } as const;
 
 export const EXAM_CATALOG: ExamInfo[] = [
