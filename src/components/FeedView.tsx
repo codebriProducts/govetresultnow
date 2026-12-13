@@ -233,91 +233,91 @@ export const FeedView: React.FC<FeedViewProps> = ({
   return (
     <div className="bg-[var(--bg)] text-[var(--text)]">
       {/* SECTION 1: WARM EDITORIAL DARK HERO BANNER (Flat warm espresso, zero gradients) */}
-      <section className="relative overflow-hidden bg-[var(--hero-bg)] text-[var(--hero-text)] border-b border-[var(--hero-border)]">
-        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden bg-[var(--hero-bg)] text-[var(--hero-text)] border-b border-[var(--hero-border)] min-h-[calc(100svh-3.5rem)] flex items-center">
+        <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 py-7 sm:py-10 lg:py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             {/* Left Copy & Search */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5">
               <button
                 type="button"
                 onClick={onStartCrashCourse}
-                className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left"
+                className="inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-md bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[11px] sm:text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left"
               >
                 <span className="px-1.5 py-0.5 rounded bg-[var(--accent)] text-[10px] font-bold text-[var(--accent-text)] shrink-0">
                   FREE
                 </span>
-                <span className="truncate">
+                <span className="truncate min-w-0">
                   Direct PYQs for UPSC, SSC, Banking &amp; Railways — Zero Login
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-80" />
               </button>
 
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.12] [text-wrap:balance]">
+              <h1 className="text-[26px] sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] [text-wrap:balance]">
                 Practise for UPSC, SSC, Banking and State PCS on{' '}
                 <span className="text-[var(--accent)]">real exam-style tests</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-[var(--hero-muted)] leading-relaxed max-w-xl">
+              <p className="text-xs sm:text-base text-[var(--hero-muted)] leading-relaxed max-w-xl">
                 Full subject and exam question banks, previous year papers across 6 national recruitment boards, and timed mini-mocks with verified explanations.
               </p>
 
               {/* Search Bar */}
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] rounded-md p-1.5 max-w-lg shadow-lg"
+                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] rounded-md p-1 sm:p-1.5 w-full max-w-lg shadow-lg"
               >
-                <Search className="w-4 h-4 text-[var(--text-muted)] ml-2.5 shrink-0" />
+                <Search className="w-4 h-4 text-[var(--text-muted)] ml-2 sm:ml-2.5 shrink-0" />
                 <input
                   type="text"
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
                   placeholder="Search any question, Article, or exam"
                   aria-label="Search any PYQ or exam"
-                  className="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-transparent focus:outline-none"
+                  className="flex-1 min-w-0 px-2.5 sm:px-3 py-2 text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-transparent focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer"
+                  className="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer min-h-[38px]"
                 >
                   Search
                 </button>
               </form>
 
               {/* Primary & Secondary CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={onOpenMocks}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Start a mock test
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
                   onClick={onStartCrashCourse}
-                  className="px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Practice PYQs
                 </button>
               </div>
 
               {/* Clean Bottom Stats Row */}
-              <div className="pt-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-[var(--hero-muted)]">
+              <div className="pt-2 sm:pt-4 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-3 sm:gap-x-8 text-[11px] sm:text-xs text-[var(--hero-muted)]">
                 <div>
-                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-sm">
+                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-xs sm:text-sm block sm:inline">
                     {questions.length}+
                   </span>{' '}
                   official PYQs
                 </div>
                 <div>
-                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-sm">
+                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-xs sm:text-sm block sm:inline">
                     {EXAM_CATALOG.length}
                   </span>{' '}
                   exam tracks
                 </div>
                 <div>
-                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-sm">
+                  <span className="font-mono-tabular font-bold text-[var(--hero-text)] text-xs sm:text-sm block sm:inline">
                     {subjectCounts.length}
                   </span>{' '}
                   core subjects
@@ -326,9 +326,9 @@ export const FeedView: React.FC<FeedViewProps> = ({
             </div>
 
             {/* Right Interactive Exam Promo Carousel */}
-            <div className="lg:col-span-6">
-              <div className="rounded-lg border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2.5">
-                <div className="relative rounded-md overflow-hidden aspect-[16/9.5]">
+            <div className="lg:col-span-6 min-w-0">
+              <div className="rounded-lg border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2 sm:p-2.5">
+                <div className="relative rounded-md overflow-hidden min-h-[235px] sm:min-h-[270px] sm:aspect-[16/9.5] flex">
                   <img
                     src={currentSlide.image}
                     alt={currentSlide.title}
@@ -336,7 +336,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-[var(--hero-bg)]/85" />
-                  <div className="relative h-full p-6 sm:p-7 flex flex-col justify-between">
+                  <div className="relative w-full p-4 sm:p-7 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between">
                       <span className="px-2 py-0.5 rounded bg-[var(--accent)] text-[10px] font-bold tracking-wide text-[var(--accent-text)]">
                         {currentSlide.kicker}
@@ -344,16 +344,16 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     </div>
 
                     <div className="max-w-sm">
-                      <h2 className="text-xl sm:text-2xl font-bold text-[var(--hero-text)] leading-tight">
+                      <h2 className="text-lg sm:text-2xl font-bold text-[var(--hero-text)] leading-tight">
                         {currentSlide.title}
                       </h2>
-                      <p className="text-xs text-[var(--hero-muted)] mt-1.5">
+                      <p className="text-xs text-[var(--hero-muted)] mt-1.5 leading-relaxed">
                         {currentSlide.subtitle}
                       </p>
                       <button
                         type="button"
                         onClick={() => onOpenExamPractice(currentSlide.examId)}
-                        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
+                        className="mt-3.5 sm:mt-4 inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
                       >
                         {currentSlide.ctaLabel}
                         <ArrowRight className="w-3.5 h-3.5" />
