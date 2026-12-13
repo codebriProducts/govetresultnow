@@ -1,0 +1,6 @@
+{
+  "name": "SarkariRank",
+  "description": "Indian Government Exam preparation feed, All-India mock tests, PYQ practice bank, and aspirant discussions for UPSC, SSC, Banking, and Railways.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
