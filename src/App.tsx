@@ -162,7 +162,8 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t border-[var(--hero-border)] bg-[var(--hero-bg)] text-[var(--hero-muted)] py-10 sm:py-12">
+      {activeTab !== 'practice' && (
+        <footer className="border-t border-[var(--hero-border)] bg-[var(--hero-bg)] text-[var(--hero-muted)] py-10 sm:py-12">
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--hero-border)]">
             {/* Column 1: Brand & Quick Workspace Links */}
@@ -173,7 +174,7 @@ export default function App() {
                     src={ASSETS.brandLogo}
                     alt="GovResultNow logo"
                     referrerPolicy="no-referrer"
-                    className="w-7 h-7 rounded-md object-cover border border-[var(--hero-border)]"
+                    className="w-7 h-7 object-cover border border-[var(--hero-border)]"
                   />
                   <div className="text-base font-bold text-[var(--hero-text)]">
                     GovResultNow
@@ -282,6 +283,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      )}
     </div>
   );
 }

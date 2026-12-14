@@ -173,7 +173,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     <>
       <div
         aria-label="Advertisement"
-        className={`relative rounded-lg border overflow-hidden ${
+        className={`relative border overflow-hidden ${
           ADSENSE_CLIENT
             ? 'bg-[var(--surface)] border-[var(--border)] min-h-[90px]'
             : containerStyle
@@ -207,7 +207,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${ctaStyle}`}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${ctaStyle}`}
             >
               {creative.cta}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -232,7 +232,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                 {creative.advertiser}
               </span>
               <span
-                className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                className={`px-1.5 py-0.5 text-[10px] font-semibold border ${
                   creative.tone === 'dark'
                     ? 'bg-[var(--hero-surface)] border-[var(--hero-border)] text-[var(--hero-text)]'
                     : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text-muted)]'
@@ -266,7 +266,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${ctaStyle}`}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${ctaStyle}`}
               >
                 {creative.cta}
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${ctaStyle}`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${ctaStyle}`}
             >
               {creative.cta}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Close advertisement"
-            className="absolute top-2 right-2 z-20 p-1 rounded-md bg-[var(--hero-surface)] border border-[var(--hero-border)] text-[var(--hero-text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="absolute top-2 right-2 z-20 p-1 bg-[var(--hero-surface)] border border-[var(--hero-border)] text-[var(--hero-text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -310,7 +310,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-[var(--scrim)] flex items-center justify-center p-4">
-          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-lg max-w-md w-full p-6 shadow-xl">
+          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] max-w-md w-full p-6 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <span className="text-xs font-medium text-[var(--text-muted)]">
                 {creative.tag} · {creative.advertiser}
@@ -319,7 +319,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close ad details"
-                className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+                className="p-1 text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -332,7 +332,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               {creative.details}
             </p>
 
-            <div className="mt-4 p-3 rounded-md bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-xs">
+            <div className="mt-4 p-3 bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-xs">
               <span className="text-[var(--text-muted)]">Partner Coupon Code</span>
               <span className="font-mono-tabular font-bold text-[var(--accent)]">
                 {creative.offerCode}
@@ -343,7 +343,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
               >
                 Done
                 <ExternalLink className="w-3 h-3" />

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -41,44 +41,10 @@ interface FeedViewProps {
   onOpenMocks: () => void;
 }
 
-interface HeroSlide {
-  id: string;
-  examId: string;
-  kicker: string;
-  title: string;
-  subtitle: string;
-  ctaLabel: string;
-  image: string;
-}
-
-const HERO_SLIDES: HeroSlide[] = [
-  {
-    id: 'slide-upsc',
-    examId: 'upsc-cse',
-    kicker: 'NEW PATTERN PYQS',
-    title: 'UPSC CSE PRELIMS GS-I PRACTICE',
-    subtitle: 'Indian Polity, Modern History, Economy & Environment',
-    ctaLabel: 'Explore Track',
-    image: ASSETS.heroExamLibrary,
-  },
-  {
-    id: 'slide-ssc',
-    examId: 'ssc-cgl',
-    kicker: 'TIER-I & TIER-II',
-    title: 'SSC CGL QUANT & REASONING DRILL',
-    subtitle: 'High-frequency arithmetic, algebra, grammar & static GK',
-    ctaLabel: 'Practice Now',
-    image: ASSETS.featureExamBooks,
-  },
-  {
-    id: 'slide-ibps',
-    examId: 'ibps-po',
-    kicker: 'BANKING SPECIAL',
-    title: 'IBPS & SBI PO MAINS CAPSULE',
-    subtitle: 'RBI Monetary Policy, PSL norms & Data Interpretation',
-    ctaLabel: 'Start Set',
-    image: ASSETS.promoCrashCourse,
-  },
+const FEATURED_HERO_EXAMS = [
+  { id: 'upsc-cse', label: 'UPSC CSE', tag: 'GS-I & CSAT' },
+  { id: 'ssc-cgl', label: 'SSC CGL', tag: '100+ Shift PYQs' },
+  { id: 'ibps-po', label: 'IBPS & SBI PO', tag: 'Mains & RBI' },
 ];
 
 interface ExamTile {
@@ -122,19 +88,11 @@ export const FeedView: React.FC<FeedViewProps> = ({
   onOpenMocks,
 }) => {
   const [heroSearch, setHeroSearch] = useState('');
-  const [slideIdx, setSlideIdx] = useState(0);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const [demoIdx, setDemoIdx] = useState(0);
   const [demoChoice, setDemoChoice] = useState<number | null>(null);
   const [demoChecked, setDemoChecked] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const subjectCounts = useMemo(() => {
     const map = new Map<SubjectName, number>();
@@ -147,7 +105,6 @@ export const FeedView: React.FC<FeedViewProps> = ({
     }));
   }, [questions]);
 
-  const currentSlide = HERO_SLIDES[slideIdx % HERO_SLIDES.length];
   const activeDemo = questions[demoIdx % questions.length];
 
   const handleHeroSearchSubmit = (e: React.FormEvent) => {
@@ -241,9 +198,9 @@ export const FeedView: React.FC<FeedViewProps> = ({
               <button
                 type="button"
                 onClick={onStartCrashCourse}
-                className="inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-md bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[11px] sm:text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left"
+                className="inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 px-3 py-1.5 bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[11px] sm:text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left"
               >
-                <span className="px-1.5 py-0.5 rounded bg-[var(--accent)] text-[10px] font-bold text-[var(--accent-text)] shrink-0">
+                <span className="px-1.5 py-0.5 bg-[var(--accent)] text-[10px] font-bold text-[var(--accent-text)] shrink-0">
                   FREE
                 </span>
                 <span className="truncate min-w-0">
@@ -264,7 +221,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               {/* Search Bar */}
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] rounded-md p-1 sm:p-1.5 w-full max-w-lg shadow-lg"
+                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] p-1 sm:p-1.5 w-full max-w-lg shadow-lg"
               >
                 <Search className="w-4 h-4 text-[var(--text-muted)] ml-2 sm:ml-2.5 shrink-0" />
                 <input
@@ -277,7 +234,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 />
                 <button
                   type="submit"
-                  className="px-3.5 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer min-h-[38px]"
+                  className="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer min-h-[38px]"
                 >
                   Search
                 </button>
@@ -288,7 +245,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMocks}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Start a mock test
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -296,7 +253,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 <button
                   type="button"
                   onClick={onStartCrashCourse}
-                  className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Practice PYQs
                 </button>
@@ -325,61 +282,59 @@ export const FeedView: React.FC<FeedViewProps> = ({
               </div>
             </div>
 
-            {/* Right Interactive Exam Promo Carousel */}
+            {/* Right Static Exam Spotlight Panel (No Carousel) */}
             <div className="lg:col-span-6 min-w-0">
-              <div className="rounded-lg border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2 sm:p-2.5">
-                <div className="relative rounded-md overflow-hidden min-h-[235px] sm:min-h-[270px] sm:aspect-[16/9.5] flex">
+              <div className="border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2 sm:p-2.5">
+                <div className="relative overflow-hidden min-h-[240px] sm:min-h-[280px] flex">
                   <img
-                    src={currentSlide.image}
-                    alt={currentSlide.title}
+                    src={ASSETS.heroExamLibrary}
+                    alt="Indian Government Exam PYQ Archive"
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-[var(--hero-bg)]/85" />
                   <div className="relative w-full p-4 sm:p-7 flex flex-col justify-between gap-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded bg-[var(--accent)] text-[10px] font-bold tracking-wide text-[var(--accent-text)]">
-                        {currentSlide.kicker}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2 py-0.5 bg-[var(--accent)] text-[10px] font-bold tracking-wide text-[var(--accent-text)]">
+                        OFFICIAL PYQ ARCHIVE
+                      </span>
+                      <span className="text-[11px] font-mono-tabular text-[var(--hero-muted)]">
+                        {questions.length} Questions
                       </span>
                     </div>
 
-                    <div className="max-w-sm">
+                    <div className="max-w-md">
                       <h2 className="text-lg sm:text-2xl font-bold text-[var(--hero-text)] leading-tight">
-                        {currentSlide.title}
+                        UPSC CSE, SSC CGL &amp; Banking Solved Papers
                       </h2>
                       <p className="text-xs text-[var(--hero-muted)] mt-1.5 leading-relaxed">
-                        {currentSlide.subtitle}
+                        Filter instantly by exam track, subject, and exam year — including full SSC CGL Shift-2 sets with official solutions.
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => onOpenExamPractice(currentSlide.examId)}
-                        className="mt-3.5 sm:mt-4 inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
-                      >
-                        {currentSlide.ctaLabel}
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {FEATURED_HERO_EXAMS.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => onOpenExamPractice(item.id)}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-semibold bg-[var(--hero-bg)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer"
+                          >
+                            <span>{item.label}</span>
+                            <span className="text-[10px] text-[var(--accent)] font-mono-tabular">
+                              {item.tag}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Carousel Dots + Link */}
               <div className="mt-3 flex items-center justify-between px-1">
-                <div className="flex items-center gap-1.5">
-                  {HERO_SLIDES.map((sl, i) => (
-                    <button
-                      key={sl.id}
-                      type="button"
-                      onClick={() => setSlideIdx(i)}
-                      aria-label={`Slide ${i + 1}`}
-                      className={`h-1.5 rounded-sm transition-all cursor-pointer ${
-                        i === slideIdx
-                          ? 'w-5 bg-[var(--accent)]'
-                          : 'w-1.5 bg-[var(--hero-border)] hover:bg-[var(--hero-muted)]'
-                      }`}
-                    />
-                  ))}
-                </div>
+                <span className="text-xs text-[var(--hero-muted)]">
+                  Updated with 2020–2024 Official Exam Papers
+                </span>
                 <button
                   type="button"
                   onClick={onStartCrashCourse}
@@ -404,7 +359,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--accent-soft)] border border-[var(--border)] text-[11px] font-bold text-[var(--accent)]">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[var(--accent-soft)] border border-[var(--border)] text-[11px] font-bold text-[var(--accent)]">
                 <Target className="w-3.5 h-3.5" />
                 INSTANT PYQ WORKSPACE
               </div>
@@ -426,7 +381,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   'Attempt online with live stopwatch and instant official solutions',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-4 h-4 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3" strokeWidth={2.5} />
                     </span>
                     <span>{item}</span>
@@ -438,7 +393,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 <button
                   type="button"
                   onClick={onStartCrashCourse}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
                 >
                   Open PYQ Bank
                   <ArrowRight className="w-4 h-4" />
@@ -451,13 +406,13 @@ export const FeedView: React.FC<FeedViewProps> = ({
 
             {/* Right Visual Layered Paper Mockup (Flat warm surface, zero gradient) */}
             <div className="lg:col-span-6">
-              <div className="rounded-lg bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 relative">
+              <div className=" bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 relative">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                   {/* Card 1: UPSC Paper Preview */}
                   <button
                     type="button"
                     onClick={() => onOpenExamPractice('upsc-cse')}
-                    className="rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] p-4 text-left shadow-sm hover:border-[var(--accent)] transition-colors cursor-pointer"
+                    className=" bg-[var(--surface-elevated)] border border-[var(--border)] p-4 text-left shadow-sm hover:border-[var(--accent)] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between text-[10px] font-semibold text-[var(--accent)]">
                       <span>UPSC CSE Prelims</span>
@@ -481,7 +436,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenExamPractice('ssc-cgl')}
-                    className="rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] p-4 text-left shadow-sm hover:border-[var(--accent)] transition-colors cursor-pointer sm:mt-5"
+                    className=" bg-[var(--surface-elevated)] border border-[var(--border)] p-4 text-left shadow-sm hover:border-[var(--accent)] transition-colors cursor-pointer sm:mt-5"
                   >
                     <div className="flex items-center justify-between text-[10px] font-semibold text-[var(--accent)]">
                       <span>SSC CGL Tier-I &amp; II</span>
@@ -537,7 +492,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   key={card.id}
                   type="button"
                   onClick={() => onOpenExamPractice(card.id)}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-left flex items-center justify-between gap-2 hover:border-[var(--accent)] transition-colors cursor-pointer"
+                  className=" border border-[var(--border)] bg-[var(--surface-elevated)] p-4 text-left flex items-center justify-between gap-2 hover:border-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <div>
                     <div className="text-xs font-bold text-[var(--text)]">
@@ -561,7 +516,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] py-4 px-4 text-center"
+                  className=" border border-[var(--border)] bg-[var(--surface)] py-4 px-4 text-center"
                 >
                   <div className="text-xl font-bold font-mono-tabular text-[var(--accent)]">
                     {stat.val}
@@ -597,7 +552,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 key={tile.label}
                 type="button"
                 onClick={tile.action}
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-4 text-left flex items-center justify-between gap-2 transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer group"
+                className=" border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-4 text-left flex items-center justify-between gap-2 transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer group"
               >
                 <div className="min-w-0">
                   <div className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
@@ -607,7 +562,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     Explore →
                   </div>
                 </div>
-                <span className="font-mono-tabular text-sm font-extrabold shrink-0 select-none px-2 py-1 rounded bg-[var(--accent-soft)] text-[var(--accent)]">
+                <span className="font-mono-tabular text-sm font-extrabold shrink-0 select-none px-2 py-1 bg-[var(--accent-soft)] text-[var(--accent)]">
                   {tile.code}
                 </span>
               </button>
@@ -635,10 +590,10 @@ export const FeedView: React.FC<FeedViewProps> = ({
             {platformFeatures.map((feat) => (
               <div
                 key={feat.title}
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-6 flex flex-col justify-between hover:border-[var(--accent)] transition-colors"
+                className=" border border-[var(--border)] bg-[var(--surface-elevated)] p-6 flex flex-col justify-between hover:border-[var(--accent)] transition-colors"
               >
                 <div>
-                  <div className="w-9 h-9 rounded-md flex items-center justify-center bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border)]">
+                  <div className="w-9 h-9 flex items-center justify-center bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border)]">
                     {feat.icon}
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[var(--text)]">
@@ -683,7 +638,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   key={ex.id}
                   type="button"
                   onClick={() => onOpenExamPractice(ex.id)}
-                  className="rounded-lg border border-[var(--hero-border)] bg-[var(--hero-surface)] hover:border-[var(--accent)] p-4 text-center transition-colors cursor-pointer"
+                  className=" border border-[var(--hero-border)] bg-[var(--hero-surface)] hover:border-[var(--accent)] p-4 text-center transition-colors cursor-pointer"
                 >
                   <div className="text-xl font-bold font-mono-tabular text-[var(--hero-text)]">
                     {count}
@@ -704,7 +659,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
           {/* Left: Live Interactive Sample Question */}
           <div className="lg:col-span-8 space-y-5">
             {activeDemo && (
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
+              <div className=" border border-[var(--border)] bg-[var(--surface-elevated)] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
                   <div>
                     <p className="text-[11px] font-bold tracking-wider text-[var(--accent)]">
@@ -726,7 +681,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                         setDemoChecked(false);
                       }}
                       aria-label="Previous question"
-                      className="p-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                      className="p-1.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -738,7 +693,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                         setDemoChecked(false);
                       }}
                       aria-label="Next question"
-                      className="p-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                      className="p-1.5 border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -780,7 +735,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                         type="button"
                         disabled={demoChecked}
                         onClick={() => setDemoChoice(idx)}
-                        className={`text-left px-3.5 py-2.5 rounded-md text-xs sm:text-[13px] border transition-colors flex items-start gap-2 cursor-pointer disabled:cursor-default ${cls}`}
+                        className={`text-left px-3.5 py-2.5 text-xs sm:text-[13px] border transition-colors flex items-start gap-2 cursor-pointer disabled:cursor-default ${cls}`}
                       >
                         <span className="font-mono-tabular font-bold shrink-0">
                           ({String.fromCharCode(65 + idx)})
@@ -797,7 +752,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                       type="button"
                       disabled={demoChoice === null}
                       onClick={() => setDemoChecked(true)}
-                      className="px-4 py-2 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      className="px-4 py-2 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Check Answer
                     </button>
@@ -838,7 +793,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 </div>
 
                 {demoChecked && (
-                  <p className="mt-3 p-3 rounded-md bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="mt-3 p-3 bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)] leading-relaxed">
                     <span className="font-semibold text-[var(--text)]">
                       Explanation:{' '}
                     </span>
@@ -856,7 +811,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
           <aside className="lg:col-span-4 space-y-5">
             <AdSlot variant="rectangle" slotId="2222222222" />
 
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+            <div className=" border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
               <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                 <h3 className="text-sm font-bold text-[var(--text)]">
                   Upcoming Mock Schedule
@@ -908,7 +863,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               return (
                 <div
                   key={item.q}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden"
+                  className=" border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -918,7 +873,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                       {item.q}
                     </span>
-                    <span className="w-6 h-6 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
                       {isOpen ? (
                         <Minus className="w-3.5 h-3.5" />
                       ) : (
@@ -941,7 +896,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       {/* SECTION 8: FLAT ACCENT CLOSING CTA BANNER (Zero gradient) */}
       <section className="pb-14">
         <div className="max-w-[980px] mx-auto px-4 sm:px-6">
-          <div className="rounded-lg bg-[var(--accent)] text-[var(--accent-text)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-md">
+          <div className=" bg-[var(--accent)] text-[var(--accent-text)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-md">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
                 Practice anytime, anywhere
@@ -954,7 +909,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               <button
                 type="button"
                 onClick={onStartCrashCourse}
-                className="px-5 py-2.5 rounded-md text-xs sm:text-sm font-bold bg-[var(--hero-bg)] hover:bg-[var(--hero-surface)] text-[var(--hero-text)] border border-[var(--hero-border)] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-5 py-2.5 text-xs sm:text-sm font-bold bg-[var(--hero-bg)] hover:bg-[var(--hero-surface)] text-[var(--hero-text)] border border-[var(--hero-border)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Open Practice Bank →
               </button>

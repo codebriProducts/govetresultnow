@@ -57,14 +57,14 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
       <AdSlot variant="leaderboard" slotId="6666666666" />
 
       {/* Live 5-Question Timed Mini-Mock */}
-      <section className="rounded-lg border border-[var(--border)] p-6 bg-[var(--surface-elevated)]">
+      <section className=" border border-[var(--border)] p-6 bg-[var(--surface-elevated)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <img
               src={ASSETS.trophyGold}
               alt="All-India Live Mock Trophy"
               referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-md object-contain shrink-0 bg-[var(--surface)] p-1 border border-[var(--border)]"
+              className="w-12 h-12 object-contain shrink-0 bg-[var(--surface)] p-1 border border-[var(--border)]"
             />
             <div>
               <h1 className="text-lg font-bold text-[var(--text)]">
@@ -80,13 +80,13 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
             <button
               type="button"
               onClick={startSprint}
-              className="px-4 py-2.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="px-4 py-2.5 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               Start Live Mini-Mock
             </button>
           ) : (
             <div className="flex items-center gap-3 shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-md text-sm font-mono-tabular font-semibold text-[var(--text)] px-3 py-1.5 bg-[var(--surface)] border border-[var(--border)]">
+              <span className="inline-flex items-center gap-1.5 text-sm font-mono-tabular font-semibold text-[var(--text)] px-3 py-1.5 bg-[var(--surface)] border border-[var(--border)]">
                 <Clock className="w-4 h-4 text-[var(--accent)]" />
                 {mins}:{secs}
               </span>
@@ -94,7 +94,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
                 <button
                   type="button"
                   onClick={startSprint}
-                  className="px-3.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
                 >
                   Retake
                 </button>
@@ -106,7 +106,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
         {sprintActive && (
           <div className="mt-6 pt-5 border-t border-[var(--border)] space-y-6">
             {sprintSubmitted && (
-              <div className="p-4 rounded-md bg-[var(--success-soft)] border border-[var(--success-border)] flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 bg-[var(--success-soft)] border border-[var(--success-border)] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[var(--success)]">
                   <CheckCircle2 className="w-4 h-4" />
                   Mini-Mock Complete — Score:{' '}
@@ -154,7 +154,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
                         type="button"
                         disabled={sprintSubmitted}
                         onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
-                        className={`text-left px-3.5 py-2.5 rounded-md text-xs border transition-colors cursor-pointer disabled:cursor-default ${cls}`}
+                        className={`text-left px-3.5 py-2.5 text-xs border transition-colors cursor-pointer disabled:cursor-default ${cls}`}
                       >
                         <span className="font-mono-tabular font-semibold mr-1.5">
                           ({String.fromCharCode(65 + oIdx)})
@@ -178,7 +178,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
                 <button
                   type="button"
                   onClick={finishSprint}
-                  className="px-5 py-2.5 rounded-md text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
                 >
                   Submit Mini-Mock
                 </button>
@@ -189,7 +189,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
       </section>
 
       {/* Upcoming National Mock Calendar */}
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden">
+      <section className=" border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden">
         <div className="px-5 py-4 border-b border-[var(--border)]">
           <h2 className="text-base font-bold text-[var(--text)]">
             Upcoming Exam Mock Schedule &amp; PYQ Prep
@@ -209,7 +209,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
                   src={ASSETS.trophyGold}
                   alt={mock.title}
                   referrerPolicy="no-referrer"
-                  className="w-9 h-9 rounded-md object-contain shrink-0 mt-0.5 bg-[var(--surface)] p-0.5 border border-[var(--border)]"
+                  className="w-9 h-9 object-contain shrink-0 mt-0.5 bg-[var(--surface)] p-0.5 border border-[var(--border)]"
                 />
                 <div>
                   <div className="text-xs text-[var(--text-muted)] font-mono-tabular">
@@ -226,7 +226,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPracticeExam(mock.exam)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Practice {mock.exam} PYQs
                 <ArrowRight className="w-3.5 h-3.5" />
