@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpenCheck, ExternalLink, X } from 'lucide-react';
+import {
+  MdAutoStories,
+  MdClose,
+  MdNorthEast,
+  MdOpenInNew,
+} from './MaterialIcons';
 import { ASSETS } from '../data/examData';
 
 export type AdVariant = 'leaderboard' | 'rectangle' | 'infeed';
@@ -173,7 +178,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     <>
       <div
         aria-label="Advertisement"
-        className={`relative border overflow-hidden ${
+        className={`relative border overflow-hidden rounded-md ${
           ADSENSE_CLIENT
             ? 'bg-[var(--surface)] border-[var(--border)] min-h-[90px]'
             : containerStyle
@@ -207,10 +212,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${ctaStyle}`}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer rounded-md ${ctaStyle}`}
             >
               {creative.cta}
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <MdNorthEast className="w-3.5 h-3.5" />
             </button>
           </div>
         ) : variant === 'rectangle' ? (
@@ -232,7 +237,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                 {creative.advertiser}
               </span>
               <span
-                className={`px-1.5 py-0.5 text-[10px] font-semibold border ${
+                className={`px-1.5 py-0.5 text-[10px] font-semibold border rounded ${
                   creative.tone === 'dark'
                     ? 'bg-[var(--hero-surface)] border-[var(--hero-border)] text-[var(--hero-text)]'
                     : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text-muted)]'
@@ -250,7 +255,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                     : 'text-[var(--accent)]'
                 }`}
               >
-                <BookOpenCheck className="w-3.5 h-3.5" />
+                <MdAutoStories className="w-3.5 h-3.5" />
                 <span>Exam Prep Partner</span>
               </div>
               <h3 className="text-base font-bold leading-snug">{creative.headline}</h3>
@@ -266,10 +271,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${ctaStyle}`}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap cursor-pointer transition-colors rounded-md ${ctaStyle}`}
               >
                 {creative.cta}
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <MdNorthEast className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -277,7 +282,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
           <div className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
               <div className={`flex items-center gap-2 text-[11px] ${mutedTextStyle}`}>
-                <BookOpenCheck className="w-3 h-3 shrink-0 text-[var(--accent)]" />
+                <MdAutoStories className="w-3 h-3 shrink-0 text-[var(--accent)]" />
                 <span className="font-semibold">
                   {creative.tag} · {creative.advertiser}
                 </span>
@@ -288,10 +293,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${ctaStyle}`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors rounded-md ${ctaStyle}`}
             >
               {creative.cta}
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <MdNorthEast className="w-3.5 h-3.5" />
             </button>
           </div>
         )}
@@ -301,16 +306,16 @@ export const AdSlot: React.FC<AdSlotProps> = ({
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Close advertisement"
-            className="absolute top-2 right-2 z-20 p-1 bg-[var(--hero-surface)] border border-[var(--hero-border)] text-[var(--hero-text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="absolute top-2 right-2 z-20 p-1 bg-[var(--hero-surface)] border border-[var(--hero-border)] text-[var(--hero-text)] hover:border-[var(--accent)] transition-colors cursor-pointer rounded"
           >
-            <X className="w-3.5 h-3.5" />
+            <MdClose className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-[var(--scrim)] flex items-center justify-center p-4">
-          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] max-w-md w-full p-6 shadow-xl">
+          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] max-w-md w-full p-6 shadow-xl rounded-md">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <span className="text-xs font-medium text-[var(--text-muted)]">
                 {creative.tag} · {creative.advertiser}
@@ -321,7 +326,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
                 aria-label="Close ad details"
                 className="p-1 text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <MdClose className="w-4 h-4" />
               </button>
             </div>
 
@@ -332,7 +337,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               {creative.details}
             </p>
 
-            <div className="mt-4 p-3 bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-xs">
+            <div className="mt-4 p-3 bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-xs rounded-md">
               <span className="text-[var(--text-muted)]">Partner Coupon Code</span>
               <span className="font-mono-tabular font-bold text-[var(--accent)]">
                 {creative.offerCode}
@@ -343,10 +348,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer rounded-md"
               >
                 Done
-                <ExternalLink className="w-3 h-3" />
+                <MdOpenInNew className="w-3 h-3" />
               </button>
             </div>
           </div>

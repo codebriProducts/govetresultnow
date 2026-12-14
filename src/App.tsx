@@ -174,7 +174,7 @@ export default function App() {
                     src={ASSETS.brandLogo}
                     alt="GovResultNow logo"
                     referrerPolicy="no-referrer"
-                    className="w-7 h-7 object-cover border border-[var(--hero-border)]"
+                    className="w-7 h-7 object-cover border border-[var(--hero-border)] rounded"
                   />
                   <div className="text-base font-bold text-[var(--hero-text)]">
                     GovResultNow

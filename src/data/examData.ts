@@ -71,7 +71,7 @@ export const ASSETS = {
 export const EXAM_CATALOG: ExamInfo[] = [
   {
     id: 'upsc-cse',
-    name: 'UPSC CSE',
+    name: 'UPSC CSE (IAS / IPS)',
     authority: 'Union Public Service Commission · Prelims & Mains',
     description:
       'Civil Services GS Paper-I PYQs across Constitutional Polity, Modern History, Economy, Geography, and Ecology.',
@@ -137,7 +137,7 @@ export const EXAM_CATALOG: ExamInfo[] = [
   },
   {
     id: 'state-psc',
-    name: 'State PCS',
+    name: 'State PCS (UPPSC / BPSC)',
     authority: 'UPPSC · BPSC · MPPSC · RAS Prelims',
     description:
       'State Civil Services GS previous papers covering Constitution, Freedom Struggle, Budget, and Physical Geography.',
@@ -146,6 +146,198 @@ export const EXAM_CATALOG: ExamInfo[] = [
       'Modern History',
       'Indian Economy',
       'Geography',
+    ],
+  },
+  {
+    id: 'ssc-chsl',
+    name: 'SSC CHSL (10+2)',
+    authority: 'Staff Selection Commission · Tier-I & II',
+    description:
+      'LDC & DEO combined higher secondary papers covering Quant, Reasoning, English, and General Awareness.',
+    subjects: [
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+      'General Awareness',
+    ],
+  },
+  {
+    id: 'ssc-cpo',
+    name: 'SSC CPO (Delhi Police SI)',
+    authority: 'Staff Selection Commission · SI & CAPF',
+    description:
+      'Sub-Inspector Paper-I & Paper-II previous questions in English, Reasoning, Quant, and Indian Polity.',
+    subjects: [
+      'English Comprehension',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'General Awareness',
+      'Indian Polity',
+    ],
+  },
+  {
+    id: 'ssc-mts-gd',
+    name: 'SSC MTS & GD Constable',
+    authority: 'Staff Selection Commission · Level-1 & CAPF',
+    description:
+      'Multi-Tasking Staff & Constable GD objective sets in Elementary Maths, Reasoning, Science, and GK.',
+    subjects: [
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'General Awareness',
+      'General Science',
+      'English Comprehension',
+    ],
+  },
+  {
+    id: 'ibps-clerk',
+    name: 'IBPS & SBI Clerk',
+    authority: 'Banking Clerical Cadre · Junior Associate',
+    description:
+      'Speed-focused Banking Prelims & Mains drills for Numerical Ability, Reasoning, English, and Banking GK.',
+    subjects: [
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+      'Banking Awareness',
+    ],
+  },
+  {
+    id: 'ibps-rrb',
+    name: 'IBPS RRB PO & Clerk',
+    authority: 'Regional Rural Banks · Scale-I & Office Asst',
+    description:
+      'Grameen Bank officer & assistant PYQs covering Priority Sector Banking, Quant, Reasoning, and GK.',
+    subjects: [
+      'Banking Awareness',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'General Awareness',
+    ],
+  },
+  {
+    id: 'rbi-grade-b',
+    name: 'RBI Grade B & Assistant',
+    authority: 'Reserve Bank of India · Phase-I & II',
+    description:
+      'Economic & Social Issues, Monetary Policy, Finance & Banking Awareness, Reasoning, and Quant MCQs.',
+    subjects: [
+      'Indian Economy',
+      'Banking Awareness',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+    ],
+  },
+  {
+    id: 'lic-aao',
+    name: 'LIC AAO & NIACL AO',
+    authority: 'Public Sector Insurance Recruitment',
+    description:
+      'Administrative Officer papers covering Insurance & Financial Awareness, Quant, Reasoning, and English.',
+    subjects: [
+      'Banking Awareness',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+    ],
+  },
+  {
+    id: 'rrb-group-d',
+    name: 'RRB Group D & RPF',
+    authority: 'Railway Recruitment Board · Level-1 & Constable',
+    description:
+      'NCERT Physics, Chemistry & Biology numericals with Railway Arithmetic, Reasoning, and Static GK.',
+    subjects: [
+      'General Science',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'General Awareness',
+    ],
+  },
+  {
+    id: 'upsc-capf',
+    name: 'UPSC CAPF (AC)',
+    authority: 'Union Public Service Commission · Paper-I',
+    description:
+      'Assistant Commandant General Mental Ability & General Studies across Polity, History, Science, and Geography.',
+    subjects: [
+      'Indian Polity',
+      'Modern History',
+      'Geography',
+      'General Science',
+      'Environment & Science',
+    ],
+  },
+  {
+    id: 'afcat-agniveer',
+    name: 'AFCAT & Agniveer',
+    authority: 'Indian Air Force · Army · Navy Selection',
+    description:
+      'Defence entrance practice across Military GK, Verbal Ability, Numerical Ability, Reasoning, and Science.',
+    subjects: [
+      'General Awareness',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+      'General Science',
+    ],
+  },
+  {
+    id: 'police-si',
+    name: 'State Police SI & Constable',
+    authority: 'UP Police · Bihar Police · MP & Rajasthan SI',
+    description:
+      'State Sub-Inspector & Constable PYQs covering Constitutional Law, Polity, History, Quant, and Reasoning.',
+    subjects: [
+      'Indian Polity',
+      'General Awareness',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'Modern History',
+    ],
+  },
+  {
+    id: 'ctet-teaching',
+    name: 'CTET & KVS PRT / TGT',
+    authority: 'CBSE CTET · Kendriya & Navodaya Vidyalaya',
+    description:
+      'Teacher Eligibility & KVS Paper-I sets covering EVS, NCERT Science, Reasoning, English, and Maths.',
+    subjects: [
+      'Environment & Science',
+      'General Science',
+      'Quantitative Aptitude',
+      'Reasoning Ability',
+      'English Comprehension',
+    ],
+  },
+  {
+    id: 'epfo-eo',
+    name: 'UPSC EPFO EO / SSA',
+    authority: 'Employees’ Provident Fund Organisation',
+    description:
+      'Enforcement Officer & SSA practice covering Freedom Struggle, Indian Polity, Economy, Accounting & Quant.',
+    subjects: [
+      'Modern History',
+      'Indian Polity',
+      'Indian Economy',
+      'Banking Awareness',
+      'Quantitative Aptitude',
+      'English Comprehension',
+    ],
+  },
+  {
+    id: 'ugc-net',
+    name: 'UGC NET Paper-I & SET',
+    authority: 'National Testing Agency · General Paper',
+    description:
+      'Higher Education System, People & Environment, Logical Reasoning, Data Interpretation, and Comprehension.',
+    subjects: [
+      'Reasoning Ability',
+      'Quantitative Aptitude',
+      'Environment & Science',
+      'English Comprehension',
+      'Indian Polity',
     ],
   },
 ];

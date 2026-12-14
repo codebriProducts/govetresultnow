@@ -1,20 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowRight,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  Layers,
-  Minus,
-  Plus,
-  Search,
-  Shuffle,
-  Timer,
-  XCircle,
-} from 'lucide-react';
+  MdAdd,
+  MdArrowForward,
+  MdCalendarToday,
+  MdCancel,
+  MdCheckCircle,
+  MdChevronLeft,
+  MdChevronRight,
+  MdDescription,
+  MdLayers,
+  MdMenuBook,
+  MdRemove,
+  MdSearch,
+  MdShuffle,
+  MdTimer,
+} from './MaterialIcons';
 import {
   ASSETS,
   EXAM_CATALOG,
@@ -65,7 +65,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which government exams and subjects are covered?',
-    a: 'We cover 6 major tracks — UPSC CSE, SSC CGL, IBPS & SBI PO, RRB NTPC & ALP, NDA & CDS, and State PCS — across 11 core subjects including Indian Polity, Modern History, Economy, Geography, Quantitative Aptitude, Reasoning, English, Banking Awareness, and General Science.',
+    a: 'We cover 20 popular Indian government exam tracks — including UPSC CSE & CAPF, SSC CGL/CHSL/CPO/MTS, IBPS & SBI PO/Clerk, RBI Grade B, LIC AAO, RRB NTPC/Group D, NDA & CDS, AFCAT, State PCS, Police SI, CTET, EPFO, and UGC NET — across 11 core subjects.',
   },
   {
     q: 'Are the PYQ practice sets and mini-mocks completely free?',
@@ -117,7 +117,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Timed Mini-Mocks',
       desc: 'Full 5-minute countdown tests on latest exam patterns with instant accuracy scores and answer reviews.',
       cta: 'Browse tests',
-      icon: <Timer className="w-4 h-4" />,
+      icon: <MdTimer className="w-4 h-4" />,
       action: onOpenMocks,
     },
     {
@@ -125,7 +125,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Previous Year Papers',
       desc: 'Official UPSC, SSC CGL, IBPS PO, RRB NTPC, and State PCS previous questions filterable by subject and year.',
       cta: 'See the papers',
-      icon: <FileText className="w-4 h-4" />,
+      icon: <MdDescription className="w-4 h-4" />,
       action: onStartCrashCourse,
     },
     {
@@ -133,7 +133,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Subject-Wise Sets',
       desc: 'Switch seamlessly across 11 core subjects including Polity, History, Economy, Geography, Quant, and Science.',
       cta: 'Explore subjects',
-      icon: <Layers className="w-4 h-4" />,
+      icon: <MdLayers className="w-4 h-4" />,
       action: () => onOpenSubjectPractice('Indian Polity'),
     },
     {
@@ -141,7 +141,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Random Rapid-Fire',
       desc: 'Launch an instant random MCQ from the full bank with a built-in per-question pacing stopwatch.',
       cta: 'Try random PYQ',
-      icon: <Shuffle className="w-4 h-4" />,
+      icon: <MdShuffle className="w-4 h-4" />,
       action: onOpenRandomPractice,
     },
     {
@@ -149,7 +149,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Exam Target Schedule',
       desc: 'View upcoming biweekly UPSC, SSC Tier-II, IBPS PO, and RRB CBT-2 national mock test calendars.',
       cta: 'View schedule',
-      icon: <Calendar className="w-4 h-4" />,
+      icon: <MdCalendarToday className="w-4 h-4" />,
       action: onOpenMocks,
     },
     {
@@ -157,7 +157,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
       title: 'Verified Explanations',
       desc: 'Every single MCQ includes detailed statutory articles, mathematical shortcuts, and NCERT-backed notes.',
       cta: 'Open study bank',
-      icon: <BookOpen className="w-4 h-4" />,
+      icon: <MdMenuBook className="w-4 h-4" />,
       action: onStartCrashCourse,
     },
   ];
@@ -173,15 +173,15 @@ export const FeedView: React.FC<FeedViewProps> = ({
               <button
                 type="button"
                 onClick={onStartCrashCourse}
-                className="inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 px-3 py-1.5 bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[11px] sm:text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left"
+                className="inline-flex max-w-full min-w-0 items-center gap-2 sm:gap-2.5 px-3 py-1.5 bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[11px] sm:text-xs text-[var(--hero-text)] transition-colors cursor-pointer text-left rounded-md"
               >
-                <span className="px-1.5 py-0.5 bg-[var(--accent)] text-[10px] font-bold text-[var(--accent-text)] shrink-0">
+                <span className="px-1.5 py-0.5 bg-[var(--accent)] text-[10px] font-bold text-[var(--accent-text)] shrink-0 rounded">
                   FREE
                 </span>
                 <span className="truncate min-w-0">
                   Direct PYQs for UPSC, SSC, Banking &amp; Railways — Zero Login
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                <MdArrowForward className="w-3.5 h-3.5 shrink-0 opacity-80" />
               </button>
 
               <h1 className="text-[26px] sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.15] [text-wrap:balance]">
@@ -190,15 +190,15 @@ export const FeedView: React.FC<FeedViewProps> = ({
               </h1>
 
               <p className="text-xs sm:text-base text-[var(--hero-muted)] leading-relaxed max-w-xl">
-                Full subject and exam question banks, previous year papers across 6 national recruitment boards, and timed mini-mocks with verified explanations.
+                Full subject and exam question banks, previous year papers across {EXAM_CATALOG.length} national recruitment tracks, and timed mini-mocks with verified explanations.
               </p>
 
               {/* Search Bar */}
               <form
                 onSubmit={handleHeroSearchSubmit}
-                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] p-1 sm:p-1.5 w-full max-w-lg"
+                className="flex items-center bg-[var(--surface-elevated)] border border-[var(--border)] p-1 sm:p-1.5 w-full max-w-lg rounded-md"
               >
-                <Search className="w-4 h-4 text-[var(--text-muted)] ml-2 sm:ml-2.5 shrink-0" />
+                <MdSearch className="w-4 h-4 text-[var(--text-muted)] ml-2 sm:ml-2.5 shrink-0" />
                 <input
                   type="text"
                   value={heroSearch}
@@ -209,7 +209,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 />
                 <button
                   type="submit"
-                  className="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer min-h-[38px]"
+                  className="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors shrink-0 cursor-pointer min-h-[38px] rounded"
                 >
                   Search
                 </button>
@@ -220,15 +220,15 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMocks}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer whitespace-nowrap rounded-md"
                 >
                   Start a mock test
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <MdArrowForward className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
                   onClick={onStartCrashCourse}
-                  className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-3 sm:px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold bg-[var(--hero-surface)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer whitespace-nowrap rounded-md"
                 >
                   Practice PYQs
                 </button>
@@ -259,8 +259,8 @@ export const FeedView: React.FC<FeedViewProps> = ({
 
             {/* Right Static Exam Spotlight Panel */}
             <div className="lg:col-span-6 min-w-0">
-              <div className="border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2 sm:p-2.5">
-                <div className="relative overflow-hidden min-h-[240px] sm:min-h-[280px] flex">
+              <div className="border border-[var(--hero-border)] bg-[var(--hero-surface)] p-2 sm:p-2.5 rounded-md">
+                <div className="relative overflow-hidden min-h-[240px] sm:min-h-[280px] flex rounded">
                   <img
                     src={ASSETS.heroExamLibrary}
                     alt="Indian Government Exam PYQ Archive"
@@ -270,7 +270,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   <div className="absolute inset-0 bg-[var(--hero-bg)]/85" />
                   <div className="relative w-full p-4 sm:p-7 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="px-2 py-0.5 bg-[var(--accent)] text-[10px] font-bold tracking-wide text-[var(--accent-text)]">
+                      <span className="px-2 py-0.5 bg-[var(--accent)] text-[10px] font-bold tracking-wide text-[var(--accent-text)] rounded">
                         OFFICIAL PYQ ARCHIVE
                       </span>
                       <span className="text-[11px] font-mono-tabular text-[var(--hero-muted)]">
@@ -292,7 +292,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                             key={item.id}
                             type="button"
                             onClick={() => onOpenExamPractice(item.id)}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-semibold bg-[var(--hero-bg)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-semibold bg-[var(--hero-bg)] hover:border-[var(--accent)] border border-[var(--hero-border)] text-[var(--hero-text)] transition-colors cursor-pointer rounded-md"
                           >
                             <span>{item.label}</span>
                             <span className="text-[10px] text-[var(--accent)] font-mono-tabular">
@@ -349,14 +349,14 @@ export const FeedView: React.FC<FeedViewProps> = ({
               onClick={onStartCrashCourse}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline shrink-0 cursor-pointer self-start sm:self-auto"
             >
-              Open full PYQ bank
-              <ArrowRight className="w-3.5 h-3.5" />
+              Open all {EXAM_CATALOG.length} exams
+              <MdArrowForward className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* 6 Exam Track Cards — Consistent Architectural Grid */}
+          {/* 6 Featured Exam Track Cards — Consistent Architectural Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {EXAM_CATALOG.map((exam) => {
+            {EXAM_CATALOG.slice(0, 6).map((exam) => {
               const count = questions.filter((q) =>
                 exam.subjects.includes(q.subject)
               ).length;
@@ -365,14 +365,14 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   key={exam.id}
                   type="button"
                   onClick={() => onOpenExamPractice(exam.id)}
-                  className="border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-5 text-left flex flex-col justify-between gap-4 transition-colors cursor-pointer group min-w-0"
+                  className="border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-5 text-left flex flex-col justify-between gap-4 transition-colors cursor-pointer group min-w-0 rounded-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-semibold text-[var(--accent)] truncate">
                         {exam.authority.split('·')[0].trim()}
                       </span>
-                      <span className="px-2 py-0.5 text-[11px] font-mono-tabular font-bold bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+                      <span className="px-2 py-0.5 text-[11px] font-mono-tabular font-bold bg-[var(--accent-soft)] text-[var(--accent)] shrink-0 rounded">
                         {count} PYQs
                       </span>
                     </div>
@@ -390,7 +390,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     </span>
                     <span className="font-semibold text-[var(--accent)] inline-flex items-center gap-1 shrink-0">
                       Practice
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <MdArrowForward className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </button>
@@ -417,7 +417,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     key={subj}
                     type="button"
                     onClick={() => onOpenSubjectPractice(subj)}
-                    className="border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)] px-3.5 py-3 min-h-[44px] text-left flex flex-col justify-between gap-1.5 transition-colors cursor-pointer min-w-0"
+                    className="border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)] px-3.5 py-3 min-h-[44px] text-left flex flex-col justify-between gap-1.5 transition-colors cursor-pointer min-w-0 rounded-md"
                   >
                     <span className="text-xs font-bold text-[var(--text)] leading-snug line-clamp-1">
                       {subj}
@@ -455,7 +455,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline shrink-0 cursor-pointer self-start sm:self-auto"
             >
               View all mock tests
-              <ArrowRight className="w-3.5 h-3.5" />
+              <MdArrowForward className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -463,7 +463,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
             {/* Left: Live Interactive Sample Question + In-Feed Ad */}
             <div className="lg:col-span-8 min-w-0 space-y-5">
               {activeDemo && (
-                <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6">
+                <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6 rounded-md">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-[11px]">
@@ -493,9 +493,9 @@ export const FeedView: React.FC<FeedViewProps> = ({
                           setDemoChecked(false);
                         }}
                         aria-label="Previous question"
-                        className="min-w-[36px] min-h-[36px] flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                        className="min-w-[36px] min-h-[36px] flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer rounded"
                       >
-                        <ChevronLeft className="w-4 h-4" />
+                        <MdChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         type="button"
@@ -505,9 +505,9 @@ export const FeedView: React.FC<FeedViewProps> = ({
                           setDemoChecked(false);
                         }}
                         aria-label="Next question"
-                        className="min-w-[36px] min-h-[36px] flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                        className="min-w-[36px] min-h-[36px] flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] cursor-pointer rounded"
                       >
-                        <ChevronRight className="w-4 h-4" />
+                        <MdChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -547,7 +547,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                           type="button"
                           disabled={demoChecked}
                           onClick={() => setDemoChoice(idx)}
-                          className={`text-left px-3.5 py-2.5 min-h-[44px] text-xs sm:text-[13px] border transition-colors flex items-start gap-2 cursor-pointer disabled:cursor-default ${cls}`}
+                          className={`text-left px-3.5 py-2.5 min-h-[44px] text-xs sm:text-[13px] border transition-colors flex items-start gap-2 cursor-pointer disabled:cursor-default rounded-md ${cls}`}
                         >
                           <span className="font-mono-tabular font-bold shrink-0">
                             ({String.fromCharCode(65 + idx)})
@@ -564,7 +564,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                         type="button"
                         disabled={demoChoice === null}
                         onClick={() => setDemoChecked(true)}
-                        className="px-4 py-2 min-h-[38px] text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-4 py-2 min-h-[38px] text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed rounded-md"
                       >
                         Check Answer
                       </button>
@@ -572,12 +572,12 @@ export const FeedView: React.FC<FeedViewProps> = ({
                       <div className="flex items-center gap-3">
                         {demoChoice === activeDemo.correctIndex ? (
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--success)]">
-                            <CheckCircle2 className="w-4 h-4" />
+                            <MdCheckCircle className="w-4 h-4" />
                             Correct Answer
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--error)]">
-                            <XCircle className="w-4 h-4" />
+                            <MdCancel className="w-4 h-4" />
                             Correct: ({String.fromCharCode(65 + activeDemo.correctIndex)})
                           </span>
                         )}
@@ -605,7 +605,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   </div>
 
                   {demoChecked && (
-                    <p className="mt-3 p-3 bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)] leading-relaxed">
+                    <p className="mt-3 p-3 bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--text-muted)] leading-relaxed rounded-md">
                       <span className="font-semibold text-[var(--text)]">
                         Explanation:{' '}
                       </span>
@@ -622,7 +622,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
             <aside className="lg:col-span-4 min-w-0 space-y-5">
               <AdSlot variant="rectangle" slotId="2222222222" />
 
-              <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5">
+              <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5 rounded-md">
                 <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
                   <h3 className="text-sm font-bold text-[var(--text)]">
                     Upcoming Mock Schedule
@@ -679,7 +679,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline shrink-0 cursor-pointer self-start sm:self-auto"
             >
               Launch random PYQ
-              <ArrowRight className="w-3.5 h-3.5" />
+              <MdArrowForward className="w-3.5 h-3.5" />
             </button>
           </div>
 
@@ -687,7 +687,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
             {platformFeatures.map((feat) => (
               <div
                 key={feat.title}
-                className="border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-5 flex flex-col justify-between gap-5 transition-colors"
+                className="border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] p-5 flex flex-col justify-between gap-5 transition-colors rounded-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
@@ -716,7 +716,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
                   >
                     <span>{feat.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <MdArrowForward className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -743,7 +743,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
                 </p>
               </div>
 
-              <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5 space-y-4">
+              <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-5 space-y-4 rounded-md">
                 <div>
                   <div className="text-sm font-bold text-[var(--text)]">
                     Ready to start solving?
@@ -757,15 +757,15 @@ export const FeedView: React.FC<FeedViewProps> = ({
                   <button
                     type="button"
                     onClick={onStartCrashCourse}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors cursor-pointer rounded-md"
                   >
                     Open Practice Bank
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <MdArrowForward className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={onOpenMocks}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold bg-[var(--surface)] hover:border-[var(--accent)] border border-[var(--border)] text-[var(--text)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold bg-[var(--surface)] hover:border-[var(--accent)] border border-[var(--border)] text-[var(--text)] transition-colors cursor-pointer rounded-md"
                   >
                     Mock Arena
                   </button>
@@ -774,7 +774,7 @@ export const FeedView: React.FC<FeedViewProps> = ({
             </div>
 
             {/* Right: Clean Divided FAQ Accordion List */}
-            <div className="lg:col-span-7 min-w-0 border border-[var(--border)] bg-[var(--surface-elevated)] divide-y divide-[var(--border)]">
+            <div className="lg:col-span-7 min-w-0 border border-[var(--border)] bg-[var(--surface-elevated)] divide-y divide-[var(--border)] rounded-md overflow-hidden">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaqIdx === idx;
                 return (
@@ -788,11 +788,11 @@ export const FeedView: React.FC<FeedViewProps> = ({
                       <span className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                         {item.q}
                       </span>
-                      <span className="w-6 h-6 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0 rounded">
                         {isOpen ? (
-                          <Minus className="w-3.5 h-3.5" />
+                          <MdRemove className="w-3.5 h-3.5" />
                         ) : (
-                          <Plus className="w-3.5 h-3.5" />
+                          <MdAdd className="w-3.5 h-3.5" />
                         )}
                       </span>
                     </button>

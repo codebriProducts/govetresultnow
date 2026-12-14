@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BookOpen,
-  FileText,
-  Home,
-  Menu,
-  Moon,
-  Search,
-  Sun,
-  Timer,
-  X,
-} from 'lucide-react';
+  MdClose,
+  MdDarkMode,
+  MdDescription,
+  MdHome,
+  MdLightMode,
+  MdMenu,
+  MdMenuBook,
+  MdSearch,
+  MdTimer,
+} from './MaterialIcons';
 import { ASSETS, EXAM_CATALOG } from '../data/examData';
 
 export type ActiveTab = 'feed' | 'practice' | 'mocks';
@@ -82,9 +82,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation sidebar"
               aria-expanded={drawerOpen}
-              className="md:hidden min-w-[44px] min-h-[44px] -ml-1.5 flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
+              className="md:hidden min-w-[44px] min-h-[44px] -ml-1.5 flex items-center justify-center text-[var(--text)] hover:bg-[var(--surface)] transition-colors cursor-pointer rounded-md"
             >
-              <Menu className="w-5 h-5" />
+              <MdMenu className="w-5 h-5" />
             </button>
 
             <button
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 src={ASSETS.brandLogo}
                 alt="GovResultNow logo"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 object-cover border border-[var(--border)]"
+                className="w-8 h-8 object-cover border border-[var(--border)] rounded"
               />
               <span className="text-[17px] font-bold tracking-tight text-[var(--text)]">
                 GovResultNow
@@ -142,14 +142,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Zone 3: Search + Light/Dark Switch */}
           <div className="flex items-center gap-2 shrink-0">
             <div className="relative hidden sm:block">
-              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MdSearch className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search PYQs..."
                 aria-label="Search exams and PYQs"
-                className="w-36 lg:w-48 pl-8 pr-3 py-1.5 text-xs bg-[var(--surface)] border border-[var(--border)] focus:bg-[var(--surface-elevated)] focus:border-[var(--accent)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors"
+                className="w-36 lg:w-48 pl-8 pr-3 py-1.5 text-xs bg-[var(--surface)] border border-[var(--border)] focus:bg-[var(--surface-elevated)] focus:border-[var(--accent)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors rounded-md"
               />
             </div>
 
@@ -157,16 +157,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[40px] sm:min-h-0 sm:py-1.5 text-xs font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-md"
             >
               {theme === 'dark' ? (
                 <>
-                  <Sun className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <MdLightMode className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                  <MdDarkMode className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="hidden sm:inline">Dark</span>
                 </>
               )}
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 src={ASSETS.brandLogo}
                 alt="GovResultNow logo"
                 referrerPolicy="no-referrer"
-                className="w-7 h-7 object-cover border border-[var(--border)]"
+                className="w-7 h-7 object-cover border border-[var(--border)] rounded"
               />
               <span className="text-base font-bold text-[var(--text)]">
                 GovResultNow
@@ -215,9 +215,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Close navigation sidebar"
-              className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] cursor-pointer"
+              className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] cursor-pointer rounded-md"
             >
-              <X className="w-5 h-5" />
+              <MdClose className="w-5 h-5" />
             </button>
           </div>
 
@@ -226,19 +226,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Search */}
             <form onSubmit={handleMobileSearchSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <MdSearch className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder="Search PYQs..."
                   aria-label="Search PYQs"
-                  className="w-full pl-8 pr-3 py-2.5 text-xs bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full pl-8 pr-3 py-2.5 text-xs bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] rounded-md"
                 />
               </div>
               <button
                 type="submit"
-                className="px-3 py-2.5 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer shrink-0"
+                className="px-3 py-2.5 text-xs font-semibold bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] cursor-pointer shrink-0 rounded-md"
               >
                 Go
               </button>
@@ -253,39 +253,39 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleMobileTab('feed')}
-                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
+                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer rounded-md ${
                     activeTab === 'feed'
                       ? 'bg-[var(--accent)] text-[var(--accent-text)]'
                       : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
-                  <Home className="w-4 h-4 shrink-0" />
+                  <MdHome className="w-4 h-4 shrink-0" />
                   <span>Home</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleMobileTab('practice')}
-                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
+                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer rounded-md ${
                     activeTab === 'practice'
                       ? 'bg-[var(--accent)] text-[var(--accent-text)]'
                       : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
-                  <FileText className="w-4 h-4 shrink-0" />
+                  <MdDescription className="w-4 h-4 shrink-0" />
                   <span>Previous Year Papers</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleMobileTab('mocks')}
-                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
+                  className={`w-full min-h-[44px] px-3 text-xs font-semibold flex items-center gap-3 transition-colors cursor-pointer rounded-md ${
                     activeTab === 'mocks'
                       ? 'bg-[var(--accent)] text-[var(--accent-text)]'
                       : 'text-[var(--text)] hover:bg-[var(--surface)]'
                   }`}
                 >
-                  <Timer className="w-4 h-4 shrink-0" />
+                  <MdTimer className="w-4 h-4 shrink-0" />
                   <span>Mock Tests</span>
                 </button>
               </div>
@@ -302,10 +302,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={exam.id}
                     type="button"
                     onClick={() => handleMobileExam(exam.id)}
-                    className="w-full min-h-[44px] px-3 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full min-h-[44px] px-3 text-xs font-medium text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-between gap-2 cursor-pointer rounded-md"
                   >
                     <span className="inline-flex items-center gap-2.5 truncate">
-                      <BookOpen className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                      <MdMenuBook className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                       <span className="truncate">{exam.name}</span>
                     </span>
                     <span className="text-[10px] font-mono-tabular text-[var(--text-muted)] shrink-0">
@@ -322,18 +322,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="w-full min-h-[44px] px-3.5 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)] flex items-center justify-between cursor-pointer"
+              className="w-full min-h-[44px] px-3.5 border border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--text)] flex items-center justify-between cursor-pointer rounded-md"
             >
               <span>Appearance</span>
               <span className="inline-flex items-center gap-1.5">
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <MdLightMode className="w-3.5 h-3.5 text-[var(--accent)]" />
                     Light Mode
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                    <MdDarkMode className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                     Dark Mode
                   </>
                 )}
