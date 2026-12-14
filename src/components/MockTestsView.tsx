@@ -57,10 +57,10 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
       <AdSlot variant="leaderboard" slotId="6666666666" />
 
       {/* Live 5-Question Timed Mini-Mock */}
-      <section className="border border-[var(--border)] p-5 sm:p-6 bg-[var(--surface-elevated)] rounded-[10px] shadow-[var(--card-shadow)]">
+      <section className="border border-[var(--border)] p-5 sm:p-6 bg-[var(--card)] rounded-[12px] shadow-[var(--card-shadow)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 shrink-0 bg-[var(--surface)] border border-[var(--border)] rounded-[6px] flex items-center justify-center text-[var(--brand)]">
+            <div className="w-10 h-10 shrink-0 bg-[var(--bg)] border border-[var(--border)] rounded-[6px] flex items-center justify-center text-[var(--brand)]">
               <MdTimer className="w-5 h-5" />
             </div>
             <div>
@@ -186,23 +186,23 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
       </section>
 
       {/* Upcoming National Mock Calendar */}
-      <section className="border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden rounded-[10px] shadow-[var(--card-shadow)]">
-        <div className="px-5 py-4 border-b border-[var(--border)]">
-          <h2 className="text-[16px] font-semibold text-[var(--text)]">
+      <section className="border border-[var(--border)] bg-[var(--card)] overflow-hidden rounded-[12px] shadow-[var(--card-shadow)]">
+        <div className="px-5 py-4 border-b border-[var(--row-divider)]">
+          <h2 className="text-[16px] font-semibold text-[var(--ink)]">
             Upcoming Exam Mock Schedule &amp; PYQ Prep
           </h2>
-          <p className="text-[13px] text-[var(--text-muted)] mt-0.5">
+          <p className="text-[13px] text-[var(--body)] mt-0.5">
             Jump straight into subject PYQs for any upcoming national exam slot.
           </p>
         </div>
-        <div className="divide-y divide-[var(--border)]">
+        <div className="divide-y divide-[var(--row-divider)]">
           {upcomingMocks.map((mock) => (
             <div
               key={mock.id}
-              className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--surface-hover)] transition-colors"
+              className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--card-hover)] transition-colors"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 shrink-0 mt-0.5 bg-[var(--surface)] border border-[var(--border)] rounded-[6px] flex items-center justify-center text-[var(--text-muted)]">
+                <div className="w-9 h-9 shrink-0 mt-0.5 bg-[var(--bg)] border border-[var(--border)] rounded-[6px] flex items-center justify-center text-[var(--text-muted)]">
                   <MdSchedule className="w-4 h-4" />
                 </div>
                 <div>
@@ -220,7 +220,7 @@ export const MockTestsView: React.FC<MockTestsViewProps> = ({
               <button
                 type="button"
                 onClick={() => onPracticeExam(mock.exam)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px]"
               >
                 Practice {mock.exam} PYQs
                 <MdArrowForward className="w-3.5 h-3.5 text-[var(--text-muted)]" />

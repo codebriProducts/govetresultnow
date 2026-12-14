@@ -105,7 +105,7 @@ export const QuestionSolverView: React.FC<QuestionSolverViewProps> = ({
   if (!activeProblem) {
     return (
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 py-8">
-        <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-left rounded-[10px] shadow-[var(--card-shadow)]">
+        <div className="border border-[var(--border)] bg-[var(--card)] p-8 text-left rounded-[12px] shadow-[var(--card-shadow)]">
           <p className="text-[14px] font-semibold text-[var(--text)]">
             No question found in this set.
           </p>
@@ -125,7 +125,7 @@ export const QuestionSolverView: React.FC<QuestionSolverViewProps> = ({
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4">
       {/* Top Solver Bar */}
-      <div className="border border-[var(--border)] bg-[var(--surface)] p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] shadow-[var(--card-shadow)]">
+      <div className="border border-[var(--border)] bg-[var(--card)] p-3 sm:px-4 flex flex-wrap items-center justify-between gap-3 rounded-[12px] shadow-[var(--card-shadow)]">
         <div className="flex flex-wrap items-center gap-3 min-w-0">
           <button
             type="button"
@@ -186,7 +186,7 @@ export const QuestionSolverView: React.FC<QuestionSolverViewProps> = ({
       {/* Main 2-Column Continuous Solver Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_296px] xl:grid-cols-[1fr_312px] gap-4 items-start">
         {/* Left/Center Continuous Question Card */}
-        <article className="min-w-0 border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6 rounded-[10px] shadow-[var(--card-shadow)]">
+        <article className="min-w-0 border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 rounded-[12px] shadow-[var(--card-shadow)]">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
             <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--text-muted)]">
               <span className="tabular-nums font-medium text-[var(--text)]">
@@ -347,7 +347,7 @@ export const QuestionSolverView: React.FC<QuestionSolverViewProps> = ({
 
         {/* Right Column: Continuous Question Queue Palette + Non-Dismissible Ads */}
         <aside className="min-w-0 space-y-4">
-          <div className="border border-[var(--border)] bg-[var(--surface)] p-4 rounded-[10px] shadow-[var(--card-shadow)]">
+          <div className="border border-[var(--border)] bg-[var(--card)] p-4 rounded-[12px] shadow-[var(--card-shadow)]">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <span className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text-muted)]">
                 Question Queue

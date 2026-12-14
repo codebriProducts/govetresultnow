@@ -134,7 +134,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     <>
       <div
         aria-label="Sponsored"
-        className="relative bg-[var(--surface-ad)] border border-[var(--border)] text-[var(--text)] rounded-[10px] shadow-[var(--card-shadow)] overflow-hidden"
+        className="relative bg-[var(--surface-ad)] border border-[var(--border)] text-[var(--ink)] rounded-[12px] shadow-[var(--card-shadow)] overflow-hidden"
       >
         {ADSENSE_CLIENT ? (
           <ins
@@ -226,7 +226,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-[var(--scrim)] flex items-center justify-center p-4">
-          <div className="bg-[var(--surface-elevated)] border border-[var(--border)] max-w-md w-full p-6 shadow-lg rounded-[10px]">
+          <div className="bg-[var(--card)] border border-[var(--border)] max-w-md w-full p-6 shadow-[var(--card-shadow)] rounded-[12px]">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
               <span className="text-[12px] font-medium text-[var(--text-muted)]">
                 Sponsored · {creative.advertiser}

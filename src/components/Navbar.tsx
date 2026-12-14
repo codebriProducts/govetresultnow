@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  MdArrowForward,
   MdClose,
   MdDarkMode,
   MdDescription,
+  MdExpandMore,
   MdHome,
   MdLightMode,
   MdMenu,
@@ -13,28 +15,34 @@ import {
 import { EXAM_CATALOG } from '../data/examData';
 import { BrandMark } from './BrandMark';
 
-export type ActiveTab = 'feed' | 'practice' | 'mocks';
+export type ActiveTab = 'feed' | 'exams' | 'practice' | 'mocks';
 
 interface NavbarProps {
   activeTab: ActiveTab;
   onSelectTab: (tab: ActiveTab) => void;
   onOpenExamTrack: (examId: string) => void;
+  onSearchSubmit?: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
 
+const DROPDOWN_EXAMS = EXAM_CATALOG.slice(0, 8);
+
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   onSelectTab,
   onOpenExamTrack,
+  onSearchSubmit,
   searchQuery,
   onSearchChange,
   theme,
   onToggleTheme,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [examsMenuOpen, setExamsMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -49,10 +57,31 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [drawerOpen]);
 
+  useEffect(() => {
+    if (!examsMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setExamsMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExamsMenuOpen(false);
+    };
+    window.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      window.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [examsMenuOpen]);
+
   const navLinkClass = (isActive: boolean) =>
     `text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
       isActive
-        ? 'text-[var(--text)] font-semibold border-b-2 border-[var(--brand)]'
+        ? 'text-[var(--text)] font-semibold border-b-2 border-[var(--accent)]'
         : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)] border-b-2 border-transparent'
     }`;
 
@@ -76,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <header className="sticky top-0 z-30 h-14 bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-4">
-          {/* Zone 1: Hamburger (Mobile) + Custom GovResultNow Wordmark */}
+          {/* Zone 1: Hamburger (Mobile) + GovResultNow Wordmark */}
           <div className="flex items-center gap-2 min-w-0 shrink-0">
             <button
               type="button"
@@ -90,26 +119,107 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => onSelectTab('feed')}
+              onClick={() => {
+                setExamsMenuOpen(false);
+                onSelectTab('feed');
+              }}
               className="flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] rounded-[6px] py-1"
             >
               <BrandMark />
             </button>
           </div>
 
-          {/* Zone 2: Desktop Horizontal Exam Navigation (Neutral Grey) */}
+          {/* Zone 2: Desktop Navigation with Exams Dropdown Menu */}
           <nav className="hidden md:flex items-center gap-6">
             <button
               type="button"
-              onClick={() => onSelectTab('mocks')}
-              className={navLinkClass(activeTab === 'mocks')}
+              onClick={() => {
+                setExamsMenuOpen(false);
+                onSelectTab('feed');
+              }}
+              className={navLinkClass(activeTab === 'feed')}
             >
-              Mock Tests
+              Home
             </button>
+
+            {/* Dropdown Menu (Matching Screenshot Style, Zero Login/Sign Up) */}
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setExamsMenuOpen((prev) => !prev)}
+                aria-expanded={examsMenuOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
+                  examsMenuOpen || activeTab === 'exams'
+                    ? 'text-[var(--text)] font-semibold border-[var(--accent)]'
+                    : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)] border-transparent'
+                }`}
+              >
+                <span>Exams</span>
+                <MdExpandMore
+                  className={`w-4 h-4 transition-transform duration-150 ${
+                    examsMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {examsMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Government Exam Tracks"
+                  className="absolute left-0 top-full mt-2 w-[320px] bg-[var(--card)] border border-[var(--border)] rounded-[12px] shadow-[var(--card-shadow)] p-2 z-50"
+                >
+                  <div className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-[var(--muted)]">
+                    Popular Govt Exams
+                  </div>
+                  <div className="divide-y divide-[var(--row-divider)]">
+                    {DROPDOWN_EXAMS.map((exam) => (
+                      <button
+                        key={exam.id}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setExamsMenuOpen(false);
+                          onOpenExamTrack(exam.id);
+                        }}
+                        className="w-full px-2.5 py-2 text-left hover:bg-[var(--surface)] transition-colors flex items-center justify-between gap-2 cursor-pointer rounded-[6px]"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[13px] font-medium text-[var(--text)] truncate">
+                            {exam.name}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)] truncate">
+                            {exam.authority.split('·')[0].trim()}
+                          </div>
+                        </div>
+                        <MdArrowForward className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-1.5 pt-1.5 border-t border-[var(--border)]">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setExamsMenuOpen(false);
+                        onSelectTab('exams');
+                      }}
+                      className="w-full px-2.5 py-2 text-[12px] font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] flex items-center justify-between cursor-pointer rounded-[6px]"
+                    >
+                      <span>View all {EXAM_CATALOG.length} govt exams</span>
+                      <MdArrowForward className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
 
             <button
               type="button"
-              onClick={() => onSelectTab('practice')}
+              onClick={() => {
+                setExamsMenuOpen(false);
+                onSelectTab('practice');
+              }}
               className={navLinkClass(activeTab === 'practice')}
             >
               Previous Year Papers
@@ -117,24 +227,25 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               type="button"
-              onClick={() => onOpenExamTrack('upsc-cse')}
-              className="text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent"
+              onClick={() => {
+                setExamsMenuOpen(false);
+                onSelectTab('mocks');
+              }}
+              className={navLinkClass(activeTab === 'mocks')}
             >
-              UPSC &amp; PCS
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onOpenExamTrack('ssc-cgl')}
-              className="hidden lg:inline-block text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 border-transparent"
-            >
-              SSC &amp; Banking
+              Mock Tests
             </button>
           </nav>
 
-          {/* Zone 3: Search + Light/Dark Switch */}
+          {/* Zone 3: Search + Theme Toggle + Primary Action (NO Login / Sign Up) */}
           <div className="flex items-center gap-2 shrink-0">
-            <div className="relative hidden sm:block">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                onSearchSubmit?.();
+              }}
+              className="relative hidden lg:block"
+            >
               <MdSearch className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -142,27 +253,38 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search PYQs..."
                 aria-label="Search exams and PYQs"
-                className="w-40 lg:w-52 pl-8 pr-3 py-1.5 text-[13px] bg-[var(--surface)] border border-[var(--border)] focus:bg-[var(--bg)] focus:border-[var(--brand)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors rounded-[6px]"
+                className="w-40 xl:w-48 pl-8 pr-3 py-1.5 text-[13px] bg-[var(--card)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none transition-colors rounded-[6px]"
               />
-            </div>
+            </form>
 
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[38px] sm:min-h-0 sm:py-1.5 text-[13px] font-medium border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px]"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[36px] sm:min-h-0 sm:py-1.5 text-[13px] font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px] shadow-[var(--card-shadow)]"
             >
               {theme === 'dark' ? (
                 <>
-                  <MdLightMode className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                  <MdLightMode className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Light</span>
                 </>
               ) : (
                 <>
-                  <MdDarkMode className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                  <MdDarkMode className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Dark</span>
                 </>
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setExamsMenuOpen(false);
+                onSelectTab('practice');
+              }}
+              className="hidden sm:inline-flex items-center px-3.5 py-1.5 text-[13px] font-medium bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px]"
+            >
+              Practice PYQs
             </button>
           </div>
         </div>
@@ -246,6 +368,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <MdHome className="w-4 h-4 shrink-0" />
                   <span>Home</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleMobileTab('exams')}
+                  className={`w-full min-h-[40px] px-3 text-[13px] font-medium flex items-center gap-3 transition-colors cursor-pointer rounded-[6px] ${
+                    activeTab === 'exams'
+                      ? 'bg-[var(--brand)] text-[var(--brand-text)]'
+                      : 'text-[var(--text)] hover:bg-[var(--surface)]'
+                  }`}
+                >
+                  <MdMenuBook className="w-4 h-4 shrink-0" />
+                  <span>All Govt Exams</span>
                 </button>
 
                 <button

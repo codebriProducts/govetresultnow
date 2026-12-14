@@ -135,3 +135,12 @@ export const MdMenuOpen = makeIcon(
 export const MdViewSidebar = makeIcon(
   'M16 20H2V4h14v16zm2-12h4V4h-4v4zm0 12h4v-4h-4v4zm0-6h4v-4h-4v4z'
 );
+
+export const MdExpandMore = makeIcon(
+  'M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'
+);
+
+export const MdStar = makeIcon(
+  'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'
+);
+

@@ -30,6 +30,7 @@ interface PracticeViewProps {
     queue: PracticeQuestion[],
     contextLabel: string
   ) => void;
+  onSelectExamRoute?: (examId: string | null) => void;
 }
 
 type YearFilter = 'All' | number;
@@ -48,6 +49,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   initialSubject = null,
   searchQuery,
   onOpenQuestion,
+  onSelectExamRoute,
 }) => {
   const [selectedExam, setSelectedExam] = useState<ExamInfo | null>(() =>
     initialExamId ? EXAM_CATALOG.find((e) => e.id === initialExamId) ?? null : null
@@ -91,6 +93,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setSelectedExam(exam);
     setSelectedSubject('All');
     setMobileExamsOpen(false);
+    onSelectExamRoute?.(exam?.id ?? null);
   };
 
   const handleSelectSubject = (subj: SubjectName | 'All') => {
@@ -350,7 +353,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         }`}
       >
         {/* COLUMN 1 (LEFT): TOGGLEABLE EXAMS COLUMN */}
-        <aside className="hidden lg:flex lg:flex-col lg:h-full lg:min-h-0 border border-[var(--border)] bg-[var(--surface)] rounded-[10px] shadow-[var(--card-shadow)] overflow-hidden">
+        <aside className="hidden lg:flex lg:flex-col lg:h-full lg:min-h-0 border border-[var(--border)] bg-[var(--surface)] rounded-[12px] shadow-[var(--card-shadow)] overflow-hidden">
           {leftSidebarOpen ? (
             <>
               <div className="px-3.5 py-2.5 bg-[var(--surface-elevated)] border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
@@ -471,7 +474,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
 
             {/* Search, Sort, Year & Random Picker Toolbar */}
-            <div className="border border-[var(--border)] bg-[var(--surface)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-[10px] shadow-[var(--card-shadow)]">
+            <div className="border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-[12px] shadow-[var(--card-shadow)]">
               <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
                 <div className="relative flex-1 min-w-[160px]">
                   <MdSearch className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -543,8 +546,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             {/* SCROLLABLE QUESTIONS PANE */}
             <div className="min-w-0 w-full lg:h-full lg:overflow-y-auto pr-0.5">
               {filteredQuestions.length === 0 ? (
-                <div className="border border-[var(--border)] bg-[var(--surface-elevated)] p-8 text-left rounded-[10px] shadow-[var(--card-shadow)]">
-                  <p className="text-[14px] font-medium text-[var(--text)]">
+                <div className="border border-[var(--border)] bg-[var(--card)] p-8 text-left rounded-[12px] shadow-[var(--card-shadow)]">
+                  <p className="text-[14px] font-medium text-[var(--ink)]">
                     No PYQs match your active filters.
                   </p>
                   <button
@@ -555,13 +558,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                       setYearFilter('All');
                       setLocalSearch('');
                     }}
-                    className="mt-3 min-h-[38px] sm:min-h-0 px-3.5 py-1.5 text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--text)] cursor-pointer rounded-[6px]"
+                    className="mt-3 min-h-[38px] sm:min-h-0 px-3.5 py-1.5 text-[13px] font-medium border border-[var(--border-strong)] bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--ink)] cursor-pointer rounded-[6px]"
                   >
                     Reset Filters
                   </button>
                 </div>
               ) : (
-                <div className="border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)] bg-[var(--surface-elevated)] rounded-[10px] shadow-[var(--card-shadow)]">
+                <div className="border border-[var(--border)] overflow-hidden divide-y divide-[var(--row-divider)] bg-[var(--card)] rounded-[12px] shadow-[var(--card-shadow)]">
                   {filteredQuestions.map((q) => (
                     <div
                       key={q.id}

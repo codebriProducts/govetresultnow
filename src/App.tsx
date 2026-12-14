@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
+import {
   OFFICIAL_NOTICES,
   PRACTICE_QUESTIONS,
   PracticeQuestion,
@@ -9,6 +18,7 @@ import {
 } from './data/examData';
 import { ActiveTab, Navbar } from './components/Navbar';
 import { FeedView } from './components/FeedView';
+import { ExamsDirectoryView } from './components/ExamsDirectoryView';
 import { PracticeView } from './components/PracticeView';
 import { MockTestsView } from './components/MockTestsView';
 import { QuestionSolverView } from './components/QuestionSolverView';
@@ -39,19 +49,79 @@ const MOCK_EXAM_TO_ID: Record<UpcomingMock['exam'], string> = {
   Railways: 'rrb-ntpc',
 };
 
-interface SolverSession {
-  questionId: number;
-  queue: PracticeQuestion[];
-  contextLabel: string;
+interface SolverLocationState {
+  queue?: PracticeQuestion[];
+  contextLabel?: string;
+  returnTo?: string;
 }
+
+interface PracticeRouteProps {
+  searchQuery: string;
+  onOpenQuestion: (
+    questionId: number,
+    queue: PracticeQuestion[],
+    contextLabel: string
+  ) => void;
+  onSelectExamRoute: (examId: string | null) => void;
+}
+
+const PracticeRoute: React.FC<PracticeRouteProps> = ({
+  searchQuery,
+  onOpenQuestion,
+  onSelectExamRoute,
+}) => {
+  const { examId } = useParams<{ examId?: string }>();
+  const [searchParams] = useSearchParams();
+  const subjectParam = searchParams.get('subject') as SubjectName | null;
+
+  return (
+    <PracticeView
+      questions={PRACTICE_QUESTIONS}
+      initialExamId={examId ?? null}
+      initialSubject={subjectParam}
+      searchQuery={searchQuery}
+      onOpenQuestion={onOpenQuestion}
+      onSelectExamRoute={onSelectExamRoute}
+    />
+  );
+};
+
+const QuestionSolverRoute: React.FC = () => {
+  const { questionId } = useParams<{ questionId: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const state = (location.state as SolverLocationState | null) ?? null;
+
+  const parsedId = Number(questionId);
+  const queue =
+    state?.queue && state.queue.length > 0 ? state.queue : PRACTICE_QUESTIONS;
+  const activeQuestionId = Number.isFinite(parsedId)
+    ? parsedId
+    : queue[0]?.id ?? 1;
+  const contextLabel =
+    state?.contextLabel ?? 'All Exam PYQs · Continuous Practice';
+  const returnTo = state?.returnTo ?? '/pyqs';
+
+  return (
+    <QuestionSolverView
+      questions={queue}
+      activeQuestionId={activeQuestionId}
+      contextLabel={contextLabel}
+      onSelectQuestion={(nextId) =>
+        navigate(`/solve/${nextId}`, {
+          state: { queue, contextLabel, returnTo },
+        })
+      }
+      onBackToQuestions={() => navigate(returnTo)}
+    />
+  );
+};
 
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(loadTheme);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('feed');
   const [searchQuery, setSearchQuery] = useState('');
-  const [practiceExamId, setPracticeExamId] = useState<string | null>(null);
-  const [practiceSubject, setPracticeSubject] = useState<SubjectName | null>(null);
-  const [solverSession, setSolverSession] = useState<SolverSession | null>(null);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -62,6 +132,28 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [theme]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
+
+  const activeTab: ActiveTab = useMemo(() => {
+    if (location.pathname === '/exams') return 'exams';
+    if (
+      location.pathname.startsWith('/pyqs') ||
+      location.pathname.startsWith('/exams/') ||
+      location.pathname.startsWith('/solve')
+    ) {
+      return 'practice';
+    }
+    if (location.pathname.startsWith('/mocks')) return 'mocks';
+    return 'feed';
+  }, [location.pathname]);
+
+  const showFooter =
+    location.pathname === '/' ||
+    location.pathname === '/exams' ||
+    location.pathname === '/mocks';
 
   const filteredNotices = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -78,18 +170,23 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const handleSelectTab = (tab: ActiveTab) => {
+    if (tab === 'feed') navigate('/');
+    else if (tab === 'exams') navigate('/exams');
+    else if (tab === 'practice') navigate('/pyqs');
+    else if (tab === 'mocks') navigate('/mocks');
+  };
+
   const openExamInPractice = (examId: string, subject?: SubjectName) => {
-    setSolverSession(null);
-    setPracticeExamId(examId);
-    setPracticeSubject(subject ?? null);
-    setActiveTab('practice');
+    if (subject) {
+      navigate(`/exams/${examId}?subject=${encodeURIComponent(subject)}`);
+    } else {
+      navigate(`/exams/${examId}`);
+    }
   };
 
   const openSubjectInPractice = (subject: SubjectName) => {
-    setSolverSession(null);
-    setPracticeExamId(null);
-    setPracticeSubject(subject);
-    setActiveTab('practice');
+    navigate(`/pyqs?subject=${encodeURIComponent(subject)}`);
   };
 
   const openQuestionSolver = (
@@ -97,12 +194,18 @@ export default function App() {
     queue: PracticeQuestion[] = PRACTICE_QUESTIONS,
     contextLabel = 'All Exam PYQs · Continuous Practice'
   ) => {
-    setSolverSession({
-      questionId,
-      queue: queue.length > 0 ? queue : PRACTICE_QUESTIONS,
-      contextLabel,
+    const returnTo =
+      location.pathname.startsWith('/pyqs') ||
+      location.pathname.startsWith('/exams/')
+        ? `${location.pathname}${location.search}`
+        : '/pyqs';
+    navigate(`/solve/${questionId}`, {
+      state: {
+        queue: queue.length > 0 ? queue : PRACTICE_QUESTIONS,
+        contextLabel,
+        returnTo,
+      },
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openQuestionInPractice = (questionId: number) => {
@@ -129,201 +232,201 @@ export default function App() {
     <div className="min-h-screen overflow-x-hidden bg-[var(--bg)] text-[var(--text)] flex flex-col transition-colors">
       <Navbar
         activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setSolverSession(null);
-          setActiveTab(tab);
-          if (tab === 'practice') {
-            setPracticeExamId(null);
-            setPracticeSubject(null);
-          }
-        }}
+        onSelectTab={handleSelectTab}
         onOpenExamTrack={(examId) => openExamInPractice(examId)}
+        onSearchSubmit={() => navigate('/pyqs')}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
 
-      <div className="flex-1">
-        {solverSession && (
-          <QuestionSolverView
-            questions={solverSession.queue}
-            activeQuestionId={solverSession.questionId}
-            contextLabel={solverSession.contextLabel}
-            onSelectQuestion={(qId) =>
-              setSolverSession((prev) =>
-                prev ? { ...prev, questionId: qId } : null
-              )
-            }
-            onBackToQuestions={() => {
-              setSolverSession(null);
-              if (activeTab === 'feed') {
-                setActiveTab('practice');
-              }
-            }}
-          />
-        )}
-
-        {!solverSession && activeTab === 'feed' && (
-          <FeedView
-            upcomingMocks={UPCOMING_MOCKS}
-            notices={filteredNotices}
-            questions={PRACTICE_QUESTIONS}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            onOpenExamPractice={openExamInPractice}
-            onOpenSubjectPractice={openSubjectInPractice}
-            onOpenQuestionPractice={openQuestionInPractice}
-            onOpenRandomPractice={openRandomInPractice}
-            onStartCrashCourse={() => {
-              setSolverSession(null);
-              setPracticeExamId(null);
-              setPracticeSubject(null);
-              setActiveTab('practice');
-            }}
-            onOpenMocks={() => {
-              setSolverSession(null);
-              setActiveTab('mocks');
-            }}
-          />
-        )}
-
-        {activeTab === 'practice' && (
-          <div className={solverSession ? 'hidden' : ''}>
-            <PracticeView
-              questions={PRACTICE_QUESTIONS}
-              initialExamId={practiceExamId}
-              initialSubject={practiceSubject}
-              searchQuery={searchQuery}
-              onOpenQuestion={(qId, queue, label) =>
-                openQuestionSolver(qId, queue, label)
-              }
-            />
-          </div>
-        )}
-
-        {!solverSession && activeTab === 'mocks' && (
-          <MockTestsView
-            upcomingMocks={UPCOMING_MOCKS}
-            practiceQuestions={PRACTICE_QUESTIONS}
-            onPracticeExam={(examTag) =>
-              openExamInPractice(MOCK_EXAM_TO_ID[examTag])
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <FeedView
+                upcomingMocks={UPCOMING_MOCKS}
+                notices={filteredNotices}
+                questions={PRACTICE_QUESTIONS}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                onOpenExamPractice={openExamInPractice}
+                onOpenSubjectPractice={openSubjectInPractice}
+                onOpenQuestionPractice={openQuestionInPractice}
+                onOpenRandomPractice={openRandomInPractice}
+                onStartCrashCourse={() => navigate('/pyqs')}
+                onOpenMocks={() => navigate('/mocks')}
+                onOpenExamsDirectory={() => navigate('/exams')}
+              />
             }
           />
-        )}
-      </div>
+          <Route
+            path="/exams"
+            element={
+              <ExamsDirectoryView
+                questions={PRACTICE_QUESTIONS}
+                onOpenExam={(examId) => openExamInPractice(examId)}
+                onOpenSubject={openSubjectInPractice}
+                onOpenMocks={() => navigate('/mocks')}
+              />
+            }
+          />
+          <Route
+            path="/exams/:examId"
+            element={
+              <PracticeRoute
+                searchQuery={searchQuery}
+                onOpenQuestion={openQuestionSolver}
+                onSelectExamRoute={(examId) =>
+                  examId ? navigate(`/exams/${examId}`) : navigate('/pyqs')
+                }
+              />
+            }
+          />
+          <Route
+            path="/pyqs"
+            element={
+              <PracticeRoute
+                searchQuery={searchQuery}
+                onOpenQuestion={openQuestionSolver}
+                onSelectExamRoute={(examId) =>
+                  examId ? navigate(`/exams/${examId}`) : navigate('/pyqs')
+                }
+              />
+            }
+          />
+          <Route path="/solve/:questionId" element={<QuestionSolverRoute />} />
+          <Route
+            path="/mocks"
+            element={
+              <MockTestsView
+                upcomingMocks={UPCOMING_MOCKS}
+                practiceQuestions={PRACTICE_QUESTIONS}
+                onPracticeExam={(examTag) =>
+                  openExamInPractice(MOCK_EXAM_TO_ID[examTag])
+                }
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
 
-      {activeTab !== 'practice' && !solverSession && (
-        <footer className="border-t border-[var(--hero-border)] bg-[var(--hero-bg)] text-[var(--hero-muted)] py-10 sm:py-12">
-        <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--hero-border)]">
-            {/* Column 1: Brand & Quick Workspace Links */}
-            <div className="space-y-5">
-              <div>
-                <BrandMark inverted />
-                <p className="mt-2.5 text-xs text-[var(--hero-muted)] leading-relaxed max-w-sm">
-                  Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
-                </p>
-              </div>
+      {showFooter && (
+        <footer className="border-t border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] py-10 sm:py-12">
+          <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--border)]">
+              {/* Column 1: Brand & Quick Workspace Links */}
+              <div className="space-y-5">
+                <div>
+                  <BrandMark />
+                  <p className="mt-2.5 text-[13px] text-[var(--text-muted)] leading-relaxed max-w-sm">
+                    Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
+                  </p>
+                </div>
 
-              <div>
-                <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-2.5">
-                  WORKSPACE
-                </div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('feed')}
-                    className="hover:text-[var(--hero-text)] cursor-pointer"
-                  >
-                    Home
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSolverSession(null);
-                      setPracticeExamId(null);
-                      setPracticeSubject(null);
-                      setActiveTab('practice');
-                    }}
-                    className="hover:text-[var(--hero-text)] cursor-pointer"
-                  >
-                    Practice PYQs
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('mocks')}
-                    className="hover:text-[var(--hero-text)] cursor-pointer"
-                  >
-                    Mock Arena
-                  </button>
-                  <button
-                    type="button"
-                    onClick={openRandomInPractice}
-                    className="hover:text-[var(--hero-text)] cursor-pointer"
-                  >
-                    Random PYQ Drill
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Column 2: 2-Column Exam & Subject Directory */}
-            <div className="grid grid-cols-2 gap-6 sm:gap-8">
-              <div>
-                <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-3">
-                  PRACTICE EXAMS
-                </div>
-                <div className="space-y-2 text-xs">
-                  {['upsc-cse', 'ssc-cgl', 'ibps-po', 'rrb-ntpc', 'nda-cds', 'state-psc'].map(
-                    (id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => openExamInPractice(id)}
-                        className="block hover:text-[var(--hero-text)] cursor-pointer uppercase text-left"
-                      >
-                        {id.replace('-', ' ')}
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-[11px] font-bold tracking-wider text-[var(--hero-text)] mb-3">
-                  CORE SUBJECTS
-                </div>
-                <div className="space-y-2 text-xs">
-                  {(
-                    [
-                      'Indian Polity',
-                      'Modern History',
-                      'Indian Economy',
-                      'Quantitative Aptitude',
-                      'General Science',
-                      'Banking Awareness',
-                    ] as SubjectName[]
-                  ).map((subj) => (
+                <div>
+                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-2.5">
+                    Workspace
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
                     <button
-                      key={subj}
                       type="button"
-                      onClick={() => openSubjectInPractice(subj)}
-                      className="block hover:text-[var(--hero-text)] cursor-pointer text-left"
+                      onClick={() => navigate('/')}
+                      className="hover:text-[var(--text)] cursor-pointer"
                     >
-                      {subj}
+                      Home
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => navigate('/exams')}
+                      className="hover:text-[var(--text)] cursor-pointer"
+                    >
+                      Exams Directory
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/pyqs')}
+                      className="hover:text-[var(--text)] cursor-pointer"
+                    >
+                      Practice PYQs
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/mocks')}
+                      className="hover:text-[var(--text)] cursor-pointer"
+                    >
+                      Mock Arena
+                    </button>
+                    <button
+                      type="button"
+                      onClick={openRandomInPractice}
+                      className="hover:text-[var(--text)] cursor-pointer"
+                    >
+                      Random PYQ Drill
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Column 2: 2-Column Exam & Subject Directory */}
+              <div className="grid grid-cols-2 gap-6 sm:gap-8">
+                <div>
+                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-3">
+                    Practice Exams
+                  </div>
+                  <div className="space-y-2 text-[13px]">
+                    {['upsc-cse', 'ssc-cgl', 'ibps-po', 'rrb-ntpc', 'nda-cds', 'state-psc'].map(
+                      (id) => (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => openExamInPractice(id)}
+                          className="block hover:text-[var(--text)] cursor-pointer uppercase text-left"
+                        >
+                          {id.replace('-', ' ')}
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-3">
+                    Core Subjects
+                  </div>
+                  <div className="space-y-2 text-[13px]">
+                    {(
+                      [
+                        'Indian Polity',
+                        'Modern History',
+                        'Indian Economy',
+                        'Quantitative Aptitude',
+                        'General Science',
+                        'Banking Awareness',
+                      ] as SubjectName[]
+                    ).map((subj) => (
+                      <button
+                        key={subj}
+                        type="button"
+                        onClick={() => openSubjectInPractice(subj)}
+                        className="block hover:text-[var(--text)] cursor-pointer text-left"
+                      >
+                        {subj}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="pt-6 text-xs text-[var(--hero-muted)]">
-            © 2026 GovResultNow · Open Indian Government Exam PYQ Practice.
+            <div className="pt-6 text-[12px] text-[var(--text-muted)]">
+              © 2026 GovResultNow · Open Indian Government Exam PYQ Practice.
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
       )}
     </div>
   );
