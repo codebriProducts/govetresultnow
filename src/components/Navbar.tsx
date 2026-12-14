@@ -81,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinkClass = (isActive: boolean) =>
     `text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
       isActive
-        ? 'text-[var(--text)] font-semibold border-b-2 border-[var(--accent)]'
-        : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)] border-b-2 border-transparent'
+        ? 'text-[var(--ink)] font-semibold border-b-2 border-[var(--accent)]'
+        : 'text-[var(--muted)] font-medium hover:text-[var(--ink)] border-b-2 border-transparent'
     }`;
 
   const handleMobileTab = (tab: ActiveTab) => {
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 h-14 bg-[var(--bg)] border-b border-[var(--border)]">
+      <header className="sticky top-0 z-30 h-[60px] bg-[var(--bg)] border-b border-[var(--border)]">
         <div className="max-w-[1440px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-4">
           {/* Zone 1: Hamburger (Mobile) + GovResultNow Wordmark */}
           <div className="flex items-center gap-2 min-w-0 shrink-0">
@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setExamsMenuOpen(false);
                 onSelectTab('feed');
               }}
-              className="flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] rounded-[6px] py-1"
+              className="flex items-center whitespace-nowrap shrink-0 cursor-pointer rounded-[6px] py-1"
             >
               <BrandMark />
             </button>
@@ -151,8 +151,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-haspopup="menu"
                 className={`inline-flex items-center gap-1 text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
                   examsMenuOpen || activeTab === 'exams'
-                    ? 'text-[var(--text)] font-semibold border-[var(--accent)]'
-                    : 'text-[var(--text-muted)] font-medium hover:text-[var(--text)] border-transparent'
+                    ? 'text-[var(--ink)] font-semibold border-[var(--accent)]'
+                    : 'text-[var(--muted)] font-medium hover:text-[var(--ink)] border-transparent'
                 }`}
               >
                 <span>Exams</span>
@@ -167,12 +167,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div
                   role="menu"
                   aria-label="Government Exam Tracks"
-                  className="absolute left-0 top-full mt-2 w-[320px] bg-[var(--card)] border border-[var(--border)] rounded-[12px] shadow-[var(--card-shadow)] p-2 z-50"
+                  className="absolute left-0 top-full mt-2 w-[320px] bg-[var(--card)] border border-[var(--border)] rounded-[8px] shadow-[var(--float-shadow)] p-2 z-50"
                 >
-                  <div className="px-2.5 py-1.5 text-[11px] font-semibold tracking-wider uppercase text-[var(--muted)]">
+                  <div className="px-2.5 py-1.5 text-[11px] font-medium tracking-[0.08em] uppercase text-[var(--muted)]">
                     Popular Govt Exams
                   </div>
-                  <div className="divide-y divide-[var(--row-divider)]">
+                  <div className="divide-y divide-[var(--divider)]">
                     {DROPDOWN_EXAMS.map((exam) => (
                       <button
                         key={exam.id}
@@ -246,14 +246,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="relative hidden lg:block"
             >
-              <MdSearch className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MdSearch className="w-3.5 h-3.5 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search PYQs..."
                 aria-label="Search exams and PYQs"
-                className="w-40 xl:w-48 pl-8 pr-3 py-1.5 text-[13px] bg-[var(--card)] border border-[var(--border)] focus:border-[var(--accent)] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none transition-colors rounded-[6px]"
+                className="w-40 xl:w-48 pl-8 pr-3 py-1.5 text-[13px] bg-[var(--bg-alt)] border border-[var(--border)] focus:bg-[var(--bg)] focus:border-[var(--accent)] text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors rounded-[6px]"
               />
             </form>
 
@@ -261,18 +261,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              className="inline-flex items-center justify-center gap-1.5 px-2.5 min-h-[36px] sm:min-h-0 sm:py-1.5 text-[13px] font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 cursor-pointer rounded-[6px] shadow-[var(--card-shadow)]"
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex items-center justify-center w-9 h-9 text-[var(--muted)] hover:text-[var(--ink)] transition-colors shrink-0 cursor-pointer rounded-[6px]"
             >
               {theme === 'dark' ? (
-                <>
-                  <MdLightMode className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Light</span>
-                </>
+                <MdLightMode className="w-[18px] h-[18px]" />
               ) : (
-                <>
-                  <MdDarkMode className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Dark</span>
-                </>
+                <MdDarkMode className="w-[18px] h-[18px]" />
               )}
             </button>
 

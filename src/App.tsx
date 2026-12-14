@@ -315,55 +315,55 @@ export default function App() {
       </main>
 
       {showFooter && (
-        <footer className="border-t border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] py-10 sm:py-12">
+        <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)] text-[var(--muted)] py-12">
           <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--border)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--divider)]">
               {/* Column 1: Brand & Quick Workspace Links */}
               <div className="space-y-5">
                 <div>
                   <BrandMark />
-                  <p className="mt-2.5 text-[13px] text-[var(--text-muted)] leading-relaxed max-w-sm">
+                  <p className="mt-2.5 text-[13px] text-[var(--body)] leading-[1.65] max-w-sm">
                     Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
                   </p>
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-2.5">
+                  <div className="text-[11px] font-medium tracking-[0.08em] uppercase text-[var(--muted)] mb-2.5">
                     Workspace
                   </div>
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
                     <button
                       type="button"
                       onClick={() => navigate('/')}
-                      className="hover:text-[var(--text)] cursor-pointer"
+                      className="text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer"
                     >
                       Home
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/exams')}
-                      className="hover:text-[var(--text)] cursor-pointer"
+                      className="text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer"
                     >
                       Exams Directory
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/pyqs')}
-                      className="hover:text-[var(--text)] cursor-pointer"
+                      className="text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer"
                     >
                       Practice PYQs
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/mocks')}
-                      className="hover:text-[var(--text)] cursor-pointer"
+                      className="text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer"
                     >
                       Mock Arena
                     </button>
                     <button
                       type="button"
                       onClick={openRandomInPractice}
-                      className="hover:text-[var(--text)] cursor-pointer"
+                      className="text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer"
                     >
                       Random PYQ Drill
                     </button>
@@ -374,7 +374,7 @@ export default function App() {
               {/* Column 2: 2-Column Exam & Subject Directory */}
               <div className="grid grid-cols-2 gap-6 sm:gap-8">
                 <div>
-                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-3">
+                  <div className="text-[11px] font-medium tracking-[0.08em] uppercase text-[var(--muted)] mb-3">
                     Practice Exams
                   </div>
                   <div className="space-y-2 text-[13px]">
@@ -384,7 +384,7 @@ export default function App() {
                           key={id}
                           type="button"
                           onClick={() => openExamInPractice(id)}
-                          className="block hover:text-[var(--text)] cursor-pointer uppercase text-left"
+                          className="block text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer uppercase text-left"
                         >
                           {id.replace('-', ' ')}
                         </button>
@@ -394,7 +394,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <div className="text-[11px] font-semibold tracking-wider uppercase text-[var(--text)] mb-3">
+                  <div className="text-[11px] font-medium tracking-[0.08em] uppercase text-[var(--muted)] mb-3">
                     Core Subjects
                   </div>
                   <div className="space-y-2 text-[13px]">
@@ -412,7 +412,7 @@ export default function App() {
                         key={subj}
                         type="button"
                         onClick={() => openSubjectInPractice(subj)}
-                        className="block hover:text-[var(--text)] cursor-pointer text-left"
+                        className="block text-[var(--muted)] hover:text-[var(--ink)] hover:underline underline-offset-2 cursor-pointer text-left"
                       >
                         {subj}
                       </button>
@@ -422,7 +422,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="pt-6 text-[12px] text-[var(--text-muted)]">
+            <div className="pt-6 text-[12px] text-[var(--faint)]">
               © 2026 GovResultNow · Open Indian Government Exam PYQ Practice.
             </div>
           </div>

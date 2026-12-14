@@ -18,8 +18,8 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ inverted = false }) => (
         width="26"
         height="26"
         rx="6"
-        fill={inverted ? '#271E17' : '#1C1510'}
-        stroke={inverted ? '#D9632B' : '#1C1510'}
+        fill={inverted ? '#1E1B18' : '#1C1917'}
+        stroke={inverted ? '#D9622B' : '#1C1917'}
         strokeWidth="1.5"
       />
       <path
@@ -31,23 +31,23 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ inverted = false }) => (
       />
       <path
         d="M11 13h6M11 16.2h4"
-        stroke="#FDBA74"
+        stroke="#F6D9BF"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <rect x="17.5" y="17.5" width="5" height="5" rx="1.5" fill="#D9632B" />
+      <rect x="17.5" y="17.5" width="5" height="5" rx="1.5" fill="#D9622B" />
     </svg>
     <span className="inline-flex items-baseline tracking-tight text-[17px] leading-none">
       <span
         className={`font-bold ${
-          inverted ? 'text-[var(--hero-text)]' : 'text-[var(--text)]'
+          inverted ? 'text-[var(--hero-text)]' : 'text-[var(--ink)]'
         }`}
       >
         GovResult
       </span>
       <span
         className={`font-semibold ${
-          inverted ? 'text-[#FDBA74]' : 'text-[var(--accent)]'
+          inverted ? 'text-[var(--accent-ink)]' : 'text-[var(--accent)]'
         }`}
       >
         Now
