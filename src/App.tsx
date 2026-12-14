@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ASSETS,
   OFFICIAL_NOTICES,
   PRACTICE_QUESTIONS,
+  PracticeQuestion,
   SubjectName,
   UPCOMING_MOCKS,
   UpcomingMock,
@@ -11,6 +11,8 @@ import { ActiveTab, Navbar } from './components/Navbar';
 import { FeedView } from './components/FeedView';
 import { PracticeView } from './components/PracticeView';
 import { MockTestsView } from './components/MockTestsView';
+import { QuestionSolverView } from './components/QuestionSolverView';
+import { BrandMark } from './components/BrandMark';
 
 const THEME_STORAGE_KEY = 'govresultnow_theme_v1';
 
@@ -37,13 +39,19 @@ const MOCK_EXAM_TO_ID: Record<UpcomingMock['exam'], string> = {
   Railways: 'rrb-ntpc',
 };
 
+interface SolverSession {
+  questionId: number;
+  queue: PracticeQuestion[];
+  contextLabel: string;
+}
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(loadTheme);
   const [activeTab, setActiveTab] = useState<ActiveTab>('feed');
   const [searchQuery, setSearchQuery] = useState('');
   const [practiceExamId, setPracticeExamId] = useState<string | null>(null);
   const [practiceSubject, setPracticeSubject] = useState<SubjectName | null>(null);
-  const [practiceQuestionId, setPracticeQuestionId] = useState<number | null>(null);
+  const [solverSession, setSolverSession] = useState<SolverSession | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -71,33 +79,50 @@ export default function App() {
   };
 
   const openExamInPractice = (examId: string, subject?: SubjectName) => {
+    setSolverSession(null);
     setPracticeExamId(examId);
     setPracticeSubject(subject ?? null);
-    setPracticeQuestionId(null);
     setActiveTab('practice');
   };
 
   const openSubjectInPractice = (subject: SubjectName) => {
+    setSolverSession(null);
     setPracticeExamId(null);
     setPracticeSubject(subject);
-    setPracticeQuestionId(null);
     setActiveTab('practice');
   };
 
+  const openQuestionSolver = (
+    questionId: number,
+    queue: PracticeQuestion[] = PRACTICE_QUESTIONS,
+    contextLabel = 'All Exam PYQs · Continuous Practice'
+  ) => {
+    setSolverSession({
+      questionId,
+      queue: queue.length > 0 ? queue : PRACTICE_QUESTIONS,
+      contextLabel,
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const openQuestionInPractice = (questionId: number) => {
-    setPracticeExamId(null);
-    setPracticeSubject(null);
-    setPracticeQuestionId(questionId);
-    setActiveTab('practice');
+    openQuestionSolver(
+      questionId,
+      PRACTICE_QUESTIONS,
+      'All Exam PYQs · Full Archive'
+    );
   };
 
   const openRandomInPractice = () => {
     const pick =
       PRACTICE_QUESTIONS[Math.floor(Math.random() * PRACTICE_QUESTIONS.length)];
-    setPracticeExamId(null);
-    setPracticeSubject(null);
-    setPracticeQuestionId(pick?.id ?? null);
-    setActiveTab('practice');
+    if (pick) {
+      openQuestionSolver(
+        pick.id,
+        PRACTICE_QUESTIONS,
+        'Random Rapid-Fire PYQs'
+      );
+    }
   };
 
   return (
@@ -105,11 +130,11 @@ export default function App() {
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
+          setSolverSession(null);
           setActiveTab(tab);
           if (tab === 'practice') {
             setPracticeExamId(null);
             setPracticeSubject(null);
-            setPracticeQuestionId(null);
           }
         }}
         onOpenExamTrack={(examId) => openExamInPractice(examId)}
@@ -120,7 +145,26 @@ export default function App() {
       />
 
       <div className="flex-1">
-        {activeTab === 'feed' && (
+        {solverSession && (
+          <QuestionSolverView
+            questions={solverSession.queue}
+            activeQuestionId={solverSession.questionId}
+            contextLabel={solverSession.contextLabel}
+            onSelectQuestion={(qId) =>
+              setSolverSession((prev) =>
+                prev ? { ...prev, questionId: qId } : null
+              )
+            }
+            onBackToQuestions={() => {
+              setSolverSession(null);
+              if (activeTab === 'feed') {
+                setActiveTab('practice');
+              }
+            }}
+          />
+        )}
+
+        {!solverSession && activeTab === 'feed' && (
           <FeedView
             upcomingMocks={UPCOMING_MOCKS}
             notices={filteredNotices}
@@ -132,26 +176,33 @@ export default function App() {
             onOpenQuestionPractice={openQuestionInPractice}
             onOpenRandomPractice={openRandomInPractice}
             onStartCrashCourse={() => {
+              setSolverSession(null);
               setPracticeExamId(null);
               setPracticeSubject(null);
-              setPracticeQuestionId(null);
               setActiveTab('practice');
             }}
-            onOpenMocks={() => setActiveTab('mocks')}
+            onOpenMocks={() => {
+              setSolverSession(null);
+              setActiveTab('mocks');
+            }}
           />
         )}
 
         {activeTab === 'practice' && (
-          <PracticeView
-            questions={PRACTICE_QUESTIONS}
-            initialExamId={practiceExamId}
-            initialSubject={practiceSubject}
-            initialQuestionId={practiceQuestionId}
-            searchQuery={searchQuery}
-          />
+          <div className={solverSession ? 'hidden' : ''}>
+            <PracticeView
+              questions={PRACTICE_QUESTIONS}
+              initialExamId={practiceExamId}
+              initialSubject={practiceSubject}
+              searchQuery={searchQuery}
+              onOpenQuestion={(qId, queue, label) =>
+                openQuestionSolver(qId, queue, label)
+              }
+            />
+          </div>
         )}
 
-        {activeTab === 'mocks' && (
+        {!solverSession && activeTab === 'mocks' && (
           <MockTestsView
             upcomingMocks={UPCOMING_MOCKS}
             practiceQuestions={PRACTICE_QUESTIONS}
@@ -162,24 +213,14 @@ export default function App() {
         )}
       </div>
 
-      {activeTab !== 'practice' && (
+      {activeTab !== 'practice' && !solverSession && (
         <footer className="border-t border-[var(--hero-border)] bg-[var(--hero-bg)] text-[var(--hero-muted)] py-10 sm:py-12">
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 pb-8 border-b border-[var(--hero-border)]">
             {/* Column 1: Brand & Quick Workspace Links */}
             <div className="space-y-5">
               <div>
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={ASSETS.brandLogo}
-                    alt="GovResultNow logo"
-                    referrerPolicy="no-referrer"
-                    className="w-7 h-7 object-cover border border-[var(--hero-border)] rounded"
-                  />
-                  <div className="text-base font-bold text-[var(--hero-text)]">
-                    GovResultNow
-                  </div>
-                </div>
+                <BrandMark inverted />
                 <p className="mt-2.5 text-xs text-[var(--hero-muted)] leading-relaxed max-w-sm">
                   Open previous year question bank and timed mock arena for UPSC CSE, SSC CGL, IBPS PO, RRB NTPC, NDA &amp; State PCS.
                 </p>
@@ -200,9 +241,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
+                      setSolverSession(null);
                       setPracticeExamId(null);
                       setPracticeSubject(null);
-                      setPracticeQuestionId(null);
                       setActiveTab('practice');
                     }}
                     className="hover:text-[var(--hero-text)] cursor-pointer"

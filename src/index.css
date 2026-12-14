@@ -3,111 +3,142 @@
 
 @layer base {
   :root {
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-serif: "Source Serif 4", Georgia, Cambria, serif;
 
-    /* 60% Warm Neutral Background */
-    --bg: #FAF8F5;
-    /* 30% Secondary Surfaces & Warm Ink Text */
-    --surface: #F2EEE7;
-    --surface-elevated: #FFFDF9;
-    --text: #1C1A17;
-    --text-muted: #5B554D;
-    --border: #E2DDD3;
+    /* Core Backgrounds & Surfaces */
+    --bg: #FFFFFF;
+    --surface: #F7F8FA;
+    --surface-elevated: #FFFFFF;
+    --surface-ad: #F3F4F6;
+    --surface-hover: #F9FAFB;
 
-    /* 10% Primary Accent (Warm Burnt Ochre) */
-    --accent: #A64B0C;
-    --accent-hover: #883B07;
-    --accent-soft: #F5E9DC;
-    --accent-text: #FAF8F5;
+    /* Neutral Text & Borders */
+    --text: #111827;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
 
-    /* Warm Editorial Dark Band (Non-black, warm espresso) */
-    --hero-bg: #1F1C18;
-    --hero-surface: #2A2620;
-    --hero-border: #3D372E;
-    --hero-text: #F5F2EC;
-    --hero-muted: #C4BDB2;
+    /* Brand Color: Warm Espresso */
+    --brand: #1C1510;
+    --brand-hover: #2E231B;
+    --brand-soft: #F5F2EC;
+    --brand-text: #FFFFFF;
 
-    /* Supporting Status Colors (Status Only) */
-    --success: #1B6B3A;
-    --success-soft: #E9F4ED;
-    --success-border: #A7D3B7;
-    --warning: #9A5B0A;
-    --warning-soft: #FAF1E2;
-    --warning-border: #E4C596;
-    --error: #B42318;
-    --error-soft: #FCECEB;
-    --error-border: #E8B2AE;
+    /* Primary Action Accent: Burnt Orange */
+    --accent: #D9632B;
+    --accent-hover: #C25420;
+    --accent-soft: #FDF3EE;
+    --accent-text: #FFFFFF;
 
-    --scrim: rgba(28, 26, 23, 0.58);
+    /* Dark Espresso Header/Footer Bands */
+    --hero-bg: #1C1510;
+    --hero-surface: #271E17;
+    --hero-border: #3A2E25;
+    --hero-text: #FFFFFF;
+    --hero-muted: #C8BEB5;
+
+    /* Supporting Status Colors */
+    --success: #15803D;
+    --success-soft: #F0FDF4;
+    --success-border: #BBF7D0;
+    --warning: #A16207;
+    --warning-soft: #FEFCE8;
+    --warning-border: #FEF08A;
+    --error: #B91C1C;
+    --error-soft: #FEF2F2;
+    --error-border: #FECACA;
+
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --scrim: rgba(15, 17, 21, 0.56);
     color-scheme: light;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not(.light) {
-      --bg: #141210;
-      --surface: #1D1A16;
-      --surface-elevated: #25211C;
-      --text: #F2EDE4;
-      --text-muted: #B2AA9E;
-      --border: #332E27;
+      --bg: #0F1115;
+      --surface: #171A21;
+      --surface-elevated: #171A21;
+      --surface-ad: #14171E;
+      --surface-hover: #1E222B;
 
-      --accent: #D9822B;
-      --accent-hover: #E59442;
-      --accent-soft: #2D2216;
-      --accent-text: #141210;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: #262B36;
+      --border-strong: #363D4D;
 
-      --hero-bg: #1D1A16;
-      --hero-surface: #25211C;
-      --hero-border: #332E27;
-      --hero-text: #F2EDE4;
-      --hero-muted: #B2AA9E;
+      --brand: #2B211A;
+      --brand-hover: #382B22;
+      --brand-soft: #221A14;
+      --brand-text: #FFFFFF;
 
-      --success: #52B77A;
-      --success-soft: #182A1F;
-      --success-border: #2C543B;
-      --warning: #E0A243;
-      --warning-soft: #2B2114;
-      --warning-border: #543E1F;
-      --error: #E56B62;
-      --error-soft: #2E1816;
-      --error-border: #5E2C28;
+      --accent: #EA7A45;
+      --accent-hover: #F28D5C;
+      --accent-soft: #2B1B14;
+      --accent-text: #FFFFFF;
 
-      --scrim: rgba(20, 18, 16, 0.74);
+      --hero-bg: #181411;
+      --hero-surface: #221C17;
+      --hero-border: #332922;
+      --hero-text: #F3F4F6;
+      --hero-muted: #B8ADA4;
+
+      --success: #4ADE80;
+      --success-soft: #11261B;
+      --success-border: #1E4631;
+      --warning: #FACC15;
+      --warning-soft: #26210E;
+      --warning-border: #4D4117;
+      --error: #F87171;
+      --error-soft: #2B1517;
+      --error-border: #542529;
+
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+      --scrim: rgba(10, 12, 16, 0.72);
       color-scheme: dark;
     }
   }
 
   :root.dark {
-    --bg: #141210;
-    --surface: #1D1A16;
-    --surface-elevated: #25211C;
-    --text: #F2EDE4;
-    --text-muted: #B2AA9E;
-    --border: #332E27;
+    --bg: #0F1115;
+    --surface: #171A21;
+    --surface-elevated: #171A21;
+    --surface-ad: #14171E;
+    --surface-hover: #1E222B;
 
-    --accent: #D9822B;
-    --accent-hover: #E59442;
-    --accent-soft: #2D2216;
-    --accent-text: #141210;
+    --text: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border: #262B36;
+    --border-strong: #363D4D;
 
-    --hero-bg: #1D1A16;
-    --hero-surface: #25211C;
-    --hero-border: #332E27;
-    --hero-text: #F2EDE4;
-    --hero-muted: #B2AA9E;
+    --brand: #2B211A;
+    --brand-hover: #382B22;
+    --brand-soft: #221A14;
+    --brand-text: #FFFFFF;
 
-    --success: #52B77A;
-    --success-soft: #182A1F;
-    --success-border: #2C543B;
-    --warning: #E0A243;
-    --warning-soft: #2B2114;
-    --warning-border: #543E1F;
-    --error: #E56B62;
-    --error-soft: #2E1816;
-    --error-border: #5E2C28;
+    --accent: #EA7A45;
+    --accent-hover: #F28D5C;
+    --accent-soft: #2B1B14;
+    --accent-text: #FFFFFF;
 
-    --scrim: rgba(20, 18, 16, 0.74);
+    --hero-bg: #181411;
+    --hero-surface: #221C17;
+    --hero-border: #332922;
+    --hero-text: #F3F4F6;
+    --hero-muted: #B8ADA4;
+
+    --success: #4ADE80;
+    --success-soft: #11261B;
+    --success-border: #1E4631;
+    --warning: #FACC15;
+    --warning-soft: #26210E;
+    --warning-border: #4D4117;
+    --error: #F87171;
+    --error-soft: #2B1517;
+    --error-border: #542529;
+
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --scrim: rgba(10, 12, 16, 0.72);
     color-scheme: dark;
   }
 
@@ -133,8 +164,15 @@
   }
 }
 
+.font-serif-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .font-mono-tabular {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
