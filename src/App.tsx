@@ -354,14 +354,14 @@ export default function App() {
       </main>
 
       {showFooter && (
-        <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)] text-[var(--muted)] pt-12 pb-8">
+        <footer className="bg-[var(--bg-alt)] text-[var(--muted)] pt-12 pb-8">
           <div className="max-w-[1220px] mx-auto px-4 sm:px-6">
             <div className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[var(--muted)] mb-6">
               EXPLORE EXAMS
             </div>
 
             {/* 4-Column Categorized Exam Links (2 balanced rows of 4) */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 pb-10 border-b border-[var(--divider)]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-8 pb-10">
               {EXAM_DIRECTORY_CATEGORIES.map((category) => (
                 <div key={category.id} className="min-w-0">
                   <h3 className="text-[12px] font-semibold text-[var(--ink)] mb-2.5 leading-snug">

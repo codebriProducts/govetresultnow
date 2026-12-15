@@ -115,7 +115,7 @@ export const ExamsDirectoryView: React.FC<ExamsDirectoryViewProps> = ({
         <AdSlot variant="leaderboard" slotId="4444444444" />
 
         {/* Page Header */}
-        <section className="pb-6 border-b border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <section className="pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="min-w-0">
             <span className="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] rounded-[6px]">
               All Exam Tracks
@@ -254,7 +254,7 @@ export const ExamsDirectoryView: React.FC<ExamsDirectoryViewProps> = ({
         )}
 
         {/* Complete Core Subjects Index */}
-        <section className="pt-6 border-t border-[var(--border)] space-y-5">
+        <section className="pt-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] rounded-[6px]">

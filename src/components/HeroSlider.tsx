@@ -157,18 +157,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
   return (
     <section
       aria-label="Exam Practice Hero"
-      className="relative w-full min-h-[600px] lg:h-[calc(100dvh-3.5rem)] bg-[#0C0A24] text-white overflow-hidden flex flex-col justify-center"
+      className="relative w-full min-h-[600px] lg:h-[calc(100dvh-3.5rem)] bg-[var(--bg)] text-[var(--ink)] overflow-hidden flex flex-col justify-center"
     >
-      {/* Ambient Midnight Indigo & Magenta Radial Backdrop matching reference */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 84% 34%, rgba(168, 30, 102, 0.36), transparent 52%), radial-gradient(circle at 14% 78%, rgba(45, 36, 128, 0.45), transparent 54%)',
-        }}
-      />
-
       <div className="relative z-10 max-w-[1220px] w-full mx-auto px-4 sm:px-6 py-8 lg:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT COLUMN */}
@@ -177,49 +167,49 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             <button
               type="button"
               onClick={() => onOpenExam('jee-main', 'chapter')}
-              className="inline-flex items-center gap-2.5 p-1 pr-3.5 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.1] transition-colors text-left max-w-full cursor-pointer"
+              className="inline-flex items-center gap-2.5 p-1 pr-3.5 rounded-full border border-[var(--border)] bg-[var(--bg-alt)] hover:border-[var(--border-strong)] transition-colors text-left max-w-full cursor-pointer"
             >
               <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-gradient-to-r from-[#A855F7] to-[#EC4899] text-white shrink-0">
                 NEW
               </span>
-              <span className="text-[12.5px] text-slate-200 truncate">
+              <span className="text-[12.5px] text-[var(--body)] truncate">
                 Verified PYQs &amp; chapter tests for JEE, NEET, UPSC &amp; SSC
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" />
             </button>
 
             {/* Bold Multi-line Display Headline with Coral-Magenta Highlight */}
-            <h1 className="text-[clamp(2.1rem,4.1vw,3.4rem)] font-bold tracking-tight leading-[1.06] text-white text-balance">
+            <h1 className="text-[clamp(2.1rem,4.1vw,3.4rem)] font-bold tracking-tight leading-[1.06] text-[var(--ink)] text-balance">
               Practise for JEE, NEET, UPSC and Govt Exams on{' '}
-              <span className="bg-gradient-to-r from-[#FF6A4A] via-[#EC4899] to-[#C084FC] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#E04F33] via-[#D92D7A] to-[#7C3AED] bg-clip-text text-transparent">
                 real exam-style tests
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-[14.5px] sm:text-[15.5px] text-slate-300 leading-[1.6] max-w-[54ch]">
+            <p className="text-[14.5px] sm:text-[15.5px] text-[var(--body)] leading-[1.6] max-w-[54ch]">
               Full, subject and chapter tests, previous year papers by shift and
               year, verified solutions in your exam&apos;s own format, and free
               printable PDF study sheets.
             </p>
 
-            {/* White Pill Search Input + Dark Search Button */}
+            {/* Clean Pill Search Input + Search Button */}
             <form
               onSubmit={handleFormSubmit}
-              className="max-w-[500px] bg-white rounded-full p-1.5 pl-4 flex items-center gap-2 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+              className="max-w-[500px] bg-[var(--card)] border border-[var(--border)] focus-within:border-[var(--ink)] rounded-full p-1.5 pl-4 flex items-center gap-2 shadow-xs transition-colors"
             >
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
+              <Search className="w-4 h-4 text-[var(--muted)] shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search any question, topic or exam"
                 aria-label="Search any question, topic or exam"
-                className="flex-1 min-w-0 bg-transparent text-[13.5px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent text-[13.5px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-full bg-[#161529] hover:bg-[#232140] text-white text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[var(--ink)] hover:opacity-90 text-[var(--bg)] text-[13px] font-semibold whitespace-nowrap shrink-0 transition-opacity cursor-pointer"
               >
                 Search
               </button>
@@ -230,7 +220,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               <button
                 type="button"
                 onClick={onOpenMocks}
-                className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5D43] to-[#E62B7A] hover:opacity-95 text-white text-[13.5px] font-semibold shadow-[0_8px_24px_rgba(230,43,122,0.3)] transition-opacity cursor-pointer"
+                className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF5D43] to-[#E62B7A] hover:opacity-95 text-white text-[13.5px] font-semibold shadow-sm transition-opacity cursor-pointer"
               >
                 <span>Start a mock test</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -239,25 +229,33 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               <button
                 type="button"
                 onClick={onBrowseExams}
-                className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/20 text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--card)] hover:bg-[var(--bg-alt)] border border-[var(--border)] hover:border-[var(--border-strong)] text-[var(--ink)] text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
                 <span>Browse all exams</span>
               </button>
             </div>
 
             {/* Bottom Metrics Row */}
-            <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px]">
+            <div className="pt-2 flex flex-wrap items-center gap-x-7 gap-y-2 text-[13px]">
               <div>
-                <span className="font-bold text-white tabular-nums">14+</span>{' '}
-                <span className="text-slate-300">exam tracks</span>
+                <span className="font-bold text-[var(--ink)] tabular-nums">
+                  14+
+                </span>{' '}
+                <span className="text-[var(--muted)]">exam tracks</span>
               </div>
               <div>
-                <span className="font-bold text-white tabular-nums">175+</span>{' '}
-                <span className="text-slate-300">verified PYQs</span>
+                <span className="font-bold text-[var(--ink)] tabular-nums">
+                  175+
+                </span>{' '}
+                <span className="text-[var(--muted)]">verified PYQs</span>
               </div>
               <div>
-                <span className="font-bold text-white tabular-nums">100%</span>{' '}
-                <span className="text-slate-300">free solutions &amp; PDFs</span>
+                <span className="font-bold text-[var(--ink)] tabular-nums">
+                  100%
+                </span>{' '}
+                <span className="text-[var(--muted)]">
+                  free solutions &amp; PDFs
+                </span>
               </div>
             </div>
           </div>
@@ -270,8 +268,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             onFocusCapture={() => setPaused(true)}
             onBlurCapture={() => setPaused(false)}
           >
-            {/* Outer Translucent Frame */}
-            <div className="p-2 rounded-[20px] border border-white/15 bg-white/[0.04] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            {/* Outer Subtle Stone Frame matching white/stone UI */}
+            <div className="p-2 rounded-[20px] border border-[var(--border)] bg-[var(--bg-alt)] shadow-xs">
               <div
                 className={`relative overflow-hidden rounded-[14px] min-h-[270px] sm:min-h-[300px] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-500 ${currentSlide.gradientClass}`}
               >
@@ -385,8 +383,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                       aria-label={`Show slide ${idx + 1}: ${slide.title}`}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
                         active
-                          ? 'w-6 bg-white'
-                          : 'w-1.5 bg-white/30 hover:bg-white/60'
+                          ? 'w-6 bg-[var(--ink)]'
+                          : 'w-1.5 bg-[var(--border-strong)] hover:bg-[var(--muted)]'
                       }`}
                     />
                   );
@@ -397,7 +395,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous slide"
-                    className="w-7 h-7 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-alt)] text-[var(--ink)] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -405,7 +403,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                     type="button"
                     onClick={handleNext}
                     aria-label="Next slide"
-                    className="w-7 h-7 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.15] text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--bg-alt)] text-[var(--ink)] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -415,7 +413,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
               <button
                 type="button"
                 onClick={onBrowseExams}
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white hover:text-slate-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-colors cursor-pointer"
               >
                 <span>All exams</span>
                 <ArrowRight className="w-3.5 h-3.5" />
