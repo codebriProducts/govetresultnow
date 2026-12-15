@@ -203,9 +203,14 @@ export const ExamsDirectoryView: React.FC<ExamsDirectoryViewProps> = ({
         ) : (
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredExams.map((exam) => {
-              const pyqCount = questions.filter((q) =>
-                exam.subjects.includes(q.subject)
+              const exactCount = questions.filter(
+                (q) => q.examId === exam.id
               ).length;
+              const pyqCount =
+                exactCount > 0
+                  ? exactCount
+                  : questions.filter((q) => exam.subjects.includes(q.subject))
+                      .length;
               return (
                 <article
                   key={exam.id}

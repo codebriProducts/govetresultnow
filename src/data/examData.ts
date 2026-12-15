@@ -1,4 +1,5 @@
 import { SSC_CGL_2020_SHIFT2_QUESTIONS } from './sscCgl2020Shift2';
+import { EXAM_SPECIFIC_QUESTIONS } from './examSpecificQuestions';
 
 export type SubjectName =
   | 'Indian Polity'
@@ -11,7 +12,13 @@ export type SubjectName =
   | 'Reasoning Ability'
   | 'English Comprehension'
   | 'Banking Awareness'
-  | 'General Science';
+  | 'General Science'
+  | 'Physics'
+  | 'Chemistry'
+  | 'Mathematics'
+  | 'Biology'
+  | 'Computer Science'
+  | 'Pedagogy & EVS';
 
 export interface ExamInfo {
   id: string;
@@ -43,6 +50,12 @@ export interface UpcomingMock {
 
 export interface PracticeQuestion {
   id: number;
+  examId?: string;
+  section?: string;
+  chapter?: string;
+  questionType?: 'mcq' | 'numerical';
+  numericalAnswer?: string;
+  marks?: { positive: number; negative: number };
   title: string;
   subject: SubjectName;
   examRef: string;
@@ -302,14 +315,31 @@ export const EXAM_CATALOG: ExamInfo[] = [
     name: 'CTET & KVS PRT / TGT',
     authority: 'CBSE CTET · Kendriya & Navodaya Vidyalaya',
     description:
-      'Teacher Eligibility & KVS Paper-I sets covering EVS, NCERT Science, Reasoning, English, and Maths.',
+      'Teacher Eligibility & KVS Paper-I sets covering Child Development, Pedagogy, EVS, NCERT Science, and Maths.',
     subjects: [
+      'Pedagogy & EVS',
       'Environment & Science',
       'General Science',
       'Quantitative Aptitude',
       'Reasoning Ability',
       'English Comprehension',
     ],
+  },
+  {
+    id: 'ctet-paper-1',
+    name: 'CTET Paper 1',
+    authority: 'CBSE CTET · Primary Stage (Classes I–V)',
+    description:
+      'Child Development & Pedagogy, Environmental Studies (EVS), and Primary Mathematics PYQs.',
+    subjects: ['Pedagogy & EVS', 'Environment & Science'],
+  },
+  {
+    id: 'ctet-paper-2',
+    name: 'CTET Paper 2',
+    authority: 'CBSE CTET · Elementary Stage (Classes VI–VIII)',
+    description:
+      'Child Development & Pedagogy, Mathematics & Science, and Social Studies PYQs.',
+    subjects: ['Pedagogy & EVS', 'General Science'],
   },
   {
     id: 'epfo-eo',
@@ -339,6 +369,230 @@ export const EXAM_CATALOG: ExamInfo[] = [
       'English Comprehension',
       'Indian Polity',
     ],
+  },
+  {
+    id: 'jee-main',
+    name: 'JEE Main',
+    authority: 'National Testing Agency · B.E. / B.Tech',
+    description:
+      'Joint Entrance Examination Main chapter-wise and shift-wise PYQs across Physics, Chemistry, and Mathematics.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'jee-advanced',
+    name: 'JEE Advanced',
+    authority: 'IIT Joint Admission Board · Paper 1 & 2',
+    description:
+      'IIT entrance previous year questions covering multi-concept Physics, Chemistry, and Mathematics.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'mht-cet',
+    name: 'MHT CET',
+    authority: 'State CET Cell Maharashtra · PCM',
+    description:
+      'Maharashtra Engineering entrance previous year papers across Physics, Chemistry, and Mathematics.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'bitsat',
+    name: 'BITSAT',
+    authority: 'BITS Pilani Admission Test',
+    description:
+      'Speed-focused Physics, Chemistry, Mathematics, English, and Logical Reasoning past paper questions.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Reasoning Ability', 'English Comprehension'],
+  },
+  {
+    id: 'comedk',
+    name: 'COMEDK',
+    authority: 'Consortium of Medical, Engineering & Dental Colleges',
+    description:
+      'Karnataka UGET engineering PYQs across Physics, Chemistry, and Mathematics.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'wb-jee',
+    name: 'WB JEE',
+    authority: 'West Bengal Joint Entrance Examinations Board',
+    description:
+      'Paper-I Mathematics and Paper-II Physics & Chemistry solved previous year sets.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'kcet',
+    name: 'KCET',
+    authority: 'Karnataka Examinations Authority',
+    description:
+      'Karnataka Common Entrance Test chapter-wise Physics, Chemistry, and Mathematics PYQs.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'viteee',
+    name: 'VITEEE',
+    authority: 'VIT Engineering Entrance Examination',
+    description:
+      'Objective PYQs across Physics, Chemistry, Mathematics, and Aptitude.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Quantitative Aptitude'],
+  },
+  {
+    id: 'ap-eapcet',
+    name: 'AP EAPCET',
+    authority: 'JNTUK / APSCHE Engineering',
+    description:
+      'Andhra Pradesh EAPCET shift-wise Physics, Chemistry, and Mathematics papers.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'ts-eamcet',
+    name: 'TS EAMCET',
+    authority: 'JNTUH / TSCHE Engineering',
+    description:
+      'Telangana EAMCET previous shift questions across Physics, Chemistry, and Mathematics.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics'],
+  },
+  {
+    id: 'iat-iiser',
+    name: 'IAT (IISER)',
+    authority: 'IISER Aptitude Test',
+    description:
+      'Research aptitude PYQs across Physics, Chemistry, Mathematics, and Biology.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  },
+  {
+    id: 'nest-niser',
+    name: 'NEST (NISER)',
+    authority: 'National Entrance Screening Test',
+    description:
+      'NISER & UM-DAE CEBS previous questions in Physics, Chemistry, Mathematics, and Biology.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  },
+  {
+    id: 'kvpy-sa',
+    name: 'KVPY SA',
+    authority: 'Kishore Vaigyanik Protsahan Yojana · Class 11',
+    description:
+      'Fellowship aptitude papers covering Physics, Chemistry, Mathematics, and Biology.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  },
+  {
+    id: 'kvpy-sb-sx',
+    name: 'KVPY SB/SX',
+    authority: 'Kishore Vaigyanik Protsahan Yojana · Class 12',
+    description:
+      'Senior stream science fellowship PYQs across Physics, Chemistry, Mathematics, and Biology.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology'],
+  },
+  {
+    id: 'met-manipal',
+    name: 'MET (Manipal)',
+    authority: 'Manipal Entrance Test',
+    description:
+      'Engineering entrance questions across Physics, Chemistry, Mathematics, and English.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'English Comprehension'],
+  },
+  {
+    id: 'neet',
+    name: 'NEET',
+    authority: 'National Testing Agency · Medical UG',
+    description:
+      'NEET UG chapter-wise and year-wise PYQs across Biology, Physics, and Chemistry.',
+    subjects: ['Biology', 'Physics', 'Chemistry'],
+  },
+  {
+    id: 'mht-cet-biology',
+    name: 'MHT CET (Biology)',
+    authority: 'State CET Cell Maharashtra · PCB',
+    description:
+      'Maharashtra Pharmacy & Health Sciences PYQs in Biology, Physics, and Chemistry.',
+    subjects: ['Biology', 'Physics', 'Chemistry'],
+  },
+  {
+    id: 'aiims',
+    name: 'AIIMS',
+    authority: 'All India Institute of Medical Sciences',
+    description:
+      'AIIMS MBBS past papers across Biology, Physics, Chemistry, and General Knowledge.',
+    subjects: ['Biology', 'Physics', 'Chemistry', 'General Awareness'],
+  },
+  {
+    id: 'jipmer',
+    name: 'JIPMER',
+    authority: 'Jawaharlal Institute of Postgraduate Medical Education',
+    description:
+      'Medical entrance previous year questions in Biology, Physics, Chemistry, and English.',
+    subjects: ['Biology', 'Physics', 'Chemistry', 'English Comprehension'],
+  },
+  {
+    id: 'gate-cse',
+    name: 'GATE CSE',
+    authority: 'IIT / IISc · Computer Science & IT',
+    description:
+      'GATE CS & IT previous papers covering Algorithms, OS, DBMS, Engineering Maths, and Aptitude.',
+    subjects: ['Computer Science', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-ece',
+    name: 'GATE ECE',
+    authority: 'IIT / IISc · Electronics & Communication',
+    description:
+      'GATE Electronics PYQs across Physics, Engineering Mathematics, and General Aptitude.',
+    subjects: ['Physics', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-ee',
+    name: 'GATE EE',
+    authority: 'IIT / IISc · Electrical Engineering',
+    description:
+      'GATE Electrical Engineering solved papers in Electromagnetics, Maths, and Aptitude.',
+    subjects: ['Physics', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-me',
+    name: 'GATE ME',
+    authority: 'IIT / IISc · Mechanical Engineering',
+    description:
+      'GATE Mechanical Engineering previous papers across Mechanics, Thermodynamics, Maths, and Aptitude.',
+    subjects: ['Physics', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-ce',
+    name: 'GATE CE',
+    authority: 'IIT / IISc · Civil Engineering',
+    description:
+      'GATE Civil Engineering PYQs covering Structural Mechanics, Environmental Science, Maths, and Aptitude.',
+    subjects: ['Physics', 'Mathematics', 'Environment & Science', 'Quantitative Aptitude'],
+  },
+  {
+    id: 'gate-pi',
+    name: 'GATE PI',
+    authority: 'IIT / IISc · Production & Industrial',
+    description:
+      'GATE Production & Industrial Engineering papers across Maths, Mechanics, and Quantitative Aptitude.',
+    subjects: ['Mathematics', 'Physics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-in',
+    name: 'GATE IN',
+    authority: 'IIT / IISc · Instrumentation Engineering',
+    description:
+      'GATE Instrumentation previous year papers across Physics, Mathematics, and General Aptitude.',
+    subjects: ['Physics', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'gate-da',
+    name: 'GATE Data Science and Artificial Intelligence',
+    authority: 'IIT / IISc · DA Paper',
+    description:
+      'GATE Data Science & AI PYQs covering Algorithms, Databases, Linear Algebra, and Aptitude.',
+    subjects: ['Computer Science', 'Mathematics', 'Quantitative Aptitude', 'Reasoning Ability'],
+  },
+  {
+    id: 'cbse-class-12',
+    name: 'Class 12',
+    authority: 'Central Board of Secondary Education · Board PYQs',
+    description:
+      'CBSE Class 12 Board previous year questions across Physics, Chemistry, Mathematics, Biology, and Computer Science.',
+    subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Computer Science'],
   },
 ];
 
@@ -442,7 +696,7 @@ export const OFFICIAL_NOTICES: OfficialNotice[] = [
   },
 ];
 
-export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
+const BASE_PRACTICE_QUESTIONS: PracticeQuestion[] = [
   // Indian Polity
   {
     id: 1,
@@ -1183,5 +1437,65 @@ export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
     explanation:
       '1/Req = 1/6 + 1/3 = 3/6 = 1/2, so Req = 2 Ω. By Ohm’s Law, I = V / Req = 12 V / 2 Ω = 6 A.',
   },
-  ...SSC_CGL_2020_SHIFT2_QUESTIONS,
+];
+
+function tagBaseQuestion(q: PracticeQuestion): PracticeQuestion {
+  if (q.id <= 18) {
+    return {
+      ...q,
+      examId: 'upsc-cse',
+      section: q.subject,
+      chapter: q.objective.split('&')[0].split('—')[0].trim(),
+      questionType: 'mcq',
+      marks: { positive: 2, negative: 0.66 },
+    };
+  }
+  if (q.id === 19 || q.id === 22 || (q.id >= 26 && q.id <= 34)) {
+    return {
+      ...q,
+      examId: 'ssc-cgl',
+      section: q.subject,
+      chapter: q.objective.split('&')[0].split('—')[0].trim(),
+      questionType: 'mcq',
+      marks: { positive: 2, negative: 0.5 },
+    };
+  }
+  if (q.id === 21 || (q.id >= 23 && q.id <= 25)) {
+    return {
+      ...q,
+      examId: 'ibps-po',
+      section: q.subject,
+      chapter: q.objective.split('&')[0].split('—')[0].trim(),
+      questionType: 'mcq',
+      marks: { positive: 1, negative: 0.25 },
+    };
+  }
+  return {
+    ...q,
+    examId: 'rrb-ntpc',
+    section: q.subject,
+    chapter: q.objective.split('&')[0].split('—')[0].trim(),
+    questionType: 'mcq',
+    marks: { positive: 1, negative: 0.33 },
+  };
+}
+
+export const PRACTICE_QUESTIONS: PracticeQuestion[] = [
+  ...BASE_PRACTICE_QUESTIONS.map(tagBaseQuestion),
+  ...SSC_CGL_2020_SHIFT2_QUESTIONS.map((q) => ({
+    ...q,
+    examId: 'ssc-cgl',
+    section: q.subject,
+    chapter:
+      q.subject === 'Reasoning Ability'
+        ? 'General Intelligence & Reasoning'
+        : q.subject === 'General Awareness'
+        ? 'General Awareness & Static GK'
+        : q.subject === 'Quantitative Aptitude'
+        ? 'Arithmetic & Advanced Maths'
+        : 'Grammar & Comprehension',
+    questionType: 'mcq' as const,
+    marks: { positive: 2, negative: 0.5 },
+  })),
+  ...EXAM_SPECIFIC_QUESTIONS,
 ];
